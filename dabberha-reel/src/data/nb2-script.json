@@ -1,0 +1,250 @@
+{
+  "audioDir": "nb2",
+  "totalFrames": 1800,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+      "name": "Abir (Joanna)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "C01-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "minSeconds": 3.4,
+      "tts": "وين رجلي الثانية؟!"
+    },
+    {
+      "id": "C02-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "minSeconds": 3.6,
+      "tts": "خلاص! …أوه، طويلة شوي."
+    },
+    {
+      "id": "C03-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "minSeconds": 3.6,
+      "tts": "لازم الرجلين نفس الطول… الحين صح!"
+    },
+    {
+      "id": "C04-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.4,
+      "minSeconds": 4.2,
+      "tts": "عصيييير!! اركضوا!"
+    },
+    {
+      "id": "C05-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.0,
+      "tts": "شخبط… حُرّ!"
+    },
+    {
+      "id": "C06-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.2,
+      "tts": "الموج أسرع منا!"
+    },
+    {
+      "id": "C07-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.0,
+      "tts": "لحظة… خلوها عليّ!"
+    },
+    {
+      "id": "C08-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.4,
+      "minSeconds": 3.4,
+      "tts": "اركبوا!"
+    },
+    {
+      "id": "C09-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "minSeconds": 3.6,
+      "tts": "ييييهاا!"
+    },
+    {
+      "id": "C10-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "minSeconds": 3.0,
+      "tts": "شلال!! تمسّكوا!"
+    },
+    {
+      "id": "C11-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.6,
+      "minSeconds": 5.0,
+      "tts": "الورق يشرب العصير… الموجة بتخف!"
+    },
+    {
+      "id": "C12-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "minSeconds": 3.6,
+      "tts": "شخ… بوط صغير؟!"
+    },
+    {
+      "id": "C13-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.6,
+      "tts": "لولو… صرتي من الفريق!"
+    },
+    {
+      "id": "C14-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.4,
+      "minSeconds": 3.0,
+      "tts": "…ليش طفت الأنوار؟!"
+    }
+  ],
+  "sfx": [],
+  "music": []
+}

@@ -1,6 +1,6 @@
 import React from "react";
 
-export type StickVariant = "fahim" | "nouri" | "zeko";
+export type StickVariant = "fahim" | "nouri" | "zeko" | "lulu";
 export type StickExpr = "happy" | "think" | "shock" | "laugh";
 type Limb = [number, number]; // [upper angle, lower angle] in degrees, 0 = down, 90 = right, -90 = left, 180 = up
 
@@ -24,10 +24,12 @@ export type StickProps = {
   lean?: number;
   flip?: boolean;
   sq?: number;
+  noLegR?: boolean;
+  legRLen?: number;
 };
 
 /** Bold black stick hero (feet at x,y). One accent colour per variant. */
-export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, talk = 0, ink = "#111", lean = 0, flip = false, sq = 1 }) => {
+export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, talk = 0, ink = "#111", lean = 0, flip = false, sq = 1, noLegR = false, legRLen = 1 }) => {
   const W = 14;
   const hip: [number, number] = [0, -190];
   const sh: [number, number] = [0, -360];
@@ -41,8 +43,8 @@ export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "
   const aL = limb(sh, armL, 95, 90);
   const aR = limb(sh, armR, 95, 90);
   const lL = limb(hip, legL, 100, 95);
-  const lR = limb(hip, legR, 100, 95);
-  const accent = variant === "fahim" ? "#FFC83D" : variant === "nouri" ? "#FFD23F" : "#FF6B3D";
+  const lR = limb(hip, legR, 100 * legRLen, 95 * legRLen);
+  const accent = variant === "fahim" ? "#FFC83D" : variant === "nouri" ? "#FFD23F" : variant === "lulu" ? "#A66CFF" : "#FF6B3D";
   const eyesY = head[1] - 6;
   const eyeOpen = expr !== "laugh" && blink < 0.5;
   const face = (
@@ -77,17 +79,18 @@ export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "
       {variant === "zeko" && <rect x={-70} y={-345} width={58} height={110} rx={14} fill={accent} stroke={ink} strokeWidth={6} />}
       <g stroke={ink} strokeWidth={W} strokeLinecap="round" strokeLinejoin="round" fill="none">
         <path d={lL.d} />
-        <path d={lR.d} />
+        {!noLegR && <path d={lR.d} />}
         <path d={`M${hip[0]} ${hip[1]} L${sh[0]} ${sh[1] - 20}`} />
         <path d={aL.d} />
         <path d={aR.d} />
       </g>
-      {[lL.h, lR.h].map((p, i) => (
+      {(noLegR ? [lL.h] : [lL.h, lR.h]).map((p, i) => (
         <ellipse key={i} cx={p[0] + (i ? 10 : -10)} cy={p[1]} rx={20} ry={9} fill={ink} />
       ))}
       {[aL.h, aR.h].map((p, i) => (
         <circle key={i} cx={p[0]} cy={p[1]} r={13} fill={ink} />
       ))}
+      {variant === "lulu" && <path d="M0 -300 L-70 -180 H70Z" fill={accent} stroke={ink} strokeWidth={8} strokeLinejoin="round" />}
       {variant === "fahim" && <path d="M-34 -378 l34 16 l34 -16 v32 l-34 -16 l-34 16Z" fill={accent} stroke={ink} strokeWidth={5} strokeLinejoin="round" />}
       {variant === "nouri" ? (
         <g>
@@ -111,6 +114,13 @@ export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "
             <rect x={8} y={eyesY - 26} width={54} height={46} rx={14} />
             <path d={`M-8 ${eyesY - 6} h16`} />
           </g>
+        </g>
+      )}
+      {variant === "lulu" && (
+        <g>
+          <path d={`M-58 ${head[1] - 40} q-80 -10 -96 60 q-10 50 20 80 q-10 -60 30 -90Z`} fill={ink} />
+          <path d={`M-66 ${head[1] - 70} l-40 -26 v52Z M-66 ${head[1] - 70} l40 -26 v52Z`} fill={accent} stroke={ink} strokeWidth={5} strokeLinejoin="round" transform="rotate(-20 -66 -525)" />
+          <circle cx={-66} cy={head[1] - 70} r={10} fill={accent} stroke={ink} strokeWidth={5} />
         </g>
       )}
       {variant === "zeko" && (

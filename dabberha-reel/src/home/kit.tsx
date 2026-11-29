@@ -68,6 +68,11 @@ export const HOME_GAINS: Record<string, number> = {
   lock: db(-9),
   sneeze: db(-10),
   clap: db(-9),
+  splash: db(-9),
+  wave: db(-12),
+  magic: db(-10),
+  waterfall: db(-13),
+  book: db(-8),
 };
 
 /** Per-episode helpers: timing, lip sync and the cast bound to this episode's voices. */

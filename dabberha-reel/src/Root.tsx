@@ -94,6 +94,7 @@ import { HOME_ALL_FRAMES, HomeAll } from "./compilation/HomeAll";
 import { HomeThumbA, HomeThumbB } from "./compilation/HomeThumb";
 import { StickSheet } from "./stick/Sheet";
 import { NotebookA } from "./stick/NotebookA";
+import { NotebookB } from "./stick/NotebookB";
 import { yTimeline as y2Timeline } from "./yt2/base";
 import { yTimeline } from "./yt/base";
 import { pTimeline } from "./prompts/base";
@@ -377,6 +378,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HomeThumbB" component={HomeThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="StickSheet" component={StickSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="NotebookA" component={NotebookA} durationInFrames={1740} fps={30} width={1080} height={1920} />
+      <Composition id="NotebookB" component={NotebookB} durationInFrames={1800} fps={30} width={1080} height={1920} />
     </>
   );
 };

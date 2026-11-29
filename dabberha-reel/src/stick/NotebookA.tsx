@@ -12,26 +12,26 @@ import { runPose, StickHero, type StickProps } from "./Stick";
 const T = data as TimelineData;
 const { line, at, talkOf, Sfx } = makeHome(T, mouthData as Record<string, number[]>, "nb1");
 const S = (id: string) => line(id).from;
-const INK = "#151515";
-const PEN = "#4A4A55";
-const GROUND = 1480;
+export const INK = "#151515";
+export const PEN = "#4A4A55";
+export const GROUND = 1480;
 
 /* ------------------------------------------------------------------ helpers */
 
-const Cam: React.FC<{ fx: number; fy: number; z: number; rot?: number; shake?: number; f?: number; children: React.ReactNode }> = ({ fx, fy, z, rot = 0, shake = 0, f = 0, children }) => {
+export const Cam: React.FC<{ fx: number; fy: number; z: number; rot?: number; shake?: number; f?: number; children: React.ReactNode }> = ({ fx, fy, z, rot = 0, shake = 0, f = 0, children }) => {
   const sx = shake ? Math.sin(f * 2.7) * shake : 0;
   const sy = shake ? Math.cos(f * 3.3) * shake : 0;
   return <g transform={`translate(${540 + sx} ${960 + sy}) rotate(${rot}) scale(${z}) translate(${-fx} ${-fy})`}>{children}</g>;
 };
 
-const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
     {children}
   </svg>
 );
 
 /** Notebook paper world: lines, red margin, spiral holes; width spans x0..x1. */
-const Page: React.FC<{ x0?: number; x1?: number; erased?: [number, number] | null; tint?: string }> = ({ x0 = -1600, x1 = 3200, erased, tint = "#FBFAF3" }) => (
+export const Page: React.FC<{ x0?: number; x1?: number; erased?: [number, number] | null; tint?: string }> = ({ x0 = -1600, x1 = 3200, erased, tint = "#FBFAF3" }) => (
   <g>
     <rect x={x0} y={-600} width={x1 - x0} height={3200} fill={tint} />
     {Array.from({ length: 44 }).map((_, i) => (
@@ -42,7 +42,7 @@ const Page: React.FC<{ x0?: number; x1?: number; erased?: [number, number] | nul
   </g>
 );
 
-const Doodle: React.FC<{ kind: "house" | "tree" | "sun" | "car" | "cloud" | "star"; x: number; y: number; s?: number; o?: number }> = ({ kind, x, y, s = 1, o = 1 }) => (
+export const Doodle: React.FC<{ kind: "house" | "tree" | "sun" | "car" | "cloud" | "star"; x: number; y: number; s?: number; o?: number }> = ({ kind, x, y, s = 1, o = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} stroke={PEN} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={o}>
     {kind === "house" && (
       <>
@@ -78,7 +78,7 @@ const Doodle: React.FC<{ kind: "house" | "tree" | "sun" | "car" | "cloud" | "sta
   </g>
 );
 
-const SpeedLines: React.FC<{ f: number; dir?: 1 | -1; o?: number }> = ({ f, dir = 1, o = 0.5 }) => (
+export const SpeedLines: React.FC<{ f: number; dir?: 1 | -1; o?: number }> = ({ f, dir = 1, o = 0.5 }) => (
   <g opacity={o}>
     {Array.from({ length: 14 }).map((_, i) => {
       const y = 200 + ((i * 131) % 1500);
@@ -88,7 +88,7 @@ const SpeedLines: React.FC<{ f: number; dir?: 1 | -1; o?: number }> = ({ f, dir 
   </g>
 );
 
-const RadialLines: React.FC<{ f: number; o?: number }> = ({ f, o = 0.35 }) => (
+export const RadialLines: React.FC<{ f: number; o?: number }> = ({ f, o = 0.35 }) => (
   <g opacity={o}>
     {Array.from({ length: 24 }).map((_, i) => {
       const a = (i / 24) * Math.PI * 2 + (f % 2) * 0.05;
@@ -99,12 +99,12 @@ const RadialLines: React.FC<{ f: number; o?: number }> = ({ f, o = 0.35 }) => (
 );
 
 /** Running hero; dir -1 runs left. */
-const Runner: React.FC<Omit<StickProps, "x" | "y"> & { x: number; f: number; dirn?: 1 | -1; k?: number; speed?: number }> = ({ x, f, dirn = -1, k = 1, speed = 0.55, ...p }) => {
+export const Runner: React.FC<Omit<StickProps, "x" | "y"> & { x: number; f: number; dirn?: 1 | -1; k?: number; speed?: number }> = ({ x, f, dirn = -1, k = 1, speed = 0.55, ...p }) => {
   const r = runPose(f * speed, k);
   return <StickHero x={x} y={GROUND - r.bob} flip={dirn < 0} lean={r.lean} legL={r.legL} legR={r.legR} armL={r.armL} armR={r.armR} {...p} />;
 };
 
-const Ruler: React.FC<{ x: number; y: number; s: number; r?: number }> = ({ x, y, s, r = 0 }) => (
+export const Ruler: React.FC<{ x: number; y: number; s: number; r?: number }> = ({ x, y, s, r = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <rect x={-260} y={-34} width={520} height={68} rx={8} fill="#FFD23F" stroke={INK} strokeWidth={6} />
     {Array.from({ length: 26 }).map((_, i) => (
@@ -113,7 +113,7 @@ const Ruler: React.FC<{ x: number; y: number; s: number; r?: number }> = ({ x, y
   </g>
 );
 
-const Pencil: React.FC<{ x: number; y: number; s: number; r: number }> = ({ x, y, s, r }) => (
+export const Pencil: React.FC<{ x: number; y: number; s: number; r: number }> = ({ x, y, s, r }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <rect x={-60} y={-900} width={120} height={800} fill="#FFC83D" stroke={INK} strokeWidth={8} />
     <rect x={-60} y={-980} width={120} height={80} fill="#F28CA8" stroke={INK} strokeWidth={8} />
@@ -123,20 +123,20 @@ const Pencil: React.FC<{ x: number; y: number; s: number; r: number }> = ({ x, y
   </g>
 );
 
-const Hole: React.FC<{ x: number; w: number }> = ({ x, w }) => (
+export const Hole: React.FC<{ x: number; w: number }> = ({ x, w }) => (
   <path d={`M${x} ${GROUND} l20 30 l25 -20 l30 40 l25 -25 l30 30 l${w - 130} 0 l-20 -30 l-25 20 l-30 -40 l-25 25 Z`} fill="#2A2A33" stroke={INK} strokeWidth={6} />
 );
 
 /** Page flip overlay: a page sweeping across (k 0..1). */
-const PageFlip: React.FC<{ k: number }> = ({ k }) =>
+export const PageFlip: React.FC<{ k: number }> = ({ k }) =>
   k <= 0 || k >= 1 ? null : (
     <AbsoluteFill style={{ perspective: 1800, pointerEvents: "none" }}>
       <div style={{ position: "absolute", inset: 0, transformOrigin: "0% 50%", transform: `rotateY(${-k * 180}deg)`, background: "#FBFAF3", backgroundImage: "repeating-linear-gradient(#FBFAF3 0 70px, #C9DAEA 70px 74px)", boxShadow: `${30 - k * 60}px 0 60px rgba(0,0,0,0.35)`, backfaceVisibility: "hidden" }} />
     </AbsoluteFill>
   );
 
-const Caption: React.FC<{ text: string; color?: string; top?: number; k?: number }> = ({ text, color = INK, top = 260, k = 1 }) => (
-  <div dir="rtl" style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 92, color, transform: `scale(${0.6 + 0.4 * k}) rotate(-3deg)`, opacity: k, textShadow: "6px 6px 0 #fff, -6px -6px 0 #fff, 6px -6px 0 #fff, -6px 6px 0 #fff" }}>
+export const Caption: React.FC<{ text: string; color?: string; top?: number; k?: number; stroke?: string }> = ({ text, color = INK, top = 260, k = 1, stroke = "#fff" }) => (
+  <div dir="rtl" style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 92, color, transform: `scale(${0.6 + 0.4 * k}) rotate(-3deg)`, opacity: k, textShadow: `6px 6px 0 ${stroke}, -6px -6px 0 ${stroke}, 6px -6px 0 ${stroke}, -6px 6px 0 ${stroke}` }}>
     {text}
   </div>
 );

@@ -1,0 +1,462 @@
+{
+  "fps": 30,
+  "durationInFrames": 1800,
+  "estimated": true,
+  "audio": {
+    "vo": false,
+    "sfx": true,
+    "music": true
+  },
+  "scenes": [
+    {
+      "id": "C01-L",
+      "from": 0,
+      "durationInFrames": 124,
+      "transitionFrames": 0,
+      "voFrom": 30,
+      "voDurationInFrames": 52,
+      "words": [
+        {
+          "text": "وين",
+          "raw": "وين",
+          "start": 30,
+          "end": 39
+        },
+        {
+          "text": "رجلي",
+          "raw": "رجلي",
+          "start": 41,
+          "end": 52
+        },
+        {
+          "text": "الثانية",
+          "raw": "الثانية؟!",
+          "start": 54,
+          "end": 70
+        }
+      ]
+    },
+    {
+      "id": "C02-H",
+      "from": 124,
+      "durationInFrames": 130,
+      "transitionFrames": 0,
+      "voFrom": 15,
+      "voDurationInFrames": 82,
+      "words": [
+        {
+          "text": "خلاص",
+          "raw": "خلاص!",
+          "start": 15,
+          "end": 26
+        },
+        {
+          "text": "أوه",
+          "raw": "…أوه،",
+          "start": 37,
+          "end": 47
+        },
+        {
+          "text": "طويلة",
+          "raw": "طويلة",
+          "start": 61,
+          "end": 74
+        },
+        {
+          "text": "شوي",
+          "raw": "شوي.",
+          "start": 76,
+          "end": 85
+        }
+      ]
+    },
+    {
+      "id": "C03-N",
+      "from": 254,
+      "durationInFrames": 138,
+      "transitionFrames": 0,
+      "voFrom": 15,
+      "voDurationInFrames": 103,
+      "words": [
+        {
+          "text": "لازم",
+          "raw": "لازم",
+          "start": 15,
+          "end": 26
+        },
+        {
+          "text": "الرجلين",
+          "raw": "الرجلين",
+          "start": 28,
+          "end": 44
+        },
+        {
+          "text": "نفس",
+          "raw": "نفس",
+          "start": 46,
+          "end": 55
+        },
+        {
+          "text": "الطول",
+          "raw": "الطول…",
+          "start": 57,
+          "end": 70
+        },
+        {
+          "text": "الحين",
+          "raw": "الحين",
+          "start": 85,
+          "end": 97
+        },
+        {
+          "text": "صح",
+          "raw": "صح!",
+          "start": 99,
+          "end": 107
+        }
+      ]
+    },
+    {
+      "id": "C04-Z",
+      "from": 392,
+      "durationInFrames": 148,
+      "transitionFrames": 0,
+      "voFrom": 42,
+      "voDurationInFrames": 55,
+      "words": [
+        {
+          "text": "عصيييير",
+          "raw": "عصيييير!!",
+          "start": 42,
+          "end": 59
+        },
+        {
+          "text": "اركضوا",
+          "raw": "اركضوا!",
+          "start": 70,
+          "end": 85
+        }
+      ]
+    },
+    {
+      "id": "C05-S",
+      "from": 540,
+      "durationInFrames": 112,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 48,
+      "words": [
+        {
+          "text": "شخبط",
+          "raw": "شخبط…",
+          "start": 24,
+          "end": 35
+        },
+        {
+          "text": "حُرّ",
+          "raw": "حُرّ!",
+          "start": 49,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "id": "C06-H",
+      "from": 652,
+      "durationInFrames": 118,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 49,
+      "words": [
+        {
+          "text": "الموج",
+          "raw": "الموج",
+          "start": 24,
+          "end": 37
+        },
+        {
+          "text": "أسرع",
+          "raw": "أسرع",
+          "start": 39,
+          "end": 50
+        },
+        {
+          "text": "منا",
+          "raw": "منا!",
+          "start": 52,
+          "end": 61
+        }
+      ]
+    },
+    {
+      "id": "C07-L",
+      "from": 770,
+      "durationInFrames": 112,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 63,
+      "words": [
+        {
+          "text": "لحظة",
+          "raw": "لحظة…",
+          "start": 24,
+          "end": 35
+        },
+        {
+          "text": "خلوها",
+          "raw": "خلوها",
+          "start": 49,
+          "end": 62
+        },
+        {
+          "text": "عليّ",
+          "raw": "عليّ!",
+          "start": 64,
+          "end": 75
+        }
+      ]
+    },
+    {
+      "id": "C08-L",
+      "from": 882,
+      "durationInFrames": 124,
+      "transitionFrames": 0,
+      "voFrom": 42,
+      "voDurationInFrames": 27,
+      "words": [
+        {
+          "text": "اركبوا",
+          "raw": "اركبوا!",
+          "start": 42,
+          "end": 57
+        }
+      ]
+    },
+    {
+      "id": "C09-Z",
+      "from": 1006,
+      "durationInFrames": 130,
+      "transitionFrames": 0,
+      "voFrom": 30,
+      "voDurationInFrames": 29,
+      "words": [
+        {
+          "text": "ييييهاا",
+          "raw": "ييييهاا!",
+          "start": 30,
+          "end": 47
+        }
+      ]
+    },
+    {
+      "id": "C10-N",
+      "from": 1136,
+      "durationInFrames": 111,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 51,
+      "words": [
+        {
+          "text": "شلال",
+          "raw": "شلال!!",
+          "start": 18,
+          "end": 29
+        },
+        {
+          "text": "تمسّكوا",
+          "raw": "تمسّكوا!",
+          "start": 40,
+          "end": 57
+        }
+      ]
+    },
+    {
+      "id": "C11-N",
+      "from": 1247,
+      "durationInFrames": 171,
+      "transitionFrames": 0,
+      "voFrom": 48,
+      "voDurationInFrames": 96,
+      "words": [
+        {
+          "text": "الورق",
+          "raw": "الورق",
+          "start": 48,
+          "end": 61
+        },
+        {
+          "text": "يشرب",
+          "raw": "يشرب",
+          "start": 63,
+          "end": 74
+        },
+        {
+          "text": "العصير",
+          "raw": "العصير…",
+          "start": 76,
+          "end": 90
+        },
+        {
+          "text": "الموجة",
+          "raw": "الموجة",
+          "start": 105,
+          "end": 119
+        },
+        {
+          "text": "بتخف",
+          "raw": "بتخف!",
+          "start": 121,
+          "end": 132
+        }
+      ]
+    },
+    {
+      "id": "C12-S",
+      "from": 1418,
+      "durationInFrames": 129,
+      "transitionFrames": 0,
+      "voFrom": 30,
+      "voDurationInFrames": 56,
+      "words": [
+        {
+          "text": "شخ",
+          "raw": "شخ…",
+          "start": 30,
+          "end": 37
+        },
+        {
+          "text": "بوط",
+          "raw": "بوط",
+          "start": 52,
+          "end": 61
+        },
+        {
+          "text": "صغير",
+          "raw": "صغير؟!",
+          "start": 63,
+          "end": 74
+        }
+      ]
+    },
+    {
+      "id": "C13-Z",
+      "from": 1547,
+      "durationInFrames": 129,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 74,
+      "words": [
+        {
+          "text": "لولو",
+          "raw": "لولو…",
+          "start": 24,
+          "end": 35
+        },
+        {
+          "text": "صرتي",
+          "raw": "صرتي",
+          "start": 49,
+          "end": 60
+        },
+        {
+          "text": "من",
+          "raw": "من",
+          "start": 62,
+          "end": 70
+        },
+        {
+          "text": "الفريق",
+          "raw": "الفريق!",
+          "start": 71,
+          "end": 86
+        }
+      ]
+    },
+    {
+      "id": "C14-L",
+      "from": 1676,
+      "durationInFrames": 124,
+      "transitionFrames": 0,
+      "voFrom": 42,
+      "voDurationInFrames": 63,
+      "words": [
+        {
+          "text": "ليش",
+          "raw": "…ليش",
+          "start": 42,
+          "end": 51
+        },
+        {
+          "text": "طفت",
+          "raw": "طفت",
+          "start": 66,
+          "end": 75
+        },
+        {
+          "text": "الأنوار",
+          "raw": "الأنوار؟!",
+          "start": 77,
+          "end": 93
+        }
+      ]
+    }
+  ],
+  "voiceWindows": [
+    [
+      30,
+      70
+    ],
+    [
+      139,
+      209
+    ],
+    [
+      269,
+      361
+    ],
+    [
+      434,
+      477
+    ],
+    [
+      564,
+      600
+    ],
+    [
+      676,
+      713
+    ],
+    [
+      794,
+      845
+    ],
+    [
+      924,
+      939
+    ],
+    [
+      1036,
+      1053
+    ],
+    [
+      1154,
+      1193
+    ],
+    [
+      1295,
+      1379
+    ],
+    [
+      1448,
+      1492
+    ],
+    [
+      1571,
+      1633
+    ],
+    [
+      1718,
+      1769
+    ]
+  ]
+}
