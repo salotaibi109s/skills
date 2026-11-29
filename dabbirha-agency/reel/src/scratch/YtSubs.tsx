@@ -70,7 +70,12 @@ const shots: ShotDef[] = [
       return (
         <AbsoluteFill style={{ translate: `${j.sx}px ${j.sy}px` }}>
           <Cam l={l} d={d} a={[540, 1000, 1.2]} b={[540, 980, 1.0]}>
-            <div style={{ position: "absolute", top: 720, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 30, direction: "rtl" }}>
+            <div style={{ position: "absolute", top: 590, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+              <div dir="rtl" style={{ padding: "6px 34px 16px", borderRadius: 26, border: `5px solid ${K.red}`, ...chalk, fontSize: 58, color: K.red, scale: String(pop(f, 1, 30, 220, 12)) }}>
+                ▶ يوتيوب
+              </div>
+            </div>
+            <div style={{ position: "absolute", top: 740, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 30, direction: "rtl" }}>
               <Write text="١٠٠٠ مشترك" f={f} t0={2} size={130} />
               <Write text="=" f={f} t0={at("K01", "حسبة") - 8} size={130} color={K.yellow} />
               <Write text="؟" f={f} t0={at("K01", "حسبة")} size={150} color={K.pink} />
@@ -377,6 +382,7 @@ const Cover: React.FC = () => (
     <Board f={0} />
     <div dir="rtl" style={{ position: "absolute", top: 300, left: 40, right: 40, textAlign: "center" }}>
       <div style={{ ...chalk, fontSize: 120, lineHeight: 1.2 }}>أول ١٠٠٠ مشترك</div>
+      <div style={{ display: "inline-block", marginTop: 10, padding: "4px 36px 14px", borderRadius: 26, border: `5px solid ${K.red}`, ...chalk, fontSize: 66, color: K.red }}>▶ في يوتيوب</div>
       <div style={{ ...chalk, fontSize: 170, color: K.yellow, lineHeight: 1.2, marginTop: 20 }}>= ؟ × ؟</div>
       <div style={{ ...chalk, fontSize: 64, color: K.red, marginTop: 50 }}>أغلب الناس يحسبونها غلط ✗</div>
       <div style={{ ...chalk, fontSize: 52, color: K.blue, marginTop: 40 }}>+ معلومة عن الشورتس ما يعرفها كثير ⚠️</div>
@@ -386,7 +392,7 @@ const Cover: React.FC = () => (
       <path d="M 160 1640 L 300 1600 L 420 1620 L 560 1500 L 680 1520 L 820 1330 L 900 1230" stroke={K.yellow} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ filter: "drop-shadow(0 0 3px rgba(255,255,255,0.4))" }} />
       <path d="M 900 1230 L 900 1110 L 1010 1140 L 900 1170" stroke={K.pink} strokeWidth={8} fill="rgba(244,143,177,0.35)" strokeLinejoin="round" />
     </svg>
-    <div style={{ position: "absolute", top: 1040, left: 760, ...chalk, fontSize: 64, color: K.pink }}>١٠٠٠</div>
+    <div style={{ position: "absolute", top: 1185, left: 925, ...chalk, fontSize: 54, color: K.pink }}>١٠٠٠</div>
   </AbsoluteFill>
 );
 

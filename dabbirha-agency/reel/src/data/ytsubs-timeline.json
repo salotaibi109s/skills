@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "durationInFrames": 1964,
+  "durationInFrames": 1985,
   "estimated": false,
   "audio": {
     "vo": true,
@@ -11,76 +11,94 @@
     {
       "id": "K01",
       "from": 0,
-      "durationInFrames": 186,
+      "durationInFrames": 208,
       "transitionFrames": 0,
       "voFrom": 4,
-      "voDurationInFrames": 170,
+      "voDurationInFrames": 196,
       "words": [
+        {
+          "text": "أول",
+          "raw": "أول",
+          "start": 4,
+          "end": 16
+        },
         {
           "text": "ألف",
           "raw": "ألف",
-          "start": 4,
-          "end": 11
+          "start": 17,
+          "end": 23
         },
         {
           "text": "مشترك",
-          "raw": "مشترك…",
-          "start": 14,
-          "end": 35
+          "raw": "مشترك",
+          "start": 26,
+          "end": 40
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 41,
+          "end": 42
+        },
+        {
+          "text": "يوتيوب",
+          "raw": "يوتيوب…",
+          "start": 45,
+          "end": 62
         },
         {
           "text": "مو",
           "raw": "مو",
-          "start": 50,
-          "end": 52
+          "start": 78,
+          "end": 83
         },
         {
           "text": "حظ",
           "raw": "حظ.",
-          "start": 58,
-          "end": 64
+          "start": 89,
+          "end": 95
         },
         {
           "text": "هي",
           "raw": "هي",
-          "start": 76,
-          "end": 81
+          "start": 105,
+          "end": 110
         },
         {
           "text": "حسبة",
           "raw": "حسبة،",
-          "start": 83,
-          "end": 95
+          "start": 112,
+          "end": 124
         },
         {
           "text": "وأغلب",
           "raw": "وأغلب",
-          "start": 110,
-          "end": 122
+          "start": 138,
+          "end": 150
         },
         {
           "text": "الناس",
           "raw": "الناس",
-          "start": 123,
-          "end": 136
+          "start": 152,
+          "end": 162
         },
         {
           "text": "يحسبونها",
           "raw": "يحسبونها",
-          "start": 138,
-          "end": 155
+          "start": 165,
+          "end": 182
         },
         {
           "text": "غلط",
           "raw": "غلط.",
-          "start": 159,
-          "end": 172
+          "start": 185,
+          "end": 194
         }
       ]
     },
     {
       "id": "K02",
-      "from": 186,
+      "from": 208,
       "durationInFrames": 229,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -186,7 +204,7 @@
     },
     {
       "id": "K03",
-      "from": 415,
+      "from": 437,
       "durationInFrames": 200,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -274,7 +292,7 @@
     },
     {
       "id": "K04",
-      "from": 615,
+      "from": 637,
       "durationInFrames": 277,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -398,7 +416,7 @@
     },
     {
       "id": "K05",
-      "from": 892,
+      "from": 914,
       "durationInFrames": 217,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -498,7 +516,7 @@
     },
     {
       "id": "K06",
-      "from": 1109,
+      "from": 1131,
       "durationInFrames": 186,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -574,7 +592,7 @@
     },
     {
       "id": "K07",
-      "from": 1295,
+      "from": 1317,
       "durationInFrames": 248,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -674,8 +692,8 @@
     },
     {
       "id": "K08",
-      "from": 1543,
-      "durationInFrames": 241,
+      "from": 1565,
+      "durationInFrames": 240,
       "transitionFrames": 0,
       "voFrom": 4,
       "voDurationInFrames": 232,
@@ -774,7 +792,7 @@
     },
     {
       "id": "K09",
-      "from": 1784,
+      "from": 1805,
       "durationInFrames": 180,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -858,39 +876,39 @@
   "voiceWindows": [
     [
       4,
-      172
+      194
     ],
     [
-      190,
-      401
+      212,
+      423
     ],
     [
-      419,
-      601
+      441,
+      623
     ],
     [
-      619,
-      878
+      641,
+      900
     ],
     [
-      896,
-      1095
+      918,
+      1117
     ],
     [
-      1113,
-      1281
+      1135,
+      1303
     ],
     [
-      1299,
-      1529
+      1321,
+      1551
     ],
     [
-      1547,
-      1770
+      1569,
+      1792
     ],
     [
-      1788,
-      1951
+      1809,
+      1972
     ]
   ]
 }

@@ -1,6 +1,6 @@
 {
   "audioDir": "ytsubs",
-  "totalFrames": 1964,
+  "totalFrames": 1985,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -25,7 +25,7 @@
       "nominalSeconds": 4,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "ألف مشترك… مو حظ. هي حسبة، وأغلب الناس يحسبونها غلط."
+      "tts": "أول ألف مشترك في يوتيوب… مو حظ. هي حسبة، وأغلب الناس يحسبونها غلط."
     },
     {
       "id": "K02",
