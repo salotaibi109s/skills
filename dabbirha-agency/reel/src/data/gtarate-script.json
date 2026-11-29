@@ -1,0 +1,132 @@
+{
+  "audioDir": "gtarate",
+  "totalFrames": 1900,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "R01",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ولدك عمره خمسطعش ويبغى GTA 6؟ قبل تشتريها… اعرف هالرقم."
+    },
+    {
+      "id": "R02",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "هيئة الإعلام صنّفتها: واحد وعشرين وفوق. وهذا أعلى تصنيف عندنا."
+    },
+    {
+      "id": "R03",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يعني محتواها للكبار: عنف، وألفاظ، ومشاهد ما تناسب الصغار."
+    },
+    {
+      "id": "R04",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "عندك بلايستيشن خمسة؟ ادخل الإعدادات، ثم العائلة والرقابة الأبوية… وحدد عمر الألعاب المسموحة لحساب ولدك."
+    },
+    {
+      "id": "R05",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وإذا إكس بوكس؟ نزّل تطبيق إكس بوكس فاميلي سيتنقز بجوالك… وحدد العمر، وفعّل: اسأل ولي الأمر قبل أي شراء."
+    },
+    {
+      "id": "R06",
+      "nominalSeconds": 8,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والأهم: في البلايستيشن فعّل طلب كلمة المرور عند الشراء، وخل حد الصرف لحساب ولدك صفر… عشان ما تتفاجأ بفاتورة."
+    },
+    {
+      "id": "R07",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ولو أنت فوق الواحد وعشرين… استمتع. ولو عندك عيال، ارسله لأمهم أو لأبوهم."
+    },
+    {
+      "id": "R08",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وتابع دبّرها… عشان بيتك يبقى بأمان."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
