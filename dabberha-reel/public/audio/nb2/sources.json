@@ -1,0 +1,58 @@
+{
+  "voiceover": {
+    "provider": "ElevenLabs Text to Speech (with-timestamps)",
+    "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+    "voice_source": "explicit",
+    "model_id": "eleven_v4",
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1
+    },
+    "generated_at": "2026-11-29T12:35:04.459Z"
+  },
+  "sfx": [
+    {
+      "id": "splash",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Big cartoon liquid splash",
+      "seconds": 1.2
+    },
+    {
+      "id": "wave",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Rushing cartoon wave of liquid flooding, playful",
+      "seconds": 3
+    },
+    {
+      "id": "magic",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Magical sparkle whoosh as a drawing comes to life",
+      "seconds": 1.5
+    },
+    {
+      "id": "waterfall",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Roaring cartoon waterfall",
+      "seconds": 3
+    },
+    {
+      "id": "book",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Notebook slamming shut with a thump",
+      "seconds": 1.2
+    }
+  ],
+  "music": [
+    {
+      "id": "theme",
+      "provider": "ElevenLabs Music",
+      "prompt": "Kids animated action adventure score, playful orchestral with percussion, pizzicato and brass. 0-12s silly comedic bouncy theme. 12-20s sudden alarm, flood rushing action with drums. 20-26s chase with surf-rock style fun energy. 26-30s heroic slow-motion swell. 30-34s magical sparkle. 34-40s exciting river ride action. 40-44s tense waterfall moment. 44-50s floating gentle wonder, celesta. 50-56s happy victory celebration. 56-60s mysterious darkness cliffhanger sting. 60-66s fun upbeat outro resolving cleanly at 66 seconds. No vocals.",
+      "length_ms": 66000,
+      "instrumental": true,
+      "generated_at": "2026-11-29T12:35:27.688Z"
+    }
+  ]
+}

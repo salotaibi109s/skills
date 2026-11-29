@@ -1,6 +1,6 @@
 {
   "audioDir": "nb2",
-  "totalFrames": 1800,
+  "totalFrames": 1715,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -239,12 +239,44 @@
         "style": 0.6,
         "speed": 1.02
       },
-      "nominalSeconds": 0,
+      "nominalSeconds": 14,
       "leadSeconds": 1.4,
       "minSeconds": 3.0,
       "tts": "…ليش طفت الأنوار؟!"
     }
   ],
-  "sfx": [],
-  "music": []
+  "sfx": [
+    {
+      "id": "splash",
+      "seconds": 1.2,
+      "prompt": "Big cartoon liquid splash"
+    },
+    {
+      "id": "wave",
+      "seconds": 3.0,
+      "prompt": "Rushing cartoon wave of liquid flooding, playful"
+    },
+    {
+      "id": "magic",
+      "seconds": 1.5,
+      "prompt": "Magical sparkle whoosh as a drawing comes to life"
+    },
+    {
+      "id": "waterfall",
+      "seconds": 3.0,
+      "prompt": "Roaring cartoon waterfall"
+    },
+    {
+      "id": "book",
+      "seconds": 1.2,
+      "prompt": "Notebook slamming shut with a thump"
+    }
+  ],
+  "music": [
+    {
+      "id": "theme",
+      "prompt": "Kids animated action adventure score, playful orchestral with percussion, pizzicato and brass. 0-12s silly comedic bouncy theme. 12-20s sudden alarm, flood rushing action with drums. 20-26s chase with surf-rock style fun energy. 26-30s heroic slow-motion swell. 30-34s magical sparkle. 34-40s exciting river ride action. 40-44s tense waterfall moment. 44-50s floating gentle wonder, celesta. 50-56s happy victory celebration. 56-60s mysterious darkness cliffhanger sting. 60-66s fun upbeat outro resolving cleanly at 66 seconds. No vocals.",
+      "lengthMs": 66000
+    }
+  ]
 }
