@@ -1,6 +1,6 @@
 {
   "audioDir": "nb4",
-  "totalFrames": 2000,
+  "totalFrames": 1785,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [

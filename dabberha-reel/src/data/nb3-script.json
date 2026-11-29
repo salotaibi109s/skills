@@ -1,6 +1,6 @@
 {
   "audioDir": "nb3",
-  "totalFrames": 2000,
+  "totalFrames": 1730,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
