@@ -10,7 +10,8 @@
       "postId": "446139994",
       "uuid": "798297067001496624",
       "autoPublish": true,
-      "published": false
+      "published": false,
+      "error": "Metricool: You have reached your Metricool account limit."
     },
     {
       "network": "youtube",
@@ -18,9 +19,10 @@
       "postId": "446140027",
       "uuid": "7505798091984684021",
       "autoPublish": true,
-      "published": false
+      "published": false,
+      "error": "Metricool: You have reached your Metricool account limit."
     }
   ],
   "aiLabel": false,
-  "status": "ready"
+  "status": "failed: Metricool account limit — owner will upload manually"
 }
