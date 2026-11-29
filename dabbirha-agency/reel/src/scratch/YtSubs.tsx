@@ -70,8 +70,8 @@ const shots: ShotDef[] = [
       return (
         <AbsoluteFill style={{ translate: `${j.sx}px ${j.sy}px` }}>
           <Cam l={l} d={d} a={[540, 1000, 1.2]} b={[540, 980, 1.0]}>
-            <div style={{ position: "absolute", top: 590, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-              <div dir="rtl" style={{ padding: "6px 34px 16px", borderRadius: 26, border: `5px solid ${K.red}`, ...chalk, fontSize: 58, color: K.red, scale: String(pop(f, 1, 30, 220, 12)) }}>
+            <div style={{ position: "absolute", top: 560, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+              <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 18, padding: "8px 34px 16px", borderRadius: 26, border: `5px solid ${K.red}`, ...chalk, fontSize: 64, color: K.red, scale: String(pop(f, at("K01", "يوتيوب") - 4, 30, 220, 11)) }}>
                 ▶ يوتيوب
               </div>
             </div>
@@ -381,8 +381,8 @@ const Cover: React.FC = () => (
   <AbsoluteFill>
     <Board f={0} />
     <div dir="rtl" style={{ position: "absolute", top: 300, left: 40, right: 40, textAlign: "center" }}>
+      <div style={{ display: "inline-block", padding: "6px 34px 16px", borderRadius: 26, border: `5px solid ${K.red}`, ...chalk, fontSize: 64, color: K.red, marginBottom: 20 }}>▶ يوتيوب</div>
       <div style={{ ...chalk, fontSize: 120, lineHeight: 1.2 }}>أول ١٠٠٠ مشترك</div>
-      <div style={{ display: "inline-block", marginTop: 10, padding: "4px 36px 14px", borderRadius: 26, border: `5px solid ${K.red}`, ...chalk, fontSize: 66, color: K.red }}>▶ في يوتيوب</div>
       <div style={{ ...chalk, fontSize: 170, color: K.yellow, lineHeight: 1.2, marginTop: 20 }}>= ؟ × ؟</div>
       <div style={{ ...chalk, fontSize: 64, color: K.red, marginTop: 50 }}>أغلب الناس يحسبونها غلط ✗</div>
       <div style={{ ...chalk, fontSize: 52, color: K.blue, marginTop: 40 }}>+ معلومة عن الشورتس ما يعرفها كثير ⚠️</div>

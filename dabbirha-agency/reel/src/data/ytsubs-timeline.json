@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "durationInFrames": 1985,
+  "durationInFrames": 1983,
   "estimated": false,
   "audio": {
     "vo": true,
@@ -11,21 +11,21 @@
     {
       "id": "K01",
       "from": 0,
-      "durationInFrames": 208,
+      "durationInFrames": 205,
       "transitionFrames": 0,
       "voFrom": 4,
-      "voDurationInFrames": 196,
+      "voDurationInFrames": 193,
       "words": [
         {
           "text": "أول",
           "raw": "أول",
           "start": 4,
-          "end": 16
+          "end": 14
         },
         {
           "text": "ألف",
           "raw": "ألف",
-          "start": 17,
+          "start": 16,
           "end": 23
         },
         {
@@ -44,61 +44,61 @@
           "text": "يوتيوب",
           "raw": "يوتيوب…",
           "start": 45,
-          "end": 62
+          "end": 64
         },
         {
           "text": "مو",
           "raw": "مو",
           "start": 78,
-          "end": 83
+          "end": 81
         },
         {
           "text": "حظ",
           "raw": "حظ.",
-          "start": 89,
-          "end": 95
+          "start": 83,
+          "end": 93
         },
         {
           "text": "هي",
           "raw": "هي",
-          "start": 105,
-          "end": 110
+          "start": 102,
+          "end": 107
         },
         {
           "text": "حسبة",
           "raw": "حسبة،",
-          "start": 112,
-          "end": 124
+          "start": 110,
+          "end": 122
         },
         {
           "text": "وأغلب",
           "raw": "وأغلب",
-          "start": 138,
-          "end": 150
+          "start": 136,
+          "end": 148
         },
         {
           "text": "الناس",
           "raw": "الناس",
-          "start": 152,
-          "end": 162
+          "start": 149,
+          "end": 160
         },
         {
           "text": "يحسبونها",
           "raw": "يحسبونها",
-          "start": 165,
-          "end": 182
+          "start": 162,
+          "end": 179
         },
         {
           "text": "غلط",
           "raw": "غلط.",
-          "start": 185,
-          "end": 194
+          "start": 183,
+          "end": 191
         }
       ]
     },
     {
       "id": "K02",
-      "from": 208,
+      "from": 205,
       "durationInFrames": 229,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -204,7 +204,7 @@
     },
     {
       "id": "K03",
-      "from": 437,
+      "from": 434,
       "durationInFrames": 200,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -292,7 +292,7 @@
     },
     {
       "id": "K04",
-      "from": 637,
+      "from": 634,
       "durationInFrames": 277,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -416,7 +416,7 @@
     },
     {
       "id": "K05",
-      "from": 914,
+      "from": 911,
       "durationInFrames": 217,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -516,7 +516,7 @@
     },
     {
       "id": "K06",
-      "from": 1131,
+      "from": 1128,
       "durationInFrames": 186,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -592,7 +592,7 @@
     },
     {
       "id": "K07",
-      "from": 1317,
+      "from": 1314,
       "durationInFrames": 248,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -692,8 +692,8 @@
     },
     {
       "id": "K08",
-      "from": 1565,
-      "durationInFrames": 240,
+      "from": 1562,
+      "durationInFrames": 241,
       "transitionFrames": 0,
       "voFrom": 4,
       "voDurationInFrames": 232,
@@ -792,7 +792,7 @@
     },
     {
       "id": "K09",
-      "from": 1805,
+      "from": 1803,
       "durationInFrames": 180,
       "transitionFrames": 0,
       "voFrom": 4,
@@ -876,39 +876,39 @@
   "voiceWindows": [
     [
       4,
-      194
+      191
     ],
     [
-      212,
-      423
+      209,
+      420
     ],
     [
-      441,
-      623
+      438,
+      620
     ],
     [
-      641,
-      900
+      638,
+      897
     ],
     [
-      918,
-      1117
+      915,
+      1114
     ],
     [
-      1135,
-      1303
+      1132,
+      1300
     ],
     [
-      1321,
-      1551
+      1318,
+      1548
     ],
     [
-      1569,
-      1792
+      1566,
+      1789
     ],
     [
-      1809,
-      1972
+      1807,
+      1970
     ]
   ]
 }
