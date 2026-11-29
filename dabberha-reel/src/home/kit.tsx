@@ -52,6 +52,9 @@ export const HOME_GAINS: Record<string, number> = {
   powerup: db(-12),
   zap: db(-12),
   shatter: db(-8),
+  ding: db(-10),
+  correct: db(-11),
+  wrong: db(-11),
 };
 
 /** Per-episode helpers: timing, lip sync and the cast bound to this episode's voices. */

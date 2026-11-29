@@ -19,11 +19,12 @@ export type StickProps = {
   legR?: Limb;
   blink?: number;
   glow?: number;
+  talk?: number;
   ink?: string;
 };
 
 /** Bold black stick hero (feet at x,y). One accent colour per variant. */
-export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, ink = "#111" }) => {
+export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, talk = 0, ink = "#111" }) => {
   const W = 14;
   const hip: [number, number] = [0, -190];
   const sh: [number, number] = [0, -360];
@@ -57,8 +58,8 @@ export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "
         </>
       )}
       {expr === "think" && <path d={`M-46 ${eyesY - 34} l30 8 M16 ${eyesY - 26} l30 -8`} stroke={ink} strokeWidth={7} strokeLinecap="round" />}
-      {expr === "shock" ? (
-        <ellipse cx={0} cy={head[1] + 42} rx={16} ry={20} fill={ink} />
+      {expr === "shock" || talk > 0.2 ? (
+        <ellipse cx={0} cy={head[1] + 40} rx={expr === "shock" ? 16 : 20} ry={expr === "shock" ? 20 : 6 + talk * 16} fill={ink} />
       ) : expr === "think" ? (
         <path d={`M-14 ${head[1] + 42} h28`} stroke={ink} strokeWidth={7} strokeLinecap="round" />
       ) : (

@@ -1,0 +1,161 @@
+{
+  "audioDir": "puzzle1",
+  "totalFrames": 1800,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+      "name": "Abir (Joanna)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "Z01-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.3,
+      "tts": "ثلاث أبواب… وواحد بس وراه كنز! تقدر تلقاه؟"
+    },
+    {
+      "id": "Z02-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "على كل باب لوحة… بس انتبه: لوحة وحدة بس صادقة!"
+    },
+    {
+      "id": "Z03-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "الأول: الكنز هنا. الثاني: الكنز مو هنا. الثالث: الكنز مو في الباب الأول."
+    },
+    {
+      "id": "Z04-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "عندك عشر ثواني… فكّر!"
+    },
+    {
+      "id": "Z05-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 10.8,
+      "tts": "جاتني فكرة! نجرّب كل باب."
+    },
+    {
+      "id": "Z06-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "tts": "لو الكنز ورا الأول… صارت لوحتين صادقة. ما يصير!"
+    },
+    {
+      "id": "Z07-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "tts": "ولو ورا الثالث… برضو لوحتين صادقة. ما يصير!"
+    },
+    {
+      "id": "Z08-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "يعني الكنز… ورا الباب الثاني!"
+    },
+    {
+      "id": "Z09-O",
+      "speaker": "O",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.32,
+        "style": 0.75,
+        "speed": 1.05
+      },
+      "nominalSeconds": 12,
+      "leadSeconds": 1.4,
+      "tts": "حليتها قبلي؟ أنت عبقري! واللغز الجاي… أصعب!"
+    }
+  ],
+  "sfx": [],
+  "music": []
+}
