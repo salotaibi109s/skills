@@ -1,0 +1,112 @@
+{
+  "voiceover": {
+    "provider": "ElevenLabs Text to Speech (with-timestamps)",
+    "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+    "voice_source": "explicit",
+    "model_id": "eleven_v4",
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1
+    },
+    "generated_at": "2026-11-29T12:12:31.451Z"
+  },
+  "sfx": [
+    {
+      "id": "crash",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Cartoon paper ripping burst with a whoosh impact",
+      "seconds": 1.5
+    },
+    {
+      "id": "growl",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Funny cartoon monster growl made of scribbling pencil sounds, not scary",
+      "seconds": 1.5
+    },
+    {
+      "id": "run",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Fast cartoon running footsteps on paper, comedic",
+      "seconds": 3
+    },
+    {
+      "id": "jump",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Cartoon jump whoosh boing",
+      "seconds": 1
+    },
+    {
+      "id": "land",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Cartoon soft landing thud",
+      "seconds": 0.8
+    },
+    {
+      "id": "pageflip",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Notebook page flipping quickly",
+      "seconds": 1
+    },
+    {
+      "id": "slide",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Cartoon sliding down a slide with wind whoosh",
+      "seconds": 2
+    },
+    {
+      "id": "chomp",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Cartoon munching chomp bite",
+      "seconds": 0.8
+    },
+    {
+      "id": "rumble",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Cartoon rumbling stomp, monster approaching, playful",
+      "seconds": 2
+    },
+    {
+      "id": "draw",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Pencil drawing a long line quickly on paper, scratchy",
+      "seconds": 2.5
+    },
+    {
+      "id": "lock",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Satisfying click lock snap",
+      "seconds": 0.8
+    },
+    {
+      "id": "sneeze",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Funny cartoon creature sneeze",
+      "seconds": 1.2
+    },
+    {
+      "id": "clap",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "High five hand clap with sparkle",
+      "seconds": 0.8
+    },
+    {
+      "id": "ding",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Bright idea lightbulb ding",
+      "seconds": 1
+    }
+  ],
+  "music": [
+    {
+      "id": "theme",
+      "provider": "ElevenLabs Music",
+      "prompt": "Kids animated action adventure score, energetic orchestral with heavy playful percussion, pizzicato and brass hits. 0-12s intense comedic chase with driving drums. 12-16s slow-motion heroic swell. 16-20s fun sliding whoosh upbeat. 20-26s ominous playful monster theme, low brass. 26-32s magical idea moment, celesta sparkle. 32-44s heroic teamwork plan building, marching drums rising. 44-48s triumphant hit and silly bounce. 48-54s victory then mysterious cliffhanger sting. 54-62s fun upbeat outro resolving cleanly at 62 seconds. No vocals.",
+      "length_ms": 62000,
+      "instrumental": true,
+      "generated_at": "2026-11-29T12:13:23.635Z"
+    }
+  ]
+}

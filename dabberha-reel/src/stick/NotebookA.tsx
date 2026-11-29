@@ -156,8 +156,8 @@ export const NotebookA: React.FC = () => {
   const s10 = S("B10-N");
   const s11 = S("B11-S");
   const s12 = S("B12-Z");
-  const hi5 = at("B12-Z") - 18;
-  const pencilIn = hi5 + 60;
+  const hi5 = at("B12-Z") - 20;
+  const pencilIn = at("B12-Z") + 20;
   const tbc = pencilIn + 140;
   const endFrom = tbc + 60;
   const total = T.durationInFrames;
@@ -226,8 +226,8 @@ export const NotebookA: React.FC = () => {
                 <Doodle kind="tree" x={880} y={GROUND} s={1.1} />
                 {go ? (
                   <>
-                    <Runner x={420 - (l - 40) * 30} f={f} variant="nouri" expr="shock" talk={tN(f)} speed={0.7} />
-                    <Runner x={640 - (l - 40) * 30} f={f + 7} variant="fahim" expr="shock" talk={tH(f)} speed={0.7} />
+                    <Runner x={420 - (l - 40) * 9} f={f} variant="nouri" expr="shock" talk={tN(f)} speed={0.7} />
+                    <Runner x={640 - (l - 40) * 9} f={f + 7} variant="fahim" expr="shock" talk={tH(f)} speed={0.7} />
                   </>
                 ) : (
                   <>

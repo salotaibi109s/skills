@@ -1,9 +1,9 @@
 {
   "fps": 30,
-  "durationInFrames": 1950,
-  "estimated": true,
+  "durationInFrames": 1740,
+  "estimated": false,
   "audio": {
-    "vo": false,
+    "vo": true,
     "sfx": true,
     "music": true
   },
@@ -14,13 +14,13 @@
       "durationInFrames": 90,
       "transitionFrames": 0,
       "voFrom": 36,
-      "voDurationInFrames": 29,
+      "voDurationInFrames": 50,
       "words": [
         {
           "text": "ارررركض",
           "raw": "ارررركض!!",
           "start": 36,
-          "end": 53
+          "end": 72
         }
       ]
     },
@@ -30,19 +30,19 @@
       "durationInFrames": 108,
       "transitionFrames": 0,
       "voFrom": 18,
-      "voDurationInFrames": 52,
+      "voDurationInFrames": 64,
       "words": [
         {
           "text": "غررررر",
           "raw": "غررررر…",
           "start": 18,
-          "end": 33
+          "end": 44
         },
         {
           "text": "شخبط",
           "raw": "شخبط!",
-          "start": 47,
-          "end": 58
+          "start": 56,
+          "end": 73
         }
       ]
     },
@@ -52,19 +52,19 @@
       "durationInFrames": 84,
       "transitionFrames": 0,
       "voFrom": 18,
-      "voDurationInFrames": 36,
+      "voDurationInFrames": 52,
       "words": [
         {
           "text": "شخبوط",
           "raw": "شخبوط",
           "start": 18,
-          "end": 31
+          "end": 37
         },
         {
           "text": "رجع",
           "raw": "رجع!!",
-          "start": 33,
-          "end": 42
+          "start": 44,
+          "end": 59
         }
       ]
     },
@@ -74,13 +74,13 @@
       "durationInFrames": 126,
       "transitionFrames": 0,
       "voFrom": 42,
-      "voDurationInFrames": 25,
+      "voDurationInFrames": 35,
       "words": [
         {
           "text": "نطّوا",
           "raw": "نطّوا!!",
           "start": 42,
-          "end": 55
+          "end": 64
         }
       ]
     },
@@ -90,13 +90,13 @@
       "durationInFrames": 108,
       "transitionFrames": 0,
       "voFrom": 54,
-      "voDurationInFrames": 29,
+      "voDurationInFrames": 50,
       "words": [
         {
           "text": "ووووهوو",
           "raw": "ووووهوو!",
           "start": 54,
-          "end": 71
+          "end": 97
         }
       ]
     },
@@ -106,29 +106,29 @@
       "durationInFrames": 96,
       "transitionFrames": 0,
       "voFrom": 36,
-      "voDurationInFrames": 36,
+      "voDurationInFrames": 55,
       "words": [
         {
           "text": "شخبط",
           "raw": "شخبط",
           "start": 36,
-          "end": 47
+          "end": 58
         },
         {
           "text": "شخبط",
           "raw": "شخبط!",
-          "start": 49,
-          "end": 60
+          "start": 62,
+          "end": 84
         }
       ]
     },
     {
       "id": "B07-Z",
       "from": 612,
-      "durationInFrames": 108,
+      "durationInFrames": 102,
       "transitionFrames": 0,
       "voFrom": 36,
-      "voDurationInFrames": 75,
+      "voDurationInFrames": 64,
       "words": [
         {
           "text": "هو",
@@ -139,202 +139,202 @@
         {
           "text": "أسرع",
           "raw": "أسرع",
-          "start": 45,
-          "end": 56
+          "start": 47,
+          "end": 53
         },
         {
           "text": "منا",
           "raw": "منا!",
-          "start": 58,
-          "end": 67
+          "start": 56,
+          "end": 65
         },
         {
           "text": "وش",
           "raw": "وش",
-          "start": 79,
-          "end": 86
+          "start": 74,
+          "end": 77
         },
         {
           "text": "نسوي",
           "raw": "نسوي؟",
-          "start": 88,
-          "end": 99
+          "start": 80,
+          "end": 91
         }
       ]
     },
     {
       "id": "B08-N",
-      "from": 720,
-      "durationInFrames": 192,
+      "from": 714,
+      "durationInFrames": 187,
       "transitionFrames": 0,
       "voFrom": 36,
-      "voDurationInFrames": 159,
+      "voDurationInFrames": 150,
       "words": [
         {
           "text": "شخبوط",
           "raw": "شخبوط",
           "start": 36,
-          "end": 49
+          "end": 58
         },
         {
           "text": "ياكل",
           "raw": "ياكل",
-          "start": 51,
-          "end": 62
+          "start": 60,
+          "end": 72
         },
         {
           "text": "الخطوط",
           "raw": "الخطوط",
-          "start": 64,
-          "end": 78
+          "start": 73,
+          "end": 84
         },
         {
           "text": "العوجا",
           "raw": "العوجا…",
-          "start": 80,
-          "end": 95
+          "start": 86,
+          "end": 101
         },
         {
           "text": "بس",
           "raw": "بس",
-          "start": 109,
-          "end": 117
+          "start": 115,
+          "end": 122
         },
         {
           "text": "ما",
           "raw": "ما",
-          "start": 118,
-          "end": 126
+          "start": 125,
+          "end": 130
         },
         {
           "text": "يقدر",
           "raw": "يقدر",
-          "start": 128,
-          "end": 139
+          "start": 132,
+          "end": 142
         },
         {
           "text": "على",
           "raw": "على",
-          "start": 140,
-          "end": 150
+          "start": 144,
+          "end": 146
         },
         {
           "text": "الخط",
           "raw": "الخط",
-          "start": 151,
-          "end": 162
+          "start": 148,
+          "end": 156
         },
         {
           "text": "المستقيم",
           "raw": "المستقيم!",
-          "start": 164,
-          "end": 183
+          "start": 158,
+          "end": 178
         }
       ]
     },
     {
       "id": "B09-H",
-      "from": 912,
+      "from": 901,
       "durationInFrames": 78,
       "transitionFrames": 0,
       "voFrom": 18,
-      "voDurationInFrames": 36,
+      "voDurationInFrames": 37,
       "words": [
         {
           "text": "خلوه",
           "raw": "خلوه",
           "start": 18,
-          "end": 29
+          "end": 32
         },
         {
           "text": "عليّ",
           "raw": "عليّ!",
-          "start": 31,
-          "end": 42
+          "start": 38,
+          "end": 49
         }
       ]
     },
     {
       "id": "B10-N",
-      "from": 990,
+      "from": 979,
       "durationInFrames": 192,
       "transitionFrames": 0,
       "voFrom": 48,
-      "voDurationInFrames": 91,
+      "voDurationInFrames": 81,
       "words": [
         {
           "text": "يمين",
           "raw": "يمين!",
           "start": 48,
-          "end": 59
+          "end": 62
         },
         {
           "text": "الحين",
           "raw": "…الحين!",
-          "start": 70,
-          "end": 83
+          "start": 72,
+          "end": 86
         },
         {
           "text": "سكّر",
           "raw": "سكّر",
-          "start": 98,
-          "end": 109
+          "start": 97,
+          "end": 104
         },
         {
           "text": "الزاوية",
           "raw": "الزاوية!",
-          "start": 111,
-          "end": 127
+          "start": 106,
+          "end": 120
         }
       ]
     },
     {
       "id": "B11-S",
-      "from": 1182,
+      "from": 1171,
       "durationInFrames": 126,
       "transitionFrames": 0,
       "voFrom": 72,
-      "voDurationInFrames": 43,
+      "voDurationInFrames": 52,
       "words": [
         {
           "text": "شخ",
           "raw": "شخ…",
           "start": 72,
-          "end": 79
+          "end": 86
         },
         {
           "text": "بوط",
           "raw": "بوط؟!",
-          "start": 94,
-          "end": 103
+          "start": 102,
+          "end": 113
         }
       ]
     },
     {
       "id": "B12-Z",
-      "from": 1308,
-      "durationInFrames": 642,
+      "from": 1297,
+      "durationInFrames": 443,
       "transitionFrames": 0,
       "voFrom": 72,
-      "voDurationInFrames": 71,
+      "voDurationInFrames": 64,
       "words": [
         {
           "text": "أخيراً",
           "raw": "أخيراً!",
           "start": 72,
-          "end": 87
+          "end": 89
         },
         {
           "text": "مين",
           "raw": "…مين",
-          "start": 98,
-          "end": 107
+          "start": 103,
+          "end": 110
         },
         {
           "text": "هذا",
           "raw": "هذا؟!",
-          "start": 122,
-          "end": 131
+          "start": 114,
+          "end": 125
         }
       ]
     }
@@ -342,51 +342,51 @@
   "voiceWindows": [
     [
       36,
-      53
+      72
     ],
     [
       108,
-      148
+      163
     ],
     [
       216,
-      240
+      257
     ],
     [
       324,
-      337
+      346
     ],
     [
       462,
-      479
+      505
     ],
     [
       552,
-      576
+      600
     ],
     [
       648,
-      711
+      703
     ],
     [
-      756,
-      903
+      750,
+      892
     ],
     [
-      930,
-      954
+      919,
+      950
     ],
     [
-      1038,
-      1117
+      1027,
+      1099
     ],
     [
-      1254,
-      1285
+      1243,
+      1284
     ],
     [
-      1380,
-      1439
+      1369,
+      1422
     ]
   ]
 }

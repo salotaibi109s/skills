@@ -1,6 +1,6 @@
 {
   "audioDir": "nb1",
-  "totalFrames": 1950,
+  "totalFrames": 1740,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -207,12 +207,89 @@
         "style": 0.85,
         "speed": 1.08
       },
-      "nominalSeconds": 11,
+      "nominalSeconds": 20,
       "leadSeconds": 2.4,
       "tts": "أخيراً! …مين هذا؟!",
       "minSeconds": 5.0
     }
   ],
-  "sfx": [],
-  "music": []
+  "sfx": [
+    {
+      "id": "crash",
+      "seconds": 1.5,
+      "prompt": "Cartoon paper ripping burst with a whoosh impact"
+    },
+    {
+      "id": "growl",
+      "seconds": 1.5,
+      "prompt": "Funny cartoon monster growl made of scribbling pencil sounds, not scary"
+    },
+    {
+      "id": "run",
+      "seconds": 3.0,
+      "prompt": "Fast cartoon running footsteps on paper, comedic"
+    },
+    {
+      "id": "jump",
+      "seconds": 1.0,
+      "prompt": "Cartoon jump whoosh boing"
+    },
+    {
+      "id": "land",
+      "seconds": 0.8,
+      "prompt": "Cartoon soft landing thud"
+    },
+    {
+      "id": "pageflip",
+      "seconds": 1.0,
+      "prompt": "Notebook page flipping quickly"
+    },
+    {
+      "id": "slide",
+      "seconds": 2.0,
+      "prompt": "Cartoon sliding down a slide with wind whoosh"
+    },
+    {
+      "id": "chomp",
+      "seconds": 0.8,
+      "prompt": "Cartoon munching chomp bite"
+    },
+    {
+      "id": "rumble",
+      "seconds": 2.0,
+      "prompt": "Cartoon rumbling stomp, monster approaching, playful"
+    },
+    {
+      "id": "draw",
+      "seconds": 2.5,
+      "prompt": "Pencil drawing a long line quickly on paper, scratchy"
+    },
+    {
+      "id": "lock",
+      "seconds": 0.8,
+      "prompt": "Satisfying click lock snap"
+    },
+    {
+      "id": "sneeze",
+      "seconds": 1.2,
+      "prompt": "Funny cartoon creature sneeze"
+    },
+    {
+      "id": "clap",
+      "seconds": 0.8,
+      "prompt": "High five hand clap with sparkle"
+    },
+    {
+      "id": "ding",
+      "seconds": 1.0,
+      "prompt": "Bright idea lightbulb ding"
+    }
+  ],
+  "music": [
+    {
+      "id": "theme",
+      "prompt": "Kids animated action adventure score, energetic orchestral with heavy playful percussion, pizzicato and brass hits. 0-12s intense comedic chase with driving drums. 12-16s slow-motion heroic swell. 16-20s fun sliding whoosh upbeat. 20-26s ominous playful monster theme, low brass. 26-32s magical idea moment, celesta sparkle. 32-44s heroic teamwork plan building, marching drums rising. 44-48s triumphant hit and silly bounce. 48-54s victory then mysterious cliffhanger sting. 54-62s fun upbeat outro resolving cleanly at 62 seconds. No vocals.",
+      "lengthMs": 62000
+    }
+  ]
 }
