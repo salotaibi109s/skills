@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-29-gta6-rating21",
+  "dryRun": false,
+  "production": "reel/ composition GtaRating (59s, Nasser, sunset style), Dabbirha logo end card",
+  "media_url": "https://raw.githubusercontent.com/salotaibi109s/skills/claude/clever-mccarthy-o388zc/dabbirha-agency/episodes/2026-11-29-gta6-rating21/video-vertical.mp4",
+  "posts": [
+    {
+      "network": "tiktok",
+      "scheduled_at": "2026-11-29T09:50:00+03:00",
+      "postId": "446139994",
+      "uuid": "798297067001496624",
+      "autoPublish": true,
+      "published": false
+    },
+    {
+      "network": "youtube",
+      "scheduled_at": "2026-11-29T09:51:00+03:00",
+      "postId": "446140027",
+      "uuid": "7505798091984684021",
+      "autoPublish": true,
+      "published": false
+    }
+  ],
+  "aiLabel": false,
+  "status": "ready"
+}

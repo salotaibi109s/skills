@@ -1,0 +1,26 @@
+{
+  "id": "2026-11-29-gta6-settings",
+  "dryRun": false,
+  "production": "reel/ composition GtaSettings (67s, Nasser, sunset style), Dabbirha logo end card",
+  "media_url": "https://raw.githubusercontent.com/salotaibi109s/skills/claude/clever-mccarthy-o388zc/dabbirha-agency/episodes/2026-11-29-gta6-settings/video-vertical.mp4",
+  "posts": [
+    {
+      "network": "tiktok",
+      "scheduled_at": "2026-11-29T09:40:00+03:00",
+      "postId": "446139908",
+      "uuid": "-8513510686177865807",
+      "autoPublish": true,
+      "published": false
+    },
+    {
+      "network": "youtube",
+      "scheduled_at": "2026-11-29T09:41:00+03:00",
+      "postId": "446139949",
+      "uuid": "8736856757598176843",
+      "autoPublish": true,
+      "published": false
+    }
+  ],
+  "aiLabel": false,
+  "status": "ready"
+}
