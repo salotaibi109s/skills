@@ -1,0 +1,218 @@
+{
+  "audioDir": "nb1",
+  "totalFrames": 1950,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+      "name": "Abir (Joanna)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "B01-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.2,
+      "tts": "ارررركض!!",
+      "minSeconds": 3.0
+    },
+    {
+      "id": "B02-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "غررررر… شخبط!",
+      "minSeconds": 3.6
+    },
+    {
+      "id": "B03-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "شخبوط رجع!!",
+      "minSeconds": 2.8
+    },
+    {
+      "id": "B04-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.4,
+      "tts": "نطّوا!!",
+      "minSeconds": 4.2
+    },
+    {
+      "id": "B05-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.8,
+      "tts": "ووووهوو!",
+      "minSeconds": 3.6
+    },
+    {
+      "id": "B06-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.2,
+      "tts": "شخبط شخبط!",
+      "minSeconds": 3.2
+    },
+    {
+      "id": "B07-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.2,
+      "tts": "هو أسرع منا! وش نسوي؟",
+      "minSeconds": 3.4
+    },
+    {
+      "id": "B08-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.2,
+      "tts": "شخبوط ياكل الخطوط العوجا… بس ما يقدر على الخط المستقيم!",
+      "minSeconds": 5.6
+    },
+    {
+      "id": "B09-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "خلوه عليّ!",
+      "minSeconds": 2.6
+    },
+    {
+      "id": "B10-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.6,
+      "tts": "يمين! …الحين! سكّر الزاوية!",
+      "minSeconds": 6.4
+    },
+    {
+      "id": "B11-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 2.4,
+      "tts": "شخ… بوط؟!",
+      "minSeconds": 4.2
+    },
+    {
+      "id": "B12-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 11,
+      "leadSeconds": 2.4,
+      "tts": "أخيراً! …مين هذا؟!",
+      "minSeconds": 5.0
+    }
+  ],
+  "sfx": [],
+  "music": []
+}

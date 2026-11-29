@@ -21,10 +21,13 @@ export type StickProps = {
   glow?: number;
   talk?: number;
   ink?: string;
+  lean?: number;
+  flip?: boolean;
+  sq?: number;
 };
 
 /** Bold black stick hero (feet at x,y). One accent colour per variant. */
-export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, talk = 0, ink = "#111" }) => {
+export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, talk = 0, ink = "#111", lean = 0, flip = false, sq = 1 }) => {
   const W = 14;
   const hip: [number, number] = [0, -190];
   const sh: [number, number] = [0, -360];
@@ -68,7 +71,7 @@ export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "
     </g>
   );
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s * sq}) rotate(${lean} 0 -190)`}>
       <ellipse cx={0} cy={4} rx={90} ry={12} fill="#000" opacity={0.08} />
       {/* back props */}
       {variant === "zeko" && <rect x={-70} y={-345} width={58} height={110} rx={14} fill={accent} stroke={ink} strokeWidth={6} />}
@@ -119,4 +122,18 @@ export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "
       )}
     </g>
   );
+};
+
+/** Run-cycle limb angles (t = phase in radians, k = intensity 0..1). Figure runs to the right; use flip to run left. */
+export const runPose = (t: number, k = 1) => {
+  const sw = Math.sin(t) * 45 * k;
+  const sw2 = Math.sin(t + Math.PI) * 45 * k;
+  return {
+    legL: [sw, sw - 10 - Math.max(0, -Math.sin(t)) * 70 * k] as [number, number],
+    legR: [sw2, sw2 - 10 - Math.max(0, Math.sin(t)) * 70 * k] as [number, number],
+    armL: [-sw2 * 1.1, -sw2 * 1.1 + 70 * k] as [number, number],
+    armR: [-sw * 1.1, -sw * 1.1 + 70 * k] as [number, number],
+    lean: 14 * k,
+    bob: Math.abs(Math.sin(t)) * 18 * k,
+  };
 };

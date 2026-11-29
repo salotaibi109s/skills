@@ -55,6 +55,19 @@ export const HOME_GAINS: Record<string, number> = {
   ding: db(-10),
   correct: db(-11),
   wrong: db(-11),
+  crash: db(-9),
+  growl: db(-10),
+  run: db(-12),
+  jump: db(-11),
+  land: db(-10),
+  pageflip: db(-10),
+  slide: db(-11),
+  chomp: db(-10),
+  rumble: db(-11),
+  draw: db(-11),
+  lock: db(-9),
+  sneeze: db(-10),
+  clap: db(-9),
 };
 
 /** Per-episode helpers: timing, lip sync and the cast bound to this episode's voices. */
