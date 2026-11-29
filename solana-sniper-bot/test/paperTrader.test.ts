@@ -27,7 +27,8 @@ test('full paper trade: buy -> take-profit -> trailing stop -> closed in profit'
     },
   } as unknown as JupiterT;
 
-  const trader = new PaperTrader(cfg, fake);
+  const events: { type: string; reason?: string }[] = [];
+  const trader = new PaperTrader(cfg, fake, (e) => events.push(e as { type: string; reason?: string }));
   const tokens = 100_000_000n; // 0.1 SOL worth at price 1
   assert.ok(trader.buy('MINT_A', 'pumpfun', { inAmount: 0n, outAmount: tokens, priceImpactPct: 0, route: [] }, 90, {}));
   assert.ok(Math.abs(trader.balanceSol - 0.899) < 1e-9); // 1 - 0.1 - fee
@@ -48,6 +49,11 @@ test('full paper trade: buy -> take-profit -> trailing stop -> closed in profit'
     .trim().split('\n').map((l) => JSON.parse(l)).filter((t) => t.type === 'close');
   assert.equal(closes.length, 1);
   assert.deepEqual(closes[0].reasons, ['take-profit-1', 'take-profit-2', 'trailing-stop']);
+  // Alerts: one buy, two partial sells, then a single "close" for the final full exit
+  assert.deepEqual(
+    events.map((e) => (e.type === 'sell' ? `sell:${e.reason}` : e.type)),
+    ['buy', 'sell:take-profit-1', 'sell:take-profit-2', 'close'],
+  );
   // Sold 50M @1.6 + 25M @2.5 + 25M @1.9 = 0.08 + 0.0625 + 0.0475 = 0.19 SOL,
   // minus 3 sell fees = 0.187; cost was 0.101 -> profit 0.086
   assert.ok(Math.abs(closes[0].pnlSol - 0.086) < 1e-6, `pnl=${closes[0].pnlSol}`);

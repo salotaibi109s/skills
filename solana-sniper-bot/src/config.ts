@@ -49,6 +49,11 @@ export interface Config {
 
   maxOpenPositions: number;
   maxDailyLossSol: number;
+
+  telegramBotToken: string;
+  telegramChatId: string;
+  /** Send a summary every N minutes (0 = off) */
+  telegramSummaryMin: number;
 }
 
 type Env = Record<string, string | undefined>;
@@ -142,5 +147,9 @@ export function loadConfig(env: Env = process.env): Config {
 
     maxOpenPositions: num(env, 'MAX_OPEN_POSITIONS', 3, 1),
     maxDailyLossSol: num(env, 'MAX_DAILY_LOSS_SOL', 0.2),
+
+    telegramBotToken: str(env, 'TELEGRAM_BOT_TOKEN', ''),
+    telegramChatId: str(env, 'TELEGRAM_CHAT_ID', ''),
+    telegramSummaryMin: num(env, 'TELEGRAM_SUMMARY_MIN', 60),
   };
 }

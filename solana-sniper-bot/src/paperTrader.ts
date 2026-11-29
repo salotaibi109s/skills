@@ -4,6 +4,7 @@ import type { Config, Source } from './config';
 import { LAMPORTS_PER_SOL, WSOL_MINT } from './constants';
 import type { Jupiter, Quote } from './jupiter';
 import { appendJsonl, DATA_DIR, log } from './logger';
+import type { TradeEvent } from './notifier';
 import type { TokenMetrics } from './shield';
 import { canOpen, decideExit, utcDay, type AccountState, type PositionState } from './strategy';
 
@@ -35,7 +36,12 @@ export class PaperTrader {
   private state: State;
   private checking = false;
 
-  constructor(private readonly cfg: Config, private readonly jup: Jupiter) {
+  constructor(
+    private readonly cfg: Config,
+    private readonly jup: Jupiter,
+    /** Called on every buy / sell / close (e.g. to send a Telegram alert) */
+    private readonly onEvent: (e: TradeEvent) => void = () => {},
+  ) {
     this.state = existsSync(STATE_FILE)
       ? (JSON.parse(readFileSync(STATE_FILE, 'utf8')) as State)
       : { balanceSol: cfg.paperStartBalanceSol, positions: [], daily: { day: utcDay(Date.now()), pnlSol: 0 } };
@@ -46,6 +52,10 @@ export class PaperTrader {
   }
   get openCount(): number {
     return this.state.positions.length;
+  }
+  get dailyPnlSol(): number {
+    this.rollDay();
+    return this.state.daily.pnlSol;
   }
 
   accountState(): AccountState {
@@ -92,6 +102,18 @@ export class PaperTrader {
     this.save();
     appendJsonl('trades.jsonl', { t: Date.now(), type: 'buy', mint, source, costSol: cost, tokens: tokens.toString(), score, metrics });
     log('buy', `BUY ${mint}`, { sol: cost, score, balance: round(this.state.balanceSol) });
+    this.onEvent({
+      type: 'buy',
+      mint,
+      source,
+      costSol: cost,
+      score,
+      priceImpactPct: metrics.priceImpactPct,
+      roundTripLossPct: metrics.roundTripLossPct,
+      top10Pct: metrics.top10Pct,
+      devPct: metrics.devPct,
+      balanceSol: this.state.balanceSol,
+    });
     return true;
   }
 
@@ -158,10 +180,23 @@ export class PaperTrader {
 
     appendJsonl('trades.jsonl', { t: Date.now(), type: 'sell', mint: pos.mint, reason, proceedsSol, pnlSol: pnl });
     log('sell', `SELL ${round(portion * 100)}% ${pos.mint} (${reason})`, { pnl: round(pnl), balance: round(this.state.balanceSol) });
+    // A full exit is reported once, as "close", to avoid two messages for one action
+    if (!closeAll) {
+      this.onEvent({
+        type: 'sell',
+        mint: pos.mint,
+        reason,
+        soldPct: portion * 100,
+        proceedsSol,
+        pnlSol: pnl,
+        balanceSol: this.state.balanceSol,
+      });
+    }
 
     if (closeAll) {
       this.state.positions = this.state.positions.filter((p) => p !== pos);
       const total = pos.realizedSol - pos.entrySol;
+      const holdMin = (Date.now() - pos.openedAt) / 60_000;
       appendJsonl('trades.jsonl', {
         t: Date.now(),
         type: 'close',
@@ -171,11 +206,20 @@ export class PaperTrader {
         exitSol: pos.realizedSol,
         pnlSol: total,
         pnlPct: (total / pos.entrySol) * 100,
-        holdMin: (Date.now() - pos.openedAt) / 60_000,
+        holdMin,
         reasons: pos.exitReasons,
         score: pos.score,
       });
       log(total >= 0 ? 'buy' : 'error', `CLOSED ${pos.mint}`, { pnl: round(total), reasons: pos.exitReasons });
+      this.onEvent({
+        type: 'close',
+        mint: pos.mint,
+        pnlSol: total,
+        pnlPct: (total / pos.entrySol) * 100,
+        holdMin,
+        reasons: pos.exitReasons,
+        balanceSol: this.state.balanceSol,
+      });
     }
   }
 

@@ -9,7 +9,8 @@
     "report": "tsx src/report.ts",
     "check-token": "tsx src/checkToken.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/*.test.ts"
+    "test": "node --import tsx --test test/*.test.ts",
+    "telegram-test": "tsx src/telegramTest.ts"
   },
   "engines": {
     "node": ">=20"
