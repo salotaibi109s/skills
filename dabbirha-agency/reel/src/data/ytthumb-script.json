@@ -1,0 +1,132 @@
+{
+  "audioDir": "ytthumb",
+  "totalFrames": 1900,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "T01",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الناس تحكم على فيديوك… قبل لا تشوفه. والحكم كله على صورة بحجم ظفرك."
+    },
+    {
+      "id": "T02",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "هذي ثلاث قواعد للصورة المصغرة… والثالثة أغلب القنوات تغلط فيها."
+    },
+    {
+      "id": "T03",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الأولى: ثلاث كلمات بالكثير. الصورة تنشاف صغيرة على الجوال… وأي جملة طويلة، محد بيقراها."
+    },
+    {
+      "id": "T04",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثانية: شي واحد واضح. وجه واحد، أو غرض واحد… بلون يضاد الخلفية. الزحمة تضيّع العين."
+    },
+    {
+      "id": "T05",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثالثة: لا تكرر العنوان. العنوان يقول شي… والصورة تكمّله. مو نفس الكلام مرتين."
+    },
+    {
+      "id": "T06",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وما تدري أي صورة أحسن؟ يوتيوب ستوديو من الكمبيوتر، فيه ميزة اختبار ومقارنة: ترفع لين ثلاث صور لنفس الفيديو…"
+    },
+    {
+      "id": "T07",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ويوريك أي وحدة جابت وقت مشاهدة أكثر. بس انتبه: ما تشتغل على الشورتس."
+    },
+    {
+      "id": "T08",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "احفظ الفيديو قبل تصمم صورتك الجاية… ولو تبغى أحد يدبّر قناتك معك، تابع دبّرها."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
