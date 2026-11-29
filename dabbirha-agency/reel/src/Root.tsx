@@ -79,6 +79,7 @@ import { SevenPrompts, SevenPromptsThumb, p7Timeline } from "./scratch/SevenProm
 import { MistakeStory, MistakeStoryThumb, mistakeTimeline } from "./scratch/MistakeStory";
 import { GtaRating, GtaRatingThumb, GtaSettings, GtaSettingsThumb, gtaRateTimeline, gtaSetTimeline } from "./scratch/GtaSunset";
 import { YtThumbs, YtThumbsThumb, ytThumbTimeline } from "./scratch/YtThumbs";
+import { YtSubs, YtSubsThumb, ytSubsTimeline } from "./scratch/YtSubs";
 import { OilStory, OilStoryThumb, oilTimeline } from "./scratch/OilStory";
 import { Shadwi } from "./shadwi/Shadwi";
 import { Kids } from "./kids/Kids";
@@ -367,6 +368,8 @@ export const RemotionRoot: React.FC = () => {
       <Still id="GtaRatingThumb" component={GtaRatingThumb} width={1080} height={1920} />
       <Composition id="YtThumbs" component={YtThumbs} durationInFrames={ytThumbTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="YtThumbsThumb" component={YtThumbsThumb} width={1080} height={1920} />
+      <Composition id="YtSubs" component={YtSubs} durationInFrames={ytSubsTimeline.durationInFrames} fps={30} width={1080} height={1920} />
+      <Still id="YtSubsThumb" component={YtSubsThumb} width={1080} height={1920} />
       <Composition id="OilStory" component={OilStory} durationInFrames={oilTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="OilStoryThumb" component={OilStoryThumb} width={1080} height={1920} />
       <Composition id="Shadwi" component={Shadwi} durationInFrames={1800} fps={30} width={1080} height={1920} />

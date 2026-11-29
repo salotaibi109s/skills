@@ -1,0 +1,139 @@
+{
+  "audioDir": "ytsubs",
+  "totalFrames": 2100,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "K01",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ألف مشترك… مو حظ. هي حسبة، وأغلب الناس يحسبونها غلط."
+    },
+    {
+      "id": "K02",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "لو كل فيديو يجيب لك عشر مشتركين… تحتاج مية فيديو. ولو يجيب مية… تحتاج عشرة بس."
+    },
+    {
+      "id": "K03",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يعني السؤال مو كم فيديو تنزّل… السؤال: كيف تخلي الفيديو الواحد يجيب أكثر؟"
+    },
+    {
+      "id": "K04",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "أول شي: موضوع الناس تدوّر عليه. اكتب فكرتك في بحث يوتيوب… والاقتراحات اللي تطلع، هي اللي الناس تكتبها فعلاً."
+    },
+    {
+      "id": "K05",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ثاني شي: سلسلة مو فيديو يتيم. اللي يحب الجزء الأول… يشترك عشان ما يفوته الثاني."
+    },
+    {
+      "id": "K06",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ثالث شي: اطلب الاشتراك بوقته. بعد ما تعطيه الفايدة… مو قبلها."
+    },
+    {
+      "id": "K07",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وانتبه لهالمعلومة: ساعات المشاهدة من الشورتس… ما تنحسب ضمن الأربعة آلاف ساعة اللي تحتاجها للربح."
+    },
+    {
+      "id": "K08",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يعني إذا بتوصل بالساعات… تحتاج فيديوهات طويلة. أو عشرة ملايين مشاهدة شورتس خلال تسعين يوم."
+    },
+    {
+      "id": "K09",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "طبّق المعادلة على فيديوك الجاي… ولو تبغى أحد يدبّرها معك، تابع دبّرها."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
