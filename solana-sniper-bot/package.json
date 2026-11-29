@@ -1,0 +1,26 @@
+{
+  "name": "solana-sniper-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paper-trading Solana new-token bot: radar, safety filters, scoring, simulated execution and exits.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "report": "tsx src/report.ts",
+    "check-token": "tsx src/checkToken.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
