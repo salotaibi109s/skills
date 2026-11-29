@@ -1,0 +1,218 @@
+{
+  "audioDir": "nb4",
+  "totalFrames": 2000,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+      "name": "Abir (Joanna)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "D01-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.5,
+        "style": 0.45,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 4.0,
+      "tts": "ما أبي أرجع… كلهم يضحكون علي."
+    },
+    {
+      "id": "D02-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.2,
+      "minSeconds": 6.0,
+      "tts": "ههه! شوفوا… أبو أربع عيون!"
+    },
+    {
+      "id": "D03-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.2,
+      "tts": "وين فهيم؟ من الصبح ما شفته!"
+    },
+    {
+      "id": "D04-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.5,
+        "style": 0.45,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "minSeconds": 4.0,
+      "tts": "آخر مرة شفناه… لما قلت له أربع عيون."
+    },
+    {
+      "id": "D05-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.4,
+      "tts": "شخبط… شخبط…"
+    },
+    {
+      "id": "D06-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.5,
+        "style": 0.45,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.4,
+      "minSeconds": 5.0,
+      "tts": "فهيم… أنا غلطت. الكلمة اللي قلتها جرحتك. آسف."
+    },
+    {
+      "id": "D07-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.5,
+        "style": 0.45,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "minSeconds": 2.8,
+      "tts": "بس… نظارتي انكسرت."
+    },
+    {
+      "id": "D08-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.8,
+      "tts": "ونظارتك الجديدة… أحلى نظارة بالدفتر!"
+    },
+    {
+      "id": "D09-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "minSeconds": 5.0,
+      "tts": "يلا… خلوه عليّ!"
+    },
+    {
+      "id": "D10-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 6.0,
+      "tts": "إذا أحد تنمّر عليك: قل له وقّف… ابعد عنه… وقل لكبير تثق فيه!"
+    },
+    {
+      "id": "D11-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "minSeconds": 3.2,
+      "tts": "أوه! كيف تشوف بهذي؟!"
+    },
+    {
+      "id": "D12-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 14,
+      "leadSeconds": 0.4,
+      "minSeconds": 3.0,
+      "tts": "عشان كذا أحتاجها!"
+    }
+  ],
+  "sfx": [],
+  "music": []
+}

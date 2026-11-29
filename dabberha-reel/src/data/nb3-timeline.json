@@ -1,0 +1,616 @@
+{
+  "fps": 30,
+  "durationInFrames": 2000,
+  "estimated": true,
+  "audio": {
+    "vo": false,
+    "sfx": true,
+    "music": true
+  },
+  "scenes": [
+    {
+      "id": "E01-G",
+      "from": 0,
+      "durationInFrames": 145,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 124,
+      "words": [
+        {
+          "text": "تعالي",
+          "raw": "تعالي",
+          "start": 24,
+          "end": 37
+        },
+        {
+          "text": "معي",
+          "raw": "معي",
+          "start": 39,
+          "end": 48
+        },
+        {
+          "text": "للصفحة",
+          "raw": "للصفحة",
+          "start": 50,
+          "end": 64
+        },
+        {
+          "text": "الأخيرة",
+          "raw": "الأخيرة…",
+          "start": 66,
+          "end": 83
+        },
+        {
+          "text": "عندي",
+          "raw": "عندي",
+          "start": 97,
+          "end": 108
+        },
+        {
+          "text": "حلاوة",
+          "raw": "حلاوة",
+          "start": 110,
+          "end": 123
+        },
+        {
+          "text": "أكثر",
+          "raw": "أكثر!",
+          "start": 125,
+          "end": 136
+        }
+      ]
+    },
+    {
+      "id": "E02-L",
+      "from": 145,
+      "durationInFrames": 108,
+      "transitionFrames": 0,
+      "voFrom": 30,
+      "voDurationInFrames": 69,
+      "words": [
+        {
+          "text": "ما",
+          "raw": "ما",
+          "start": 30,
+          "end": 37
+        },
+        {
+          "text": "راح",
+          "raw": "راح",
+          "start": 39,
+          "end": 48
+        },
+        {
+          "text": "يلقوني",
+          "raw": "يلقوني",
+          "start": 50,
+          "end": 65
+        },
+        {
+          "text": "هنا",
+          "raw": "هنا",
+          "start": 67,
+          "end": 76
+        },
+        {
+          "text": "أبد",
+          "raw": "أبد!",
+          "start": 78,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "id": "E03-Z",
+      "from": 253,
+      "durationInFrames": 102,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 84,
+      "words": [
+        {
+          "text": "لولو",
+          "raw": "لولو؟!",
+          "start": 18,
+          "end": 29
+        },
+        {
+          "text": "وينك",
+          "raw": "وينك؟",
+          "start": 40,
+          "end": 51
+        },
+        {
+          "text": "اللعبة",
+          "raw": "اللعبة",
+          "start": 63,
+          "end": 78
+        },
+        {
+          "text": "خلصت",
+          "raw": "خلصت!",
+          "start": 79,
+          "end": 90
+        }
+      ]
+    },
+    {
+      "id": "E04-N",
+      "from": 355,
+      "durationInFrames": 178,
+      "transitionFrames": 0,
+      "voFrom": 36,
+      "voDurationInFrames": 145,
+      "words": [
+        {
+          "text": "اللي",
+          "raw": "اللي",
+          "start": 36,
+          "end": 47
+        },
+        {
+          "text": "ما",
+          "raw": "ما",
+          "start": 49,
+          "end": 56
+        },
+        {
+          "text": "تعرفه",
+          "raw": "تعرفه…",
+          "start": 58,
+          "end": 71
+        },
+        {
+          "text": "لا",
+          "raw": "لا",
+          "start": 85,
+          "end": 93
+        },
+        {
+          "text": "تروح",
+          "raw": "تروح",
+          "start": 94,
+          "end": 105
+        },
+        {
+          "text": "معه",
+          "raw": "معه،",
+          "start": 107,
+          "end": 116
+        },
+        {
+          "text": "حتى",
+          "raw": "حتى",
+          "start": 123,
+          "end": 132
+        },
+        {
+          "text": "لو",
+          "raw": "لو",
+          "start": 134,
+          "end": 141
+        },
+        {
+          "text": "عطاك",
+          "raw": "عطاك",
+          "start": 143,
+          "end": 154
+        },
+        {
+          "text": "حلاوة",
+          "raw": "حلاوة!",
+          "start": 156,
+          "end": 169
+        }
+      ]
+    },
+    {
+      "id": "E05-L",
+      "from": 533,
+      "durationInFrames": 84,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 64,
+      "words": [
+        {
+          "text": "لا",
+          "raw": "لا!",
+          "start": 18,
+          "end": 25
+        },
+        {
+          "text": "أنا",
+          "raw": "أنا",
+          "start": 37,
+          "end": 46
+        },
+        {
+          "text": "ما",
+          "raw": "ما",
+          "start": 48,
+          "end": 55
+        },
+        {
+          "text": "أعرفك",
+          "raw": "أعرفك.",
+          "start": 57,
+          "end": 70
+        }
+      ]
+    },
+    {
+      "id": "E06-G",
+      "from": 617,
+      "durationInFrames": 96,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 76,
+      "words": [
+        {
+          "text": "بس",
+          "raw": "بس",
+          "start": 18,
+          "end": 25
+        },
+        {
+          "text": "شوي",
+          "raw": "شوي…",
+          "start": 27,
+          "end": 36
+        },
+        {
+          "text": "الحلاوة",
+          "raw": "الحلاوة",
+          "start": 51,
+          "end": 67
+        },
+        {
+          "text": "بتذوب",
+          "raw": "بتذوب!",
+          "start": 69,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "id": "E07-L",
+      "from": 713,
+      "durationInFrames": 90,
+      "transitionFrames": 0,
+      "voFrom": 15,
+      "voDurationInFrames": 57,
+      "words": [
+        {
+          "text": "نووووري",
+          "raw": "نووووري!!",
+          "start": 15,
+          "end": 32
+        },
+        {
+          "text": "زيكوووو",
+          "raw": "زيكوووو!!",
+          "start": 43,
+          "end": 60
+        }
+      ]
+    },
+    {
+      "id": "E08-H",
+      "from": 803,
+      "durationInFrames": 106,
+      "transitionFrames": 0,
+      "voFrom": 42,
+      "voDurationInFrames": 67,
+      "words": [
+        {
+          "text": "لحظة",
+          "raw": "لحظة…",
+          "start": 42,
+          "end": 53
+        },
+        {
+          "text": "هالشعر",
+          "raw": "هالشعر",
+          "start": 67,
+          "end": 82
+        },
+        {
+          "text": "أعرفه",
+          "raw": "أعرفه!",
+          "start": 84,
+          "end": 97
+        }
+      ]
+    },
+    {
+      "id": "E09-Z",
+      "from": 909,
+      "durationInFrames": 90,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 29,
+      "words": [
+        {
+          "text": "شخبوووط",
+          "raw": "شخبوووط؟!",
+          "start": 24,
+          "end": 41
+        }
+      ]
+    },
+    {
+      "id": "E10-S",
+      "from": 999,
+      "durationInFrames": 119,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 98,
+      "words": [
+        {
+          "text": "شخ",
+          "raw": "شخ…",
+          "start": 24,
+          "end": 31
+        },
+        {
+          "text": "كنت",
+          "raw": "كنت",
+          "start": 46,
+          "end": 55
+        },
+        {
+          "text": "بس",
+          "raw": "بس",
+          "start": 57,
+          "end": 64
+        },
+        {
+          "text": "أبي",
+          "raw": "أبي",
+          "start": 66,
+          "end": 75
+        },
+        {
+          "text": "أحد",
+          "raw": "أحد",
+          "start": 77,
+          "end": 86
+        },
+        {
+          "text": "يلعب",
+          "raw": "يلعب",
+          "start": 88,
+          "end": 99
+        },
+        {
+          "text": "معي",
+          "raw": "معي.",
+          "start": 101,
+          "end": 110
+        }
+      ]
+    },
+    {
+      "id": "E11-N",
+      "from": 1118,
+      "durationInFrames": 143,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 128,
+      "words": [
+        {
+          "text": "تبي",
+          "raw": "تبي",
+          "start": 18,
+          "end": 27
+        },
+        {
+          "text": "تلعب",
+          "raw": "تلعب؟",
+          "start": 29,
+          "end": 40
+        },
+        {
+          "text": "تعال",
+          "raw": "تعال",
+          "start": 51,
+          "end": 62
+        },
+        {
+          "text": "قدام",
+          "raw": "قدام",
+          "start": 64,
+          "end": 75
+        },
+        {
+          "text": "الكل",
+          "raw": "الكل…",
+          "start": 77,
+          "end": 88
+        },
+        {
+          "text": "مو",
+          "raw": "مو",
+          "start": 103,
+          "end": 110
+        },
+        {
+          "text": "تخدع",
+          "raw": "تخدع",
+          "start": 112,
+          "end": 123
+        },
+        {
+          "text": "أحد",
+          "raw": "أحد.",
+          "start": 125,
+          "end": 134
+        }
+      ]
+    },
+    {
+      "id": "E12-L",
+      "from": 1261,
+      "durationInFrames": 170,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 154,
+      "words": [
+        {
+          "text": "لا",
+          "raw": "لا",
+          "start": 18,
+          "end": 25
+        },
+        {
+          "text": "تروح",
+          "raw": "تروح",
+          "start": 27,
+          "end": 38
+        },
+        {
+          "text": "مع",
+          "raw": "مع",
+          "start": 40,
+          "end": 47
+        },
+        {
+          "text": "غريب",
+          "raw": "غريب…",
+          "start": 49,
+          "end": 60
+        },
+        {
+          "text": "ابعد",
+          "raw": "ابعد",
+          "start": 75,
+          "end": 86
+        },
+        {
+          "text": "واصرخ",
+          "raw": "واصرخ…",
+          "start": 87,
+          "end": 100
+        },
+        {
+          "text": "وقل",
+          "raw": "وقل",
+          "start": 115,
+          "end": 124
+        },
+        {
+          "text": "لكبير",
+          "raw": "لكبير",
+          "start": 126,
+          "end": 139
+        },
+        {
+          "text": "تثق",
+          "raw": "تثق",
+          "start": 140,
+          "end": 150
+        },
+        {
+          "text": "فيه",
+          "raw": "فيه!",
+          "start": 151,
+          "end": 161
+        }
+      ]
+    },
+    {
+      "id": "E13-S",
+      "from": 1431,
+      "durationInFrames": 569,
+      "transitionFrames": 0,
+      "voFrom": 24,
+      "voDurationInFrames": 102,
+      "words": [
+        {
+          "text": "يع",
+          "raw": "يع!",
+          "start": 24,
+          "end": 31
+        },
+        {
+          "text": "الحلاوة",
+          "raw": "الحلاوة",
+          "start": 43,
+          "end": 59
+        },
+        {
+          "text": "مرسومة",
+          "raw": "مرسومة…",
+          "start": 61,
+          "end": 76
+        },
+        {
+          "text": "طعمها",
+          "raw": "طعمها",
+          "start": 90,
+          "end": 103
+        },
+        {
+          "text": "ورق",
+          "raw": "ورق!",
+          "start": 105,
+          "end": 114
+        }
+      ]
+    }
+  ],
+  "voiceWindows": [
+    [
+      24,
+      136
+    ],
+    [
+      175,
+      232
+    ],
+    [
+      271,
+      343
+    ],
+    [
+      391,
+      524
+    ],
+    [
+      551,
+      603
+    ],
+    [
+      635,
+      699
+    ],
+    [
+      728,
+      773
+    ],
+    [
+      845,
+      900
+    ],
+    [
+      933,
+      950
+    ],
+    [
+      1023,
+      1109
+    ],
+    [
+      1136,
+      1252
+    ],
+    [
+      1279,
+      1422
+    ],
+    [
+      1455,
+      1545
+    ]
+  ]
+}

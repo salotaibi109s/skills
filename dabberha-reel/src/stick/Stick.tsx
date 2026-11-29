@@ -26,10 +26,11 @@ export type StickProps = {
   sq?: number;
   noLegR?: boolean;
   legRLen?: number;
+  specs?: "none" | "cracked" | "new" | "wear";
 };
 
 /** Bold black stick hero (feet at x,y). One accent colour per variant. */
-export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, talk = 0, ink = "#111", lean = 0, flip = false, sq = 1, noLegR = false, legRLen = 1 }) => {
+export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "happy", armL = [-25, -10], armR = [25, 10], legL = [-12, -4], legR = [12, 4], blink = 0, glow = 0, talk = 0, ink = "#111", lean = 0, flip = false, sq = 1, noLegR = false, legRLen = 1, specs }) => {
   const W = 14;
   const hip: [number, number] = [0, -190];
   const sh: [number, number] = [0, -360];
@@ -106,14 +107,14 @@ export const StickHero: React.FC<StickProps> = ({ x, y, s = 1, variant, expr = "
           {face}
         </g>
       )}
-      {variant === "fahim" && (
-        <g>
-          <path d={`M-6 ${head[1] - r + 2} q-6 -46 30 -54 q34 -6 34 24 q0 20 -22 26`} stroke={ink} strokeWidth={10} fill="none" strokeLinecap="round" />
-          <g stroke={ink} strokeWidth={7} fill="rgba(255,255,255,0.15)">
-            <rect x={-62} y={eyesY - 26} width={54} height={46} rx={14} />
-            <rect x={8} y={eyesY - 26} width={54} height={46} rx={14} />
-            <path d={`M-8 ${eyesY - 6} h16`} />
-          </g>
+      {variant === "fahim" && <path d={`M-6 ${head[1] - r + 2} q-6 -46 30 -54 q34 -6 34 24 q0 20 -22 26`} stroke={ink} strokeWidth={10} fill="none" strokeLinecap="round" />}
+      {((variant === "fahim" && specs !== "none") || specs === "wear") && (
+        <g stroke={specs === "new" ? "#7B3FE4" : ink} strokeWidth={specs === "new" ? 9 : 7} fill={specs === "new" ? "rgba(166,108,255,0.18)" : "rgba(255,255,255,0.15)"}>
+          <rect x={-62} y={eyesY - 26} width={54} height={46} rx={specs === "new" ? 23 : 14} />
+          <rect x={8} y={eyesY - 26} width={54} height={46} rx={specs === "new" ? 23 : 14} />
+          <path d={`M-8 ${eyesY - 6} h16`} />
+          {specs === "cracked" && <path d={`M-50 ${eyesY - 20} l14 14 l-8 10 l16 14 M20 ${eyesY + 16} l14 -16 l10 6 l12 -18`} stroke={ink} strokeWidth={4} fill="none" />}
+          {specs === "new" && <path d={`M62 ${eyesY - 14} l20 -16`} stroke="#7B3FE4" strokeWidth={6} />}
         </g>
       )}
       {variant === "lulu" && (

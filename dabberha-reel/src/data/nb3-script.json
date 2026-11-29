@@ -1,0 +1,234 @@
+{
+  "audioDir": "nb3",
+  "totalFrames": 2000,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+      "name": "Abir (Joanna)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "E01-G",
+      "speaker": "G",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.7,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 4.0,
+      "tts": "تعالي معي للصفحة الأخيرة… عندي حلاوة أكثر!"
+    },
+    {
+      "id": "E02-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "minSeconds": 3.6,
+      "tts": "ما راح يلقوني هنا أبد!"
+    },
+    {
+      "id": "E03-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "minSeconds": 3.4,
+      "tts": "لولو؟! وينك؟ اللعبة خلصت!"
+    },
+    {
+      "id": "E04-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.5,
+        "style": 0.45,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.2,
+      "minSeconds": 4.6,
+      "tts": "اللي ما تعرفه… لا تروح معه، حتى لو عطاك حلاوة!"
+    },
+    {
+      "id": "E05-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "minSeconds": 2.8,
+      "tts": "لا! أنا ما أعرفك."
+    },
+    {
+      "id": "E06-G",
+      "speaker": "G",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.7,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "minSeconds": 3.2,
+      "tts": "بس شوي… الحلاوة بتذوب!"
+    },
+    {
+      "id": "E07-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "minSeconds": 3.0,
+      "tts": "نووووري!! زيكوووو!!"
+    },
+    {
+      "id": "E08-H",
+      "speaker": "H",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.4,
+      "minSeconds": 3.4,
+      "tts": "لحظة… هالشعر أعرفه!"
+    },
+    {
+      "id": "E09-Z",
+      "speaker": "Z",
+      "voiceId": "CWVr3UPCDYlT6oZmdrEG",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.0,
+      "tts": "شخبوووط؟!"
+    },
+    {
+      "id": "E10-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.5,
+        "style": 0.45,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.6,
+      "tts": "شخ… كنت بس أبي أحد يلعب معي."
+    },
+    {
+      "id": "E11-N",
+      "speaker": "N",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.5,
+        "style": 0.45,
+        "speed": 0.95
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "minSeconds": 3.8,
+      "tts": "تبي تلعب؟ تعال قدام الكل… مو تخدع أحد."
+    },
+    {
+      "id": "E12-L",
+      "speaker": "L",
+      "voiceId": "4uJbyDJGijiDphW2T3vP",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.38,
+        "style": 0.6,
+        "speed": 1.02
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "minSeconds": 5.0,
+      "tts": "لا تروح مع غريب… ابعد واصرخ… وقل لكبير تثق فيه!"
+    },
+    {
+      "id": "E13-S",
+      "speaker": "S",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.28,
+        "style": 0.85,
+        "speed": 1.08
+      },
+      "nominalSeconds": 14,
+      "leadSeconds": 0.8,
+      "minSeconds": 3.0,
+      "tts": "يع! الحلاوة مرسومة… طعمها ورق!"
+    }
+  ],
+  "sfx": [],
+  "music": []
+}
