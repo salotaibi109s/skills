@@ -1,0 +1,160 @@
+{
+  "audioDir": "ytstory",
+  "totalFrames": 3200,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "تخيّل… تنزّل ثلاثين فيديو، وتجيك عشرة آلاف مشاهدة… وتفتح عدد المشتركين: اثنعش."
+    },
+    {
+      "id": "S02",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وتقول: المحتوى زين… وين الخلل؟ غالباً مو في المحتوى… في خمس إعدادات بالاستوديو."
+    },
+    {
+      "id": "S03",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "فيديو عربي قرابة مليون مشاهدة جمعها… راجعتها مع صفحات يوتيوب الرسمية، وطلعت وحدة منها خرافة. خلك للآخر."
+    },
+    {
+      "id": "S04",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "أول وحدة: الجمهور. تخيّل اخترت «مخصص للأطفال» وقناتك مو للأطفال… يوتيوب يقفل التعليقات، والجرس، وشاشة النهاية. يعني المشاهد يجيك… وما عنده طريق يرجع."
+    },
+    {
+      "id": "S05",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والعكس صحيح: لو محتواك للأطفال فعلاً، لازم تختاره… هذا قانون، مو تسويق."
+    },
+    {
+      "id": "S06",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثاني: قوائم التشغيل. المشاهد خلص فيديوك… ووش بعده؟ إذا ما عندك قائمة، ممكن يقترح له يوتيوب فيديو من قناة ثانية."
+    },
+    {
+      "id": "S07",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "رتّب فيديوهاتك سلاسل… وخل أول قائمة: «ابدأ من هنا»."
+    },
+    {
+      "id": "S08",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثالث: شاشة النهاية. آخر خمس لين عشرين ثانية من الفيديو… أغلب الناس يحطون زر اشتراك بس. حط قائمة التشغيل… خله يكمل عندك."
+    },
+    {
+      "id": "S09",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الرابع: البطاقات. ذكرت فيديو قديم؟ حط بطاقة بنفس الثانية… تطلع له فوق بالزاوية."
+    },
+    {
+      "id": "S10",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والخامس… الخرافة. قالوا: علامة الذكاء الاصطناعي تنزّل مشاهداتك. يوتيوب نفسه كاتب: الإفصاح ما يقلل جمهورك، ولا يأثر على الربح."
+    },
+    {
+      "id": "S11",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والمطلوب تعلّم عليه بس إذا المحتوى يبان حقيقي… مثل صوت شخص معروف، أو مشهد يبان واقعي."
+    },
+    {
+      "id": "S12",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ارجع لقناتك الحين… وقل لي بالتعليقات: كم إعداد من الخمسة كان عندك غلط؟ وتابع دبّرها."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
