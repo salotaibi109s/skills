@@ -1,0 +1,13 @@
+{
+  "id": "2026-11-29-yt-first-1000",
+  "posts": [
+    {
+      "network": "youtube",
+      "published": true,
+      "manualUpload": true,
+      "publicUrl": "https://www.youtube.com/shorts/Bx3ZiiXlydk"
+    }
+  ],
+  "aiLabel": false,
+  "status": "ready"
+}

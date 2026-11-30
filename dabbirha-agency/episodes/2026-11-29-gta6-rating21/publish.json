@@ -19,10 +19,12 @@
       "postId": "446140027",
       "uuid": "7505798091984684021",
       "autoPublish": true,
-      "published": false,
-      "error": "Metricool: You have reached your Metricool account limit."
+      "published": true,
+      "publicUrl": "https://www.youtube.com/shorts/PgmRckgrIbw",
+      "manualUpload": true
     }
   ],
   "aiLabel": false,
-  "status": "failed: Metricool account limit — owner will upload manually"
+  "status": "ready",
+  "note": "YouTube uploaded manually by owner; TikTok status unknown"
 }
