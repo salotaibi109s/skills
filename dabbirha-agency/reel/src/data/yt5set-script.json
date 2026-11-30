@@ -1,0 +1,146 @@
+{
+  "audioDir": "yt5set",
+  "totalFrames": 2580,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "H01",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "فيديو عربي جاب قرابة مليون مشاهدة… يقول: غيّر خمس إعدادات بيوتيوب، وقناتك تتغير."
+    },
+    {
+      "id": "H02",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "راجعتها وحدة وحدة مع صفحات يوتيوب الرسمية… وطلعت وحدة منها خرافة. خمّن أي وحدة، والجواب بالآخر."
+    },
+    {
+      "id": "H03",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الأول: الجمهور. إذا اخترت «مخصص للأطفال»، يوتيوب يقفل التعليقات، والجرس، والبطاقات، وشاشات النهاية."
+    },
+    {
+      "id": "H04",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "بس انتبه: هذا مو اختيار تسويقي. إذا محتواك للأطفال فعلاً… لازم تختاره، وإلا تتعرض لعقوبات."
+    },
+    {
+      "id": "H05",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثاني: قوائم التشغيل. رتّب فيديوهاتك كسلسلة… عشان اللي يخلص فيديو، يكمل اللي بعده بدل ما يطلع."
+    },
+    {
+      "id": "H06",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثالث: شاشة النهاية. آخر خمس لين عشرين ثانية من الفيديو الطويل… خلها توديه لقائمة تشغيل، مو بس زر اشتراك."
+    },
+    {
+      "id": "H07",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الرابع: البطاقات. جبت طاري فيديو ثاني وأنت تتكلم؟ حط بطاقة بنفس اللحظة… وتطلع له بزاوية الفيديو."
+    },
+    {
+      "id": "H08",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والخامس… الخرافة: علامة الذكاء الاصطناعي. يقولون تنزّل مشاهداتك."
+    },
+    {
+      "id": "H09",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "بس يوتيوب نفسه يقول: الإفصاح ما يقلل جمهورك، ولا يأثر على الربح. والمطلوب تعلّم عليه بس إذا المحتوى يبان حقيقي."
+    },
+    {
+      "id": "H10",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "كم وحدة كنت مصدّقها؟ قل لي تحت… ولو تبغى أحد يدبّر قناتك معك، تابع دبّرها."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}

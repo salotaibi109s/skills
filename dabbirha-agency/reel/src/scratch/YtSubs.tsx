@@ -9,11 +9,11 @@ import { ar, Captions, clamp, ease, jolt, makeStory, MusicBed, pop, RedVignette,
 export const ytSubsTimeline = data as TimelineData;
 const { Sfx, SceneVoice, at, start } = makeStory(ytSubsTimeline, "audio/ytsubs");
 const T = ytSubsTimeline.durationInFrames;
-const K = { board: "#1E2B27", board2: "#243530", chalk: "#F3F0E6", yellow: "#F6D860", pink: "#F48FB1", blue: "#8FD3F4", green: "#9BE38F", red: "#FF6B6B", wood: "#6B4A2E" };
-const chalk = { fontFamily: SANS, fontWeight: 700, color: K.chalk, textShadow: "0 0 3px rgba(255,255,255,0.45), 0 0 1px rgba(255,255,255,0.8)" } as const;
+export const K = { board: "#1E2B27", board2: "#243530", chalk: "#F3F0E6", yellow: "#F6D860", pink: "#F48FB1", blue: "#8FD3F4", green: "#9BE38F", red: "#FF6B6B", wood: "#6B4A2E" };
+export const chalk = { fontFamily: SANS, fontWeight: 700, color: K.chalk, textShadow: "0 0 3px rgba(255,255,255,0.45), 0 0 1px rgba(255,255,255,0.8)" } as const;
 
 // ------------------------------------------------------------ board
-const Board: React.FC<{ f: number }> = ({ f }) => (
+export const Board: React.FC<{ f: number }> = ({ f }) => (
   <AbsoluteFill style={{ background: `radial-gradient(120% 90% at 50% 40%, ${K.board2} 0%, ${K.board} 60%, #142019 100%)`, overflow: "hidden" }}>
     {Array.from({ length: 9 }).map((_, i) => (
       <div key={i} style={{ position: "absolute", left: random(`sm${i}`) * 1080 - 250, top: random(`sn${i}`) * 1920 - 150, width: 500, height: 300, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(255,255,255,0.06), rgba(255,255,255,0))", rotate: `${random(`so${i}`) * 180}deg` }} />
@@ -34,7 +34,7 @@ const Board: React.FC<{ f: number }> = ({ f }) => (
 );
 
 /** Chalk text that "writes" in from right to left (RTL reveal). */
-const Write: React.FC<{ text: string; f: number; t0: number; dur?: number; size?: number; color?: string; style?: React.CSSProperties; ltr?: boolean }> = ({ text, f, t0, dur = 12, size = 90, color = K.chalk, style, ltr }) => {
+export const Write: React.FC<{ text: string; f: number; t0: number; dur?: number; size?: number; color?: string; style?: React.CSSProperties; ltr?: boolean }> = ({ text, f, t0, dur = 12, size = 90, color = K.chalk, style, ltr }) => {
   const k = ease(f, t0 - 2, t0 + dur);
   if (k <= 0) return null;
   const clip = ltr ? `inset(0 ${(1 - k) * 100}% 0 0)` : `inset(0 0 0 ${(1 - k) * 100}%)`;
@@ -46,7 +46,7 @@ const Write: React.FC<{ text: string; f: number; t0: number; dur?: number; size?
 };
 
 /** Chalk stroke path that draws on. */
-const Draw: React.FC<{ d: string; f: number; t0: number; dur?: number; color?: string; w?: number; len?: number }> = ({ d, f, t0, dur = 14, color = K.chalk, w = 9, len = 1600 }) => {
+export const Draw: React.FC<{ d: string; f: number; t0: number; dur?: number; color?: string; w?: number; len?: number }> = ({ d, f, t0, dur = 14, color = K.chalk, w = 9, len = 1600 }) => {
   const k = ease(f, t0 - 2, t0 + dur);
   return <path d={d} stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={len} strokeDashoffset={len * (1 - k)} opacity={0.92} style={{ filter: "drop-shadow(0 0 2px rgba(255,255,255,0.4))" }} />;
 };
