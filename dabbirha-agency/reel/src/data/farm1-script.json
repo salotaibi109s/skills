@@ -1,0 +1,536 @@
+{
+  "audioDir": "farm1",
+  "totalFrames": 7200,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "L01",
+      "speaker": "AH",
+      "set": "roof",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "اجلسوا يا عيال… عندي إعلان رسمي."
+    },
+    {
+      "id": "L02",
+      "speaker": "AM",
+      "set": "roof",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يبه، إذا عن الكهربا… والله ما شغّلت المكيّف إلا ساعتين."
+    },
+    {
+      "id": "L03",
+      "speaker": "AH",
+      "set": "roof",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "المزرعة خلصت. البيت جاهز، والثيل طلع، والشتلات انزرعت… ناقصنا شي واحد."
+    },
+    {
+      "id": "L04",
+      "speaker": "HI",
+      "set": "roof",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "سور ثاني؟"
+    },
+    {
+      "id": "L05",
+      "speaker": "AH",
+      "set": "roof",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "حلال! غنم. كلّمت الجد مطيع… بكرة العصر يوصّلها."
+    },
+    {
+      "id": "L06",
+      "speaker": "HI",
+      "set": "roof",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يبه… الشاة تاكل، وتشرب، وتمرض، وتهرب. والناقة؟ حليب كل يوم، صحي، وسعره أغلى… والناس تحترمك."
+    },
+    {
+      "id": "L07",
+      "speaker": "AH",
+      "set": "roof",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الناس تحترمني الحين."
+    },
+    {
+      "id": "L08",
+      "speaker": "HI",
+      "set": "roof",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "بنسبة ستين بالمية."
+    },
+    {
+      "id": "L09",
+      "speaker": "AM",
+      "set": "roof",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا جماعة، لا غنم ولا إبل… أنا أبغى شي واحد بس: بايكة للشيري تحت شجرة كبيرة. الشمس ذوّبت الطبلون."
+    },
+    {
+      "id": "L10",
+      "speaker": "AH",
+      "set": "roof",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "أي شجرة كبيرة؟"
+    },
+    {
+      "id": "L11",
+      "speaker": "AM",
+      "set": "roof",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "هذي… بعد كم سنة."
+    },
+    {
+      "id": "L12",
+      "speaker": "TK",
+      "set": "garden",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا ليمونة، اشربي… ويا رمانة، لا تغارين، دورك جاي."
+    },
+    {
+      "id": "L13",
+      "speaker": "AH",
+      "set": "garden",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "تكبيييير! بكرة جايتنا غنم… وأنت اللي ترعاها."
+    },
+    {
+      "id": "L14",
+      "speaker": "TK",
+      "set": "garden",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا أبو هشام… أنا أعرف أزرع. الغنم… تاكل الزرع."
+    },
+    {
+      "id": "L15",
+      "speaker": "AH",
+      "set": "garden",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "تتعلم! كلنا تعلمنا."
+    },
+    {
+      "id": "L16",
+      "speaker": "HI",
+      "set": "garden",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "أنا للحين ما تعلمت."
+    },
+    {
+      "id": "L17",
+      "speaker": "AHM",
+      "set": "gate",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "السلام عليكم! جبنا لكم أصايل… الغنم هذي أبوها شارك بمزاين."
+    },
+    {
+      "id": "L18",
+      "speaker": "AH",
+      "set": "gate",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "وعليكم السلام. بكم الراس يا مطيع؟"
+    },
+    {
+      "id": "L19",
+      "speaker": "MT",
+      "set": "gate",
+      "voiceId": "5HAezIQAaoSgJypcI0NP",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لك أنت… بسعر الأهل."
+    },
+    {
+      "id": "L20",
+      "speaker": "AHM",
+      "set": "gate",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ألف ومية."
+    },
+    {
+      "id": "L21",
+      "speaker": "AH",
+      "set": "gate",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ألف ومية؟!"
+    },
+    {
+      "id": "L22",
+      "speaker": "AHM",
+      "set": "gate",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لا، قصدي ألف ومتين… لأنها أصايل."
+    },
+    {
+      "id": "L23",
+      "speaker": "HI",
+      "set": "gate",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يبه، بهالسعر نشتري ناقة… ونقسّطها!"
+    },
+    {
+      "id": "L24",
+      "speaker": "MT",
+      "set": "gate",
+      "voiceId": "5HAezIQAaoSgJypcI0NP",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ولدك هذا… يحسب، ولا يحلب."
+    },
+    {
+      "id": "L25",
+      "speaker": "AHM",
+      "set": "gate",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "وإذا تبغون ناقة… عندنا."
+    },
+    {
+      "id": "L26",
+      "speaker": "HI",
+      "set": "dream",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "حليب طازج… صحي… بعشرين ريال الكوب…"
+    },
+    {
+      "id": "L27",
+      "speaker": "SH",
+      "set": "dream",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "مااااااع!"
+    },
+    {
+      "id": "L28",
+      "speaker": "TK",
+      "set": "chaos",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يلا يا غنم… هنا، هنا…"
+    },
+    {
+      "id": "L29",
+      "speaker": "TK",
+      "set": "chaos",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لا لا لا! مو الليمونة! الليمونة صغيرة!"
+    },
+    {
+      "id": "L30",
+      "speaker": "AH",
+      "set": "chaos",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "تكبير! امسكها!"
+    },
+    {
+      "id": "L31",
+      "speaker": "TK",
+      "set": "chaos",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا أبو هشام… هي ماسكتني!"
+    },
+    {
+      "id": "L32",
+      "speaker": "HI",
+      "set": "yard",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "خمسة ناقص وحدة… أربعة. يبه، الخسارة عشرين بالمية!"
+    },
+    {
+      "id": "L33",
+      "speaker": "MT",
+      "set": "yard",
+      "voiceId": "5HAezIQAaoSgJypcI0NP",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "البيع… ما فيه رجوع."
+    },
+    {
+      "id": "L34",
+      "speaker": "AM",
+      "set": "yard",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لقيتها! لقيت الشجرة الكبيرة!"
+    },
+    {
+      "id": "L35",
+      "speaker": "AH",
+      "set": "mountain",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "هذا جبل يا ولدي."
+    },
+    {
+      "id": "L36",
+      "speaker": "AM",
+      "set": "mountain",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يعطي ظل… الساعة خمس بس."
+    },
+    {
+      "id": "L37",
+      "speaker": "SH",
+      "set": "car",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ماااع."
+    },
+    {
+      "id": "L38",
+      "speaker": "AM",
+      "set": "car",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لاااا! الشيري لا!"
+    },
+    {
+      "id": "L39",
+      "speaker": "AHM",
+      "set": "car",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "هذي شاة ذكية… تبغى بايكة مثلك."
+    },
+    {
+      "id": "L40",
+      "speaker": "TK",
+      "set": "fix",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا أبو هشام… هذا ظل للسيارة. وهذا حوش للغنم. والغنم ما توصل الزرع."
+    },
+    {
+      "id": "L41",
+      "speaker": "AH",
+      "set": "fix",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "تكبير… أنت عبقري."
+    },
+    {
+      "id": "L42",
+      "speaker": "AM",
+      "set": "fix",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ظل للشيري… أخيراً."
+    },
+    {
+      "id": "L43",
+      "speaker": "HI",
+      "set": "fix",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "التكلفة: صفر. والربح…"
+    },
+    {
+      "id": "L44",
+      "speaker": "MT",
+      "set": "fix",
+      "voiceId": "5HAezIQAaoSgJypcI0NP",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "هذا اللي يبغى له راتب زيادة."
+    },
+    {
+      "id": "L45",
+      "speaker": "HI",
+      "set": "sunset",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "طيب يبه… والإبل؟"
+    },
+    {
+      "id": "L46",
+      "speaker": "AHM",
+      "set": "sunset",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا جماعة… عندنا عرض!"
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
