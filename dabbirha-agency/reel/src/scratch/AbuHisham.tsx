@@ -6,7 +6,7 @@ import type { TimelineData } from "../lib/timing";
 import { clamp, ease, makeStory, MusicBed, pop, SANS, Voices } from "./kit";
 import { Calculator, Camel, CarKey, Chery, Cup, Curb, Dallah, F, Hose, House, LOOKS, Mountains, Pallet, Person, Pickup, Rug, SandPile, Sapling, Sheep, Sky } from "./FarmKit";
 
-/** «مزرعة أبو هشام — المجلس الطارئ». Cartoon farm drawn from the owner's videos; one voice per character. */
+/** «مزرعة ابوهشام — المجلس الطارئ». Cartoon farm drawn from the owner's videos; one voice per character. */
 export const farmTimeline = data as TimelineData;
 const { Sfx, SceneVoice } = makeStory(farmTimeline, "audio/farm1");
 const W = 2160;
@@ -362,7 +362,7 @@ export const AbuHisham: React.FC = () => {
       {f < 70 && (
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", background: `rgba(0,0,0,${interpolate(f, [40, 70], [0.55, 0], clamp)})` }}>
           <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 110, color: "#fff", textShadow: "0 8px 30px rgba(0,0,0,0.6)", opacity: interpolate(f, [45, 70], [1, 0], clamp), scale: String(pop(f, 2, 30, 180, 12)) }}>
-            مزرعة أبو هشام 🌴
+            مزرعة ابوهشام 🌴
           </div>
         </AbsoluteFill>
       )}
@@ -419,7 +419,7 @@ export const AbuHishamThumb: React.FC = () => {
         <Person x={1400} y={1720} s={0.9} f={f} look={LOOKS.TK} r={-70} hand={<Hose f={f} on />} eyes="wide" sweat />
       </View>
       <div dir="rtl" style={{ position: "absolute", top: 220, left: 40, right: 40, textAlign: "center", fontFamily: SANS, fontWeight: 700 }}>
-        <div style={{ fontSize: 120, color: "#fff", WebkitTextStroke: "8px #3A2413", paintOrder: "stroke fill" }}>مزرعة أبو هشام</div>
+        <div style={{ fontSize: 120, color: "#fff", WebkitTextStroke: "8px #3A2413", paintOrder: "stroke fill" }}>مزرعة ابوهشام</div>
         <div style={{ display: "inline-block", marginTop: 20, padding: "8px 40px 20px", borderRadius: 26, background: "#C8202E", color: "#fff", fontSize: 72 }}>المجلس الطارئ 🐑🐪🚗</div>
       </div>
     </AbsoluteFill>
