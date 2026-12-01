@@ -20,7 +20,7 @@ const NAMES: Record<string, [string, string]> = {
   AM: ["عبدالملك", "#E08A1E"],
   TK: ["تكبير", "#2E8B57"],
   MT: ["الجد مطيع", "#7A4E8C"],
-  AHM: ["احميد", "#0E8C8C"],
+  AHM: ["إحْمَيْد", "#0E8C8C"],
   SH: ["الغنم 🐑", "#6B6B6B"],
 };
 
