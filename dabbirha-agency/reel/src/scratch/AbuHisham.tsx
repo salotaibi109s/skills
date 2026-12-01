@@ -60,7 +60,7 @@ type SetProps = { f: number; id: string; speaker: string; talk: (who: string) =>
 
 const RoofBase: React.FC<{ f: number; tiny?: boolean }> = ({ f }) => (
   <>
-    <Sky w={W} h={1920} dusk />
+    <Sky w={W} h={1920} dusk f={f} />
     <circle cx={1500} cy={930} r={90} fill="#FFD98A" opacity={0.9} />
     <Mountains w={W} y={1010} dusk />
     <rect x={-400} y={1000} width={W + 800} height={90} fill={F.grass2} />
@@ -86,7 +86,7 @@ const RoofBase: React.FC<{ f: number; tiny?: boolean }> = ({ f }) => (
 
 const GardenBase: React.FC<{ f: number; eaten?: number }> = ({ f, eaten = 0 }) => (
   <>
-    <Sky w={W} h={1920} dusk />
+    <Sky w={W} h={1920} dusk f={f} />
     <Mountains w={W} y={1000} dusk />
     <rect x={-400} y={1000} width={W + 800} height={2300} fill={F.grass} />
     <House x={560} y={1010} s={0.75} />
@@ -101,9 +101,9 @@ const GardenBase: React.FC<{ f: number; eaten?: number }> = ({ f, eaten = 0 }) =
   </>
 );
 
-const YardBase: React.FC<{ f: number; dusk?: boolean; gate?: boolean }> = ({ dusk, gate = true }) => (
+const YardBase: React.FC<{ f: number; dusk?: boolean; gate?: boolean }> = ({ f, dusk, gate = true }) => (
   <>
-    <Sky w={W} h={1920} dusk={dusk} />
+    <Sky w={W} h={1920} dusk={dusk} f={f} />
     <Mountains w={W} y={1010} dusk={dusk} />
     <rect x={-400} y={1000} width={W + 800} height={2300} fill={F.dirt} />
     {gate && (
@@ -146,7 +146,7 @@ const SET: Record<string, React.FC<SetProps>> = {
       <Person x={1120} y={1640} f={f} look={LOOKS.TK} talk={talk("TK")} r={-70} hand={<Hose f={f} on={id === "L12"} />} eyes={id === "L13" ? "wide" : id === "L14" ? "sad" : "normal"} sweat={id === "L13"} />
     </>
   ),
-  gate: ({ f, talk, id }) => (
+  gate: ({ f, talk, id, l }) => (
     <>
       <YardBase f={f} />
       <Pickup x={1580} y={1560}>
@@ -157,7 +157,7 @@ const SET: Record<string, React.FC<SetProps>> = {
       <Person x={430} y={1620} f={f} look={LOOKS.HI} talk={talk("HI")} r={-70} hand={<Calculator />} flip sweat={id === "L23"} />
       <Person x={700} y={1620} f={f} look={LOOKS.AH} talk={talk("AH")} eyes={id === "L21" ? "wide" : "normal"} r={id === "L21" ? -140 : -10} />
       <Person x={1250} y={1620} f={f} look={LOOKS.MT} talk={talk("MT")} flip />
-      <Person x={1800} y={1620} f={f} look={LOOKS.AHM} talk={talk("AHM")} r={id === "L20" || id === "L22" ? -120 : -30} flip />
+      <Person x={id === "L17" ? interpolate(l, [0, 40], [2250, 1800], clamp) : 1800} y={1620} f={f} look={LOOKS.AHM} talk={talk("AHM")} r={id === "L20" || id === "L22" ? -120 : -30} flip walk={id === "L17" && l < 40} />
     </>
   ),
   dream: ({ f, talk, id, l }) => {
@@ -212,7 +212,7 @@ const SET: Record<string, React.FC<SetProps>> = {
       </>
     );
   },
-  yard: ({ f, talk, id }) => (
+  yard: ({ f, talk, id, l }) => (
     <>
       <YardBase f={f} gate={false} />
       <SandPile x={1250} y={1500} s={1.3} />
@@ -225,12 +225,12 @@ const SET: Record<string, React.FC<SetProps>> = {
       <Sheep x={1950} y={1800} s={0.9} f={f} seed="s4" flip />
       <Person x={520} y={1660} f={f} look={LOOKS.HI} talk={talk("HI")} r={-70} hand={<Calculator />} sweat={id === "L32"} />
       <Person x={900} y={1660} f={f} look={LOOKS.MT} talk={talk("MT")} flip />
-      {id === "L34" && <Person x={1600} y={1660} f={f} look={LOOKS.AM} talk={talk("AM")} walk r={-150} />}
+      {id === "L34" && <Person x={interpolate(l, [0, 30], [2400, 1600], clamp)} y={1660} f={f} look={LOOKS.AM} talk={talk("AM")} walk={l < 30} r={-150} />}
     </>
   ),
   mountain: ({ f, talk, id }) => (
     <>
-      <Sky w={W} h={1920} />
+      <Sky w={W} h={1920} f={f} />
       <polygon points={`200,1060 900,360 1500,1060`} fill={F.mountain} />
       <polygon points={`900,360 1500,1060 1180,1060`} fill={F.mountain2} />
       <rect x={-400} y={1040} width={W + 800} height={2300} fill={F.dirt} />
@@ -283,8 +283,8 @@ const SET: Record<string, React.FC<SetProps>> = {
     id === "L46" ? (
       <>
         <YardBase f={f} dusk />
-        <Camel x={1150} y={1620} f={f} flip s={1.1} />
-        <Person x={1500} y={1660} f={f} look={LOOKS.AHM} talk={talk("AHM")} r={-150} flip />
+        <Camel x={interpolate(l, [0, 45], [2500, 1150], clamp)} y={1620} f={f} flip s={1.1} />
+        <Person x={interpolate(l, [0, 45], [2850, 1500], clamp)} y={1660} f={f} look={LOOKS.AHM} talk={talk("AHM")} r={-150} flip walk={l < 45} />
         <Chery x={400} y={1640} s={0.8} />
         <text x={400} y={1300} textAnchor="middle" fontSize={90} opacity={interpolate(l, [30, 50], [0, 1], clamp)}>
           😳
@@ -344,19 +344,35 @@ export const AbuHisham: React.FC = () => {
   let cam: Focus = [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k, from[2] + (to[2] - from[2]) * k];
   if (sc.id === "L10") cam = [1500, 1040, 1 + 1.0 * ease(l, 10, 40)];
   if (sc.id === "L35") cam = [1000, 900 + 300 * (1 - k), 0.48 + 0.1 * k];
+  // slow push-in / pull-out across every line, alternating, with a sideways drift
+  const d = Math.max(1, (idx < scenes.length - 1 ? scenes[idx + 1].from : sc.from + 90) - sc.from);
+  const dir = idx % 2 ? 1 : -1;
+  const kb = interpolate(l, [0, d], [dir > 0 ? 0.92 : 1.08, dir > 0 ? 1.08 : 0.92], clamp);
+  const drift = interpolate(l, [0, d], [-50 * dir, 50 * dir], clamp);
+  // punch-in on the comic beats
+  const PUNCH = ["L04", "L08", "L13", "L21", "L27", "L29", "L31", "L37", "L38", "L41", "L43", "L46"];
+  const punchK = PUNCH.includes(sc.id) ? interpolate(l, [2, 8, 30], [0, 1, 0.55], clamp) : 0;
+  const shakeK = PUNCH.includes(sc.id) ? interpolate(l, [2, 6, 22], [0, 1, 0], clamp) : 0;
+  cam = [cam[0] + drift + Math.sin(f * 2.1) * 18 * shakeK, cam[1] + Math.cos(f * 2.7) * 14 * shakeK, cam[2] * kb * (1 + 0.28 * punchK)];
   const cut = idx === 0 || (prev && prev.set !== set);
   const flash = cut ? interpolate(l, [0, 5], [0.3, 0], clamp) : 0;
+  const whip = cut && idx > 0 && set !== "dream" ? interpolate(l, [0, 10], [1, 0], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }) : 0;
+  const iris = cut && set === "dream" ? interpolate(l, [0, 16], [0, 1], clamp) : 1;
   const Set = SET[set] ?? SET.roof;
   const ending = sc.id === "L46" && l > 50;
   return (
-    <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ filter: ending ? "saturate(0.6) contrast(1.1)" : undefined }}>
+    <AbsoluteFill style={{ background: "#7A5E4B" }}>
+      <AbsoluteFill style={{ filter: ending ? "saturate(0.6) contrast(1.1)" : whip > 0.02 ? `blur(${whip * 18}px)` : undefined, translate: `${whip * 900}px 0px`, clipPath: iris < 1 ? `circle(${iris * 120}% at 50% 50%)` : undefined }}>
         <View x={cam[0]} y={cam[1]} z={cam[2]} f={ending ? sc.from + 50 : f}>
           <Set f={ending ? sc.from + 50 : f} id={sc.id} speaker={line.speaker} talk={talk} l={l} />
         </View>
       </AbsoluteFill>
       {set === "dream" && sc.id === "L26" && <AbsoluteFill style={{ background: "radial-gradient(70% 60% at 50% 50%, transparent 55%, rgba(255,192,220,0.7) 100%)" }} />}
       {flash > 0 && <AbsoluteFill style={{ background: `rgba(255,255,255,${flash})` }} />}
+      {whip > 0.02 &&
+        Array.from({ length: 14 }).map((_, i) => (
+          <div key={i} style={{ position: "absolute", left: 0, right: 0, top: (i * 137) % 1920, height: 6 + (i % 3) * 4, background: `rgba(255,255,255,${0.35 * whip})`, translate: `${(1 - whip) * -400}px 0px` }} />
+        ))}
       <Caption f={f} />
       {/* title + day cards */}
       {f < 70 && (

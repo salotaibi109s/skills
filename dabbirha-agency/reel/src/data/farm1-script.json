@@ -1,6 +1,6 @@
 {
   "audioDir": "farm1",
-  "totalFrames": 7200,
+  "totalFrames": 4995,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [

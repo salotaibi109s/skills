@@ -68,7 +68,10 @@ export const Person: React.FC<{
   hand?: React.ReactNode;
   eyes?: "normal" | "wide" | "closed" | "sad";
   sweat?: boolean;
-}> = ({ x, y, s = 1, f, look, talk = 0, flip, walk, l = 8, r = -8, tilt = 0, hand, eyes = "normal", sweat }) => {
+}> = ({ x, y, s = 1, f, look, talk = 0, flip, walk, l: l0 = 8, r: r0 = -8, tilt: t0 = 0, hand, eyes = "normal", sweat }) => {
+  let l = l0;
+  let r = r0;
+  let tilt = t0;
   const skin = look.skin ?? "#E0AC84";
   const thobe = look.thobe ?? "#FFFFFF";
   const shade = "rgba(0,0,0,0.12)";
@@ -76,6 +79,10 @@ export const Person: React.FC<{
   const sw = walk ? Math.sin(f / 4) * 20 : 0;
   const mouth = 3 + 13 * Math.max(0, talk) * (0.55 + 0.45 * Math.abs(Math.sin(f * 0.9)));
   const blink = f % 97 < 4 || eyes === "closed";
+  const gest = talk > 0 ? Math.sin(f / 4) * 16 : 0;
+  r = r + gest;
+  l = l - gest * 0.4;
+  tilt = tilt + (talk > 0 ? Math.sin(f / 5) * 4 : Math.sin(f / 40) * 1.5);
   const hair = look.beard === "grey" ? "#D8D4CC" : "#24170F";
   return (
     <g transform={`translate(${x} ${y - bob}) scale(${flip ? -s : s} ${s})`}>
@@ -267,7 +274,7 @@ export const Pickup: React.FC<{ x: number; y: number; s?: number; children?: Rea
 );
 
 // ------------------------------------------------------------ sets
-export const Sky: React.FC<{ w: number; h: number; dusk?: boolean }> = ({ w, h, dusk }) => (
+export const Sky: React.FC<{ w: number; h: number; dusk?: boolean; f?: number }> = ({ w, h, dusk, f = 0 }) => (
   <>
     <defs>
       <linearGradient id={dusk ? "skyD" : "skyA"} x1="0" y1="0" x2="0" y2="1">
@@ -287,6 +294,23 @@ export const Sky: React.FC<{ w: number; h: number; dusk?: boolean }> = ({ w, h, 
     </defs>
     <rect x={-400} y={-1400} width={w + 800} height={h + 1400} fill={dusk ? F.duskTop : F.skyTop} />
     <rect x={-400} width={w + 800} height={h} fill={`url(#${dusk ? "skyD" : "skyA"})`} />
+    {[0, 1, 2, 3].map((i) => {
+      const cx = ((i * 700 + f * (0.6 + i * 0.2)) % (w + 1200)) - 600;
+      const cy = 300 + i * 140;
+      return (
+        <g key={`c${i}`} opacity={dusk ? 0.45 : 0.85}>
+          <ellipse cx={cx} cy={cy} rx={150} ry={40} fill={dusk ? "#F3B6A0" : "#FFFFFF"} />
+          <ellipse cx={cx + 70} cy={cy - 24} rx={90} ry={38} fill={dusk ? "#F3B6A0" : "#FFFFFF"} />
+          <ellipse cx={cx - 80} cy={cy - 10} rx={80} ry={30} fill={dusk ? "#F3B6A0" : "#FFFFFF"} />
+        </g>
+      );
+    })}
+    {[0, 1, 2].map((i) => {
+      const bx = ((i * 260 + f * 3.2) % (w + 800)) - 400;
+      const by = 520 + i * 50 + Math.sin(f / 9 + i) * 20;
+      const flap = Math.sin(f / 2 + i) * 10;
+      return <path key={`b${i}`} d={`M${bx - 20} ${by - flap} Q${bx - 10} ${by - 8} ${bx} ${by} Q${bx + 10} ${by - 8} ${bx + 20} ${by - flap}`} stroke="#2B2B2B" strokeWidth={4} fill="none" />;
+    })}
   </>
 );
 
