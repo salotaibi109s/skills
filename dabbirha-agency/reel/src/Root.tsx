@@ -380,7 +380,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="YtStoryThumb" component={YtStoryThumb} width={1080} height={1920} />
       <Composition id="AbuHisham" component={AbuHisham} durationInFrames={farmTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="AbuHishamThumb" component={AbuHishamThumb} width={1080} height={1920} />
-      <Composition id="AbuHisham2" component={AbuHisham2} durationInFrames={farm2Timeline.durationInFrames} fps={30} width={1080} height={1920} />
+      <Composition id="AbuHisham2" component={AbuHisham2} durationInFrames={farm2Timeline.durationInFrames + 60} fps={30} width={1080} height={1920} />
       <Still id="AbuHisham2Thumb" component={AbuHisham2Thumb} width={1080} height={1920} />
       <Composition id="OilStory" component={OilStory} durationInFrames={oilTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="OilStoryThumb" component={OilStoryThumb} width={1080} height={1920} />

@@ -1,6 +1,6 @@
 {
   "audioDir": "farm2",
-  "totalFrames": 6000,
+  "totalFrames": 3766,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -415,7 +415,7 @@
       "speaker": "AM",
       "set": "final",
       "voiceId": "aLv8a8fbjjLsORNUDQ1J",
-      "nominalSeconds": 3,
+      "nominalSeconds": 5,
       "leadSeconds": 0.15,
       "transitionFrames": 0,
       "tts": "شيرييييي!"
