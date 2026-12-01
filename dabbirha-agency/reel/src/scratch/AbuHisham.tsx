@@ -25,10 +25,10 @@ const NAMES: Record<string, [string, string]> = {
 };
 
 // ------------------------------------------------------------ helpers
-const talking = (f: number, sceneFrom: number, words: { start: number; end: number }[]) => words.some((w) => f >= sceneFrom + w.start - 1 && f <= sceneFrom + w.end + 1);
+export const talking = (f: number, sceneFrom: number, words: { start: number; end: number }[]) => words.some((w) => f >= sceneFrom + w.start - 1 && f <= sceneFrom + w.end + 1);
 
 /** Camera: world point [x,y] at screen centre with zoom z. */
-const View: React.FC<{ x: number; y: number; z: number; children: React.ReactNode; f: number }> = ({ x, y, z, children, f }) => {
+export const View: React.FC<{ x: number; y: number; z: number; children: React.ReactNode; f: number }> = ({ x, y, z, children, f }) => {
   const jx = Math.sin(f / 23) * 6;
   const jy = Math.cos(f / 29) * 5;
   return (
@@ -41,7 +41,7 @@ const View: React.FC<{ x: number; y: number; z: number; children: React.ReactNod
 };
 
 // focus points per set and speaker: [x, y, zoom]
-type Focus = [number, number, number];
+export type Focus = [number, number, number];
 const FOCUS: Record<string, Record<string, Focus>> = {
   roof: { wide: [1080, 1250, 0.62], AH: [1080, 1300, 1.0], HI: [760, 1300, 1.05], AM: [1400, 1300, 1.05] },
   garden: { wide: [1080, 1150, 0.6], TK: [1120, 1300, 1.0], AH: [620, 760, 1.25], HI: [470, 760, 1.25] },
@@ -58,7 +58,7 @@ const FOCUS: Record<string, Record<string, Focus>> = {
 // ------------------------------------------------------------ sets
 type SetProps = { f: number; id: string; speaker: string; talk: (who: string) => number; l: number };
 
-const RoofBase: React.FC<{ f: number; tiny?: boolean }> = ({ f }) => (
+export const RoofBase: React.FC<{ f: number; tiny?: boolean }> = ({ f }) => (
   <>
     <Sky w={W} h={1920} dusk f={f} />
     <circle cx={1500} cy={930} r={90} fill="#FFD98A" opacity={0.9} />
@@ -84,7 +84,7 @@ const RoofBase: React.FC<{ f: number; tiny?: boolean }> = ({ f }) => (
   </>
 );
 
-const GardenBase: React.FC<{ f: number; eaten?: number }> = ({ f, eaten = 0 }) => (
+export const GardenBase: React.FC<{ f: number; eaten?: number }> = ({ f, eaten = 0 }) => (
   <>
     <Sky w={W} h={1920} dusk f={f} />
     <Mountains w={W} y={1000} dusk />
@@ -101,7 +101,7 @@ const GardenBase: React.FC<{ f: number; eaten?: number }> = ({ f, eaten = 0 }) =
   </>
 );
 
-const YardBase: React.FC<{ f: number; dusk?: boolean; gate?: boolean }> = ({ f, dusk, gate = true }) => (
+export const YardBase: React.FC<{ f: number; dusk?: boolean; gate?: boolean }> = ({ f, dusk, gate = true }) => (
   <>
     <Sky w={W} h={1920} dusk={dusk} f={f} />
     <Mountains w={W} y={1010} dusk={dusk} />

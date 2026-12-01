@@ -1,0 +1,476 @@
+{
+  "audioDir": "farm2",
+  "totalFrames": 6000,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.42,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "E01",
+      "speaker": "AHM",
+      "set": "gate2",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا جماعة… عندنا عرض! ناقة… تجربة ثلاث أيام، ببلاش."
+    },
+    {
+      "id": "E02",
+      "speaker": "AH",
+      "set": "gate2",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ببلاش؟ ولا ريال؟"
+    },
+    {
+      "id": "E03",
+      "speaker": "AHM",
+      "set": "gate2",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ولا ريال. وإذا ما عجبتكم… أرجعها."
+    },
+    {
+      "id": "E04",
+      "speaker": "HI",
+      "set": "gate2",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يبه، ببلاش يعني الربح مية بالمية!"
+    },
+    {
+      "id": "E05",
+      "speaker": "AM",
+      "set": "gate2",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ووين بتنام؟"
+    },
+    {
+      "id": "E06",
+      "speaker": "HI",
+      "set": "gate2",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "نسميها «مزنة»."
+    },
+    {
+      "id": "E07",
+      "speaker": "AM",
+      "set": "gate2",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لا… نسميها «بعيدة عن الشيري»."
+    },
+    {
+      "id": "E08",
+      "speaker": "CM",
+      "set": "gate2",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "بررررررر."
+    },
+    {
+      "id": "E09",
+      "speaker": "AH",
+      "set": "gate2",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "خلاص… اسمها مزنة. وأنت يا عبدالملك… تتصبّر."
+    },
+    {
+      "id": "E10",
+      "speaker": "AM",
+      "set": "night",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يبه! الناقة أخذت مكان الشيري!"
+    },
+    {
+      "id": "E11",
+      "speaker": "AH",
+      "set": "night",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "السيارة ما تبرد… الناقة تبرد."
+    },
+    {
+      "id": "E12",
+      "speaker": "AM",
+      "set": "night",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الشيري تبرد يبه! فيها مكيّف!"
+    },
+    {
+      "id": "E13",
+      "speaker": "HI",
+      "set": "milk",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الحلب يكون بهدوء… وبابتسامة."
+    },
+    {
+      "id": "E14",
+      "speaker": "HI",
+      "set": "milk",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الإنتاج اليوم… صفر لتر. والخسارة… كرامتي."
+    },
+    {
+      "id": "E15",
+      "speaker": "HI",
+      "set": "phone",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا جد مطيع، الناقة ما تدرّ!"
+    },
+    {
+      "id": "E16",
+      "speaker": "MT",
+      "set": "phone",
+      "voiceId": "5HAezIQAaoSgJypcI0NP",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا ولدي… الناقة ما تدرّ إلا لمن تحبه."
+    },
+    {
+      "id": "E17",
+      "speaker": "HI",
+      "set": "phone",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ومين تحب؟"
+    },
+    {
+      "id": "E18",
+      "speaker": "MT",
+      "set": "phone",
+      "voiceId": "5HAezIQAaoSgJypcI0NP",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "هذا… تكتشفه أنت."
+    },
+    {
+      "id": "E19",
+      "speaker": "TK",
+      "set": "garden2",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا ليمونة… لا تخافين… أنتِ وش تبغين؟!"
+    },
+    {
+      "id": "E20",
+      "speaker": "CM",
+      "set": "garden2",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "برررر."
+    },
+    {
+      "id": "E21",
+      "speaker": "TK",
+      "set": "garden2",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يا أبو هشام! أنا ما أعرف إبل!"
+    },
+    {
+      "id": "E22",
+      "speaker": "AH",
+      "set": "garden2",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "تكبير… الظاهر هي اللي تعرفك."
+    },
+    {
+      "id": "E23",
+      "speaker": "HI",
+      "set": "milk2",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "مستحيل! أنا قريت مقالة كاملة!"
+    },
+    {
+      "id": "E24",
+      "speaker": "TK",
+      "set": "milk2",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "أنا… بس قلت لها: صباح الخير."
+    },
+    {
+      "id": "E25",
+      "speaker": "AM",
+      "set": "milk2",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "هذا ينشر… العامل اللي الناقة تحبه."
+    },
+    {
+      "id": "E26",
+      "speaker": "AH",
+      "set": "roof2",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "صحي… فعلاً."
+    },
+    {
+      "id": "E27",
+      "speaker": "HI",
+      "set": "roof2",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "قلت لك يبه!"
+    },
+    {
+      "id": "E28",
+      "speaker": "AH",
+      "set": "roof2",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لا تفرح. لسا ما عرفنا السعر."
+    },
+    {
+      "id": "E29",
+      "speaker": "AHM",
+      "set": "gate3",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "ها يا جماعة؟ نبيع ولا نرجّع؟"
+    },
+    {
+      "id": "E30",
+      "speaker": "AH",
+      "set": "gate3",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "بكم؟"
+    },
+    {
+      "id": "E31",
+      "speaker": "AHM",
+      "set": "gate3",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "خمسطعش ألف."
+    },
+    {
+      "id": "E32",
+      "speaker": "HI",
+      "set": "gate3",
+      "voiceId": "YCN2uLvOoKxKJtRmeub3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "بعد سنتين وأربع شهور من الحليب… نطلع رابحين!"
+    },
+    {
+      "id": "E33",
+      "speaker": "AH",
+      "set": "gate3",
+      "voiceId": "qby5WU0hOX8igIszsSvl",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "عشرة."
+    },
+    {
+      "id": "E34",
+      "speaker": "AHM",
+      "set": "gate3",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "طيب… نشوف رأي الناقة."
+    },
+    {
+      "id": "E35",
+      "speaker": "TK",
+      "set": "gate3",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "روحي يا مزنة…"
+    },
+    {
+      "id": "E36",
+      "speaker": "AHM",
+      "set": "gate3",
+      "voiceId": "owhXz0MzSe5DSEzgWad4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "خلاص… الناقة اختارت. عشرة… وسلّم على تكبير."
+    },
+    {
+      "id": "E37",
+      "speaker": "AM",
+      "set": "final",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "يبه… والشيري؟ صارت تنام برا مثل الضيوف."
+    },
+    {
+      "id": "E38",
+      "speaker": "TK",
+      "set": "final",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لا تزعل يا عبدالملك… زرعت لك سدرة. تكبر… وتعطيك ظل."
+    },
+    {
+      "id": "E39",
+      "speaker": "TK",
+      "set": "final",
+      "voiceId": "taIPgcOka6lQyJOPdNGp",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لا لا لا… مو السدرة!"
+    },
+    {
+      "id": "E40",
+      "speaker": "AM",
+      "set": "final",
+      "voiceId": "aLv8a8fbjjLsORNUDQ1J",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "شيرييييي!"
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
