@@ -1,0 +1,174 @@
+{
+  "audioDir": "claudeguide2",
+  "totalFrames": 3930,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "H1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "من تسع أيام… خليت كلود يدير قناتنا على تيك توك ويوتيوب."
+    },
+    {
+      "id": "H2",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "النتيجة: أربعة وعشرين فيديو… وولا مرة فتحنا برنامج مونتاج."
+    },
+    {
+      "id": "H3",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والتكلفة؟ ستة وعشرين دولار بالشهر."
+    },
+    {
+      "id": "H4",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "بوريك الطريقة كاملة… وفي الأخير، الشي الوحيد اللي ما قدر يسويه."
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 8,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "أي قناة تحتاج أربع أدوار: فكرة، وكتابة، وتصميم، ونشر. وكلود يمسكها كلها."
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "أول شي: اشتراك كلود «برو» بعشرين دولار. تفتح تبويب «كود» في الجوال، وتربطه بقيت هب."
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 11,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "بعدها رسالة وحدة تأسّس كل شي: ثبّت ريموشن، وركّب المهارات، وسوّ لي أربع وكلاء، واكتب ملف القواعد."
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 8,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ملف القواعد هذا هو السر: لهجتك، وجمهورك، والممنوعات… وكل فيديو يمشي عليه."
+    },
+    {
+      "id": "S5",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الصوت: «إليفن لابز»، من ست دولار. والمفتاح تحطه في «أسرار الشبكة»… مو في الشات."
+    },
+    {
+      "id": "S6",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والنشر: «ميتريكول» و«في آي كيو» ببلاش. تربط فيها تيك توك ويوتيوب… وخلاص."
+    },
+    {
+      "id": "S7",
+      "nominalSeconds": 10,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وكل يوم: «سلاش برودوس» وفكرتك. يكتب، وانت تعتمد. يولّد الصوت، ويرندر، ويجدول."
+    },
+    {
+      "id": "S8",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والحين الشي اللي ما قدر يسويه: يعرف وش اللي يعجب جمهورك. الفكرة الحلوة والمراجعة الأخيرة… عليك."
+    },
+    {
+      "id": "S9",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وأي أحد يقولك تربح آلاف من أول شهر… لا تصدقه. هذي أداة، مو معجزة."
+    },
+    {
+      "id": "S10",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "البرومت كامل في الوصف. وإذا تبغى نفصّل أي خطوة، اكتبها بالتعليقات… وتابع دبّرها."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
