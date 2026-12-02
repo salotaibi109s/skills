@@ -228,7 +228,7 @@ const STEPS: [string, string, string][] = [
   ["T08", "٥", "الموصلات"],
   ["T10", "٦", "ربط الحسابات"],
   ["T11", "٧", "أول فيديو"],
-  ["T13", "", "الحسبة"],
+  ["T13", "", "الإجمالي"],
   ["T14", "", "من تجربتنا"],
   ["T15", "", "الختام"],
 ];
@@ -345,13 +345,13 @@ const SCENES: Record<string, React.FC<SP>> = {
       ["وموشن", "film", "موشن", 910, 960],
       ["ونشر", "send", "نشر", 180, 1130],
     ];
-    const price = pop(f, at("T01", "وبالاسعار") - 2, 30, 240, 10);
+    const price = pop(f, at("T01", "تكلف") - 2, 30, 240, 10);
     return (
       <World f={f} cam={[[start("T01"), 540, 900, 0.9], [end("T01"), 540, 820, 1.02]]}>
         <Phone x={540} p={ph} tilt={interpolate(l, [0, d], [-3, 2], clamp)}>
           <div style={{ position: "absolute", inset: 0, background: "#000" }}>
             <Sequence from={start("T01")} layout="none">
-              <OffthreadVideo src={staticFile("claudeguide/farm-clip.mp4")} muted style={{ width: SW, height: (SW * 16) / 9 }} />
+              <OffthreadVideo src={staticFile("claudeguide/sea-clip.mp4")} muted style={{ width: SW, height: (SW * 16) / 9 }} />
             </Sequence>
           </div>
           <StatusBar dark />
@@ -369,7 +369,7 @@ const SCENES: Record<string, React.FC<SP>> = {
         {price > 0.01 && (
           <div style={{ position: "absolute", left: 640, top: 280, scale: String(price), rotate: "8deg" }}>
             <div dir="rtl" style={{ padding: "10px 30px 18px", borderRadius: 20, background: L.acc, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 50, boxShadow: "0 14px 40px rgba(229,96,47,0.4)" }}>
-              بالأسعار $
+              بكم تكلّف؟ $
             </div>
           </div>
         )}
@@ -378,14 +378,14 @@ const SCENES: Record<string, React.FC<SP>> = {
   },
   // step 1: the plan
   T02: ({ f }) => {
-    const c0 = at("T02", "المجاني") - 4;
+    const c0 = at("T02", "برو") - 4;
     const x = slideX(f, c0);
     const s = interpolate(x, [300, 540], [0.88, 1], clamp);
     const sel = f >= at("T02", "برو") ? 1 : -1;
     const rows: [string, string, string][] = [
-      ["Free", "$0", "بدون Claude Code"],
+      ["Free", "", ""],
       ["Pro", "$20 / شهر", "فيه Claude Code ✓"],
-      ["Max", "$100 / شهر", "استخدام ٥ أضعاف"],
+      ["Max", "", ""],
     ];
     return (
       <World f={f} cam={[[start("T02"), 540, 820, 1]]}>
@@ -414,9 +414,7 @@ const SCENES: Record<string, React.FC<SP>> = {
         <CardStack
           f={f}
           items={[
-            { t: c0, img: "claude-free", url: "claude.com/pricing", mark: "no", note: "ما فيه Claude Code", w: 400 },
-            { t: at("T02", "برو") - 4, img: "claude-pro", url: "claude.com/pricing", mark: "ok", note: "$20 شهري · $17 سنوي", w: 400 },
-            { t: at("T02", "وماكس") - 4, img: "claude-max", url: "claude.com/pricing", note: "$100 · مو لازم الحين", w: 440 },
+            { t: c0, img: "claude-pro", url: "claude.com/pricing", mark: "ok", note: "$20 / شهر", w: 400 },
           ]}
         />
       </World>
@@ -512,7 +510,7 @@ const SCENES: Record<string, React.FC<SP>> = {
       { t: at("T05", "رندر") - 4, text: "npx remotion render → test.mp4" },
     ];
     const nodeT = at("T05", "ونود") - 4;
-    const remT = at("T05", "مجاني") - 4;
+    const remT = at("T05", "وريموشن") - 4;
     const x = slideX(f, nodeT);
     const s = interpolate(x, [300, 540], [0.88, 1], clamp);
     return (
@@ -531,8 +529,8 @@ const SCENES: Record<string, React.FC<SP>> = {
         <CardStack
           f={f}
           items={[
-            { t: nodeT, img: "node-home", url: "nodejs.org", note: "جاهز على السيرفر", mark: "ok", w: 400 },
-            { t: remT, img: "remotion-free", url: "remotion.dev/license", note: "مجاني لين ٣ أشخاص", mark: "ok", w: 440 },
+            { t: nodeT, img: "node-home", url: "nodejs.org", note: "مجاني · جاهز", mark: "ok", w: 400 },
+            { t: remT, img: "remotion-free", url: "remotion.dev/license", note: "مجاني", mark: "ok", w: 440 },
           ]}
         />
       </World>
@@ -540,7 +538,7 @@ const SCENES: Record<string, React.FC<SP>> = {
   },
   // step 4: voice — pricing
   T06: ({ f }) => {
-    const c0 = at("T06", "المجاني") - 4;
+    const c0 = at("T06", "لابز") - 4;
     const x = slideX(f, c0);
     const s = interpolate(x, [300, 540], [0.88, 1], clamp);
     const ask = start("T06") + 4;
@@ -564,8 +562,7 @@ const SCENES: Record<string, React.FC<SP>> = {
         <CardStack
           f={f}
           items={[
-            { t: c0, img: "eleven-free", url: "elevenlabs.io/pricing", mark: "no", note: "مجاني · بدون تجاري", w: 380 },
-            { t: at("T06", "ستارتر") - 4, img: "eleven-starter", url: "elevenlabs.io/pricing", mark: "ok", note: "$6 شهري · تجاري", w: 380 },
+            { t: c0, img: "eleven-starter", url: "elevenlabs.io/pricing", mark: "ok", note: "من $6 / شهر", w: 380 },
           ]}
         />
       </World>
@@ -698,38 +695,32 @@ const SCENES: Record<string, React.FC<SP>> = {
       </World>
     );
   },
-  // connector pricing
+  // connector pricing: both start free
   T09: ({ f }) => {
     const c0 = start("T09") + 4;
     const x = slideX(f, c0);
     const s = interpolate(x, [300, 540], [0.88, 1], clamp);
-    const used = Math.round(interpolate(f, [c0 + 10, at("T09", "بالشهر")], [0, 20], clamp));
     return (
       <World f={f} cam={[[start("T09"), 540, 820, 1]]}>
         <Phone x={x} s={s}>
-          <AppTop title="Metricool" sub="Free plan" dark bg={L.mc} />
-          <div style={{ position: "absolute", top: 190, left: 28, right: 28, display: "flex", flexDirection: "column", gap: 18 }}>
-            <div style={{ padding: 22, borderRadius: 20, background: "#fff", border: `2px solid ${L.appLine}` }}>
-              <div dir="rtl" style={{ fontFamily: SANS, fontSize: 22, color: L.muted }}>
-                منشورات هالشهر
+          <AppTop title="Settings" sub="Connectors" />
+          <div style={{ position: "absolute", top: 190, left: 24, right: 24, display: "flex", flexDirection: "column", gap: 14, direction: "ltr" }}>
+            {["Metricool", "vidIQ"].map((n) => (
+              <div key={n} style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 18, background: "#fff", border: `2px solid ${L.ok}` }}>
+                <div style={{ width: 52, height: 52, borderRadius: 14, background: "#F1EEE8", display: "grid", placeItems: "center" }}>
+                  <Ic n="plug" size={28} color={L.ok} />
+                </div>
+                <div style={{ flex: 1, fontFamily: SANS, fontWeight: 700, fontSize: 24 }}>{n}</div>
+                <div style={{ padding: "8px 16px", borderRadius: 12, background: L.ok, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 19 }}>✓ Free</div>
               </div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 8, direction: "ltr", fontFamily: SANS, fontWeight: 700 }}>
-                <span style={{ fontSize: 64, color: used >= 20 ? L.no : L.appInk }}>{used}</span>
-                <span style={{ fontSize: 30, color: L.muted }}>/ 20</span>
-              </div>
-              <div style={{ height: 14, borderRadius: 7, background: "#F1EEE8", direction: "ltr" }}>
-                <div style={{ width: `${(used / 20) * 100}%`, height: "100%", borderRadius: 7, background: used >= 20 ? L.no : L.appAcc }} />
-              </div>
-            </div>
+            ))}
           </div>
         </Phone>
         <CardStack
           f={f}
           items={[
-            { t: c0, img: "metricool-free", url: "metricool.com/pricing", mark: "ok", note: "٢٠ منشور · وفيه الربط", w: 420 },
-            { t: at("T09", "ستارتر") - 4, img: "metricool-starter", url: "metricool.com/pricing", note: "من $25 شهري", w: 420 },
-            { t: at("T09", "كيو") - 4, img: "vidiq-free", url: "vidiq.com/pricing", mark: "ok", note: "١٥٠ رصيد مجاناً", w: 420 },
-            { t: at("T09", "وبوست") - 4, img: "vidiq-boost", url: "vidiq.com/pricing", note: "$19 شهري", w: 420 },
+            { t: c0, img: "metricool-free", url: "metricool.com/pricing", mark: "ok", note: "مجاني", w: 420 },
+            { t: at("T09", "كيو") - 4, img: "vidiq-free", url: "vidiq.com/pricing", mark: "ok", note: "مجاني", w: 420 },
           ]}
         />
       </World>
@@ -818,7 +809,7 @@ const SCENES: Record<string, React.FC<SP>> = {
   // step 7: /produce
   T11: ({ f }) => {
     const t0 = at("T11", "تكتب") - 4;
-    const cmd = "/produce حيلة الفرن بالبخار";
+    const cmd = "/produce كيف تصير موية البحر موية تشربها";
     const sent = at("T11", "وفكرتك") + 8;
     const tScript = at("T11", "السكربت") - 4;
     const tImgs = at("T11", "والصور") - 4;
@@ -837,14 +828,14 @@ const SCENES: Record<string, React.FC<SP>> = {
               <div style={{ opacity: ease(f, tScript, tScript + 8) }}>
                 <ClaudeMark />
                 <div dir="rtl" style={{ padding: "12px 16px", borderRadius: 14, background: "#fff", border: `2px solid ${L.appLine}`, fontFamily: SANS, fontSize: 20, lineHeight: 1.5 }}>
-                  📄 <b>السكربت:</b> «فرنك يتنظف بكوب موية…» — ٦ مشاهد
+                  📄 <b>السكربت:</b> «لو وقفت على البحر وانت عطشان…» — ١٣ مشهد
                 </div>
               </div>
             )}
             {f >= tImgs && (
               <div style={{ display: "flex", gap: 8, direction: "ltr" }}>
                 {[0, 1, 2, 3].map((k) => (
-                  <Img key={k} src={staticFile(`claudeguide/thumb${k}.jpg`)} style={{ width: 118, height: 210, objectFit: "cover", borderRadius: 10, scale: String(pop(f, tImgs + k * 4, 30, 240, 12)) }} />
+                  <Img key={k} src={staticFile(`claudeguide/sea${k}.jpg`)} style={{ width: 118, height: 210, objectFit: "cover", borderRadius: 10, scale: String(pop(f, tImgs + k * 4, 30, 240, 12)) }} />
                 ))}
               </div>
             )}
@@ -919,7 +910,7 @@ const SCENES: Record<string, React.FC<SP>> = {
               🧾 التكلفة الشهرية
             </div>
             {rows.map(([cue, n, pr], k) => {
-              const t = k < 2 ? at("T13", cue) - 4 : at("T13", "مجاني") - 4 + (k - 2) * 5;
+              const t = start("T13") + 8 + k * 7 + cue.length * 0;
               const p = ease(f, t, t + 10);
               return (
                 <div key={n} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 0", borderBottom: `2px dashed ${L.line}`, fontFamily: SANS, fontSize: 38, opacity: p, translate: `${(1 - p) * -60}px 0px`, direction: "ltr" }}>
@@ -939,18 +930,16 @@ const SCENES: Record<string, React.FC<SP>> = {
   },
   // tips from our experience
   T14: ({ f }) => {
-    const tips: [string, string, string, string][] = [
-      ["العشرين", "warn", "الـ ٢٠ منشور المجانية تخلص بسرعة", "إحنا وصلنا الحد… وصرنا ننزل يدوي"],
-      ["وارصده", "search", "أرصدة vidIQ تروح في البحث", "١٥٠ رصيد = بحوث قليلة بالشهر"],
-      ["نشر", "eye", "شوف الفيديو بنفسك قبل النشر", "النشر بموافقتك، مو تلقائي"],
+    const tips: [number, string, string, string][] = [
+      [at("T14", "الباقات") - 6, "warn", "الباقات المجانية تخلص بسرعة", "لما تكثّف النشر… راقب رصيدك"],
+      [at("T14", "نشر", 1) - 6, "eye", "شوف الفيديو بنفسك قبل النشر", "النشر بموافقتك، مو تلقائي"],
     ];
     return (
       <World f={f} cam={[[start("T14"), 540, 820, 1], [end("T14"), 540, 820, 1.04]]}>
         <div dir="rtl" style={{ position: "absolute", top: 300, left: 80, right: 80, display: "flex", flexDirection: "column", gap: 30 }}>
-          {tips.map(([cue, ic, t1, t2], k) => {
-            const t = at("T14", cue) - 6;
+          {tips.map(([t, ic, t1, t2], k) => {
             const p = pop(f, t, 30, 200, 13);
-            const hot = k === 2 && f >= t;
+            const hot = k === 1 && f >= t;
             return (
               <div key={t1} style={{ display: "flex", alignItems: "center", gap: 26, padding: "28px 30px", borderRadius: 28, background: hot ? L.acc : "#fff", color: hot ? "#fff" : L.ink, boxShadow: "0 24px 60px rgba(60,40,20,0.18)", translate: `${(1 - p) * -400}px 0px`, opacity: Math.min(1, p * 1.5) }}>
                 <div style={{ width: 100, height: 100, borderRadius: 50, background: hot ? "rgba(255,255,255,0.2)" : L.accSoft, display: "grid", placeItems: "center", flexShrink: 0 }}>
@@ -1025,9 +1014,10 @@ const Cover: React.FC = () => (
   <AbsoluteFill>
     <Desk f={0} />
     <div dir="rtl" style={{ position: "absolute", top: 150, left: 60, right: 60, textAlign: "center", fontFamily: SANS, fontWeight: 700, color: L.ink }}>
-      <div style={{ fontSize: 96, lineHeight: 1.2 }}>قناتك كاملة</div>
-      <div style={{ fontSize: 96, lineHeight: 1.2 }}>من جوالك</div>
-      <div style={{ display: "inline-block", marginTop: 30, padding: "10px 44px 22px", borderRadius: 24, background: L.acc, color: "#fff", fontSize: 60, rotate: "-3deg" }}>شرح عملي + الأسعار</div>
+      <div style={{ fontSize: 88, lineHeight: 1.2 }}>تعال نسوي قناة</div>
+      <div style={{ fontSize: 88, lineHeight: 1.2, color: L.acc }}>مؤتمتة بالكامل</div>
+      <div style={{ fontSize: 50, lineHeight: 1.4, color: L.ink2, marginTop: 6 }}>تيك توك + يوتيوب… من جوالك</div>
+      <div style={{ display: "inline-block", marginTop: 26, padding: "10px 44px 22px", borderRadius: 24, background: L.ink, color: "#fff", fontSize: 58, rotate: "-3deg" }}>وبكم تكلّف؟ 💸</div>
     </div>
     <div style={{ position: "absolute", left: 540 - 220, top: 760, width: 440, height: 900, borderRadius: 60, background: "#141414", padding: 12, boxShadow: "0 50px 120px rgba(60,40,20,0.35)", rotate: "-4deg" }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 50, background: L.app, overflow: "hidden", position: "relative" }}>
@@ -1044,9 +1034,8 @@ const Cover: React.FC = () => (
     </div>
     {(
       [
-        ["$20", 120, 900],
-        ["$6", 840, 1010],
-        ["$0", 140, 1250],
+        ["$26", 110, 1000],
+        ["بالشهر", 800, 1120],
       ] as [string, number, number][]
     ).map(([t, x, y]) => (
       <div key={t} style={{ position: "absolute", left: x, top: y, padding: "10px 26px 16px", borderRadius: 20, background: "#fff", boxShadow: "0 14px 40px rgba(60,40,20,0.2)", fontFamily: SANS, fontWeight: 700, fontSize: 52, color: L.acc }}>
@@ -1087,10 +1076,9 @@ export const ClaudeGuide: React.FC = () => {
       {["فكره", "وسكربت", "وصوت", "وموشن", "ونشر"].map((w) => (
         <Sfx key={w} name="pop" at={at("T01", w) - 3} gain={0.6} />
       ))}
-      <Sfx name="ding" at={at("T01", "وبالاسعار") - 2} />
-      <Sfx name="swish" at={at("T02", "المجاني") - 4} />
+      <Sfx name="ding" at={at("T01", "تكلف") - 2} />
+      <Sfx name="swish" at={at("T02", "برو") - 4} />
       <Sfx name="check" at={at("T02", "برو") + 8} />
-      <Sfx name="swish" at={at("T02", "وماكس") - 4} />
       <Sfx name="tick" at={at("T03", "لتبويب") + 4} />
       <Sfx name="tick" at={at("T03", "قيت") + 4} />
       <Sfx name="tick" at={at("T03", "المستودع") + 6} />
@@ -1099,9 +1087,9 @@ export const ClaudeGuide: React.FC = () => {
       <Sfx name="type" at={at("T04", "وكلاء")} />
       <Sfx name="enter" at={start("T05")} />
       <Sfx name="check" at={at("T05", "ونود") - 4} />
-      <Sfx name="check" at={at("T05", "مجاني") - 4} />
-      <Sfx name="swish" at={at("T06", "المجاني") - 4} />
-      <Sfx name="check" at={at("T06", "ستارتر") + 8} />
+      <Sfx name="check" at={at("T05", "وريموشن") - 4} />
+      <Sfx name="swish" at={at("T06", "لابز") - 4} />
+      <Sfx name="check" at={at("T06", "ست") + 8} />
       <Sfx name="tick" at={start("T07") + 14} />
       <Sfx name="type" at={at("T07", "اعدادات")} />
       <Sfx name="check" at={at("T07", "الشبكه") + 10} />
@@ -1110,9 +1098,7 @@ export const ClaudeGuide: React.FC = () => {
       <Sfx name="check" at={at("T08", "كيو") + 18} />
       <Sfx name="enter" at={at("T08", "سلاش") - 2} />
       <Sfx name="swish" at={start("T09") + 4} />
-      <Sfx name="swish" at={at("T09", "ستارتر") - 4} />
       <Sfx name="swish" at={at("T09", "كيو") - 4} />
-      <Sfx name="swish" at={at("T09", "وبوست") - 4} />
       <Sfx name="tick" at={at("T10", "تيك") + 2} />
       <Sfx name="check" at={at("T10", "ووافق") + 14} />
       <Sfx name="tick" at={at("T10", "يوتيوب") + 2} />
@@ -1123,12 +1109,9 @@ export const ClaudeGuide: React.FC = () => {
       <Sfx name="level" at={at("T11", "ويجدول") - 4} />
       <Sfx name="ding" at={start("T12") + 6} />
       <Sfx name="check" at={at("T12", "وتنشر") + 14} />
-      <Sfx name="pop" at={at("T13", "برو") - 4} />
-      <Sfx name="pop" at={at("T13", "لابز") - 4} />
       <Sfx name="impact" at={at("T13", "وعشرين") - 4} />
-      <Sfx name="thud" at={at("T14", "العشرين") - 6} gain={0.6} />
-      <Sfx name="thud" at={at("T14", "وارصده") - 6} gain={0.6} />
-      <Sfx name="impact" at={at("T14", "نشر") - 6} />
+      <Sfx name="thud" at={at("T14", "الباقات") - 6} gain={0.6} />
+      <Sfx name="impact" at={at("T14", "نشر", 1) - 6} />
       <Sfx name="riser" at={at("T15", "وتابع") - 16} />
       <Sfx name="pop" at={at("T15", "وتابع")} />
     </AbsoluteFill>
