@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Img, interpolate, OffthreadVideo, random, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import data from "../data/claudeguide-timeline.json";
 import type { TimelineData, Word } from "../lib/timing";
@@ -90,17 +90,146 @@ const Desk: React.FC<{ f: number }> = ({ f }) => (
   </AbsoluteFill>
 );
 
+// ------------------------------------------------------------ themed animated backgrounds (change with the context)
+type Kind = "hook" | "claude" | "voice" | "connect" | "accounts" | "sea" | "money" | "tips" | "outro";
+const KIND: Record<string, Kind> = { T01: "hook", T02: "claude", T03: "claude", T04: "claude", T05: "claude", T06: "voice", T07: "voice", T08: "connect", T09: "connect", T10: "accounts", T11: "sea", T12: "sea", T13: "money", T14: "tips", T15: "outro" };
+const DARK: Record<Kind, boolean> = { hook: true, claude: false, voice: true, connect: true, accounts: true, sea: true, money: true, tips: false, outro: false };
+const Bg: React.FC<{ kind: Kind; f: number }> = ({ kind, f }) => {
+  if (kind === "claude" || kind === "outro") {
+    return (
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <Desk f={f} />
+        {[0, 1, 2, 3].map((k) => (
+          <div key={k} style={{ position: "absolute", left: 540 - (500 + k * 220), top: 820 - (500 + k * 220), width: (500 + k * 220) * 2, height: (500 + k * 220) * 2, borderRadius: "50%", border: `3px dashed rgba(229,96,47,${0.16 - k * 0.03})`, rotate: `${(k % 2 ? -1 : 1) * f * (0.15 + k * 0.05)}deg` }} />
+        ))}
+      </AbsoluteFill>
+    );
+  }
+  if (kind === "tips") {
+    return (
+      <AbsoluteFill style={{ background: "linear-gradient(160deg,#FBEBD2,#F6D9B0)", overflow: "hidden" }}>
+        <AbsoluteFill style={{ backgroundImage: "repeating-linear-gradient(-45deg, rgba(229,96,47,0.08) 0 40px, transparent 40px 80px)", backgroundPosition: `${f * 1.2}px 0px` }} />
+      </AbsoluteFill>
+    );
+  }
+  if (kind === "hook") {
+    return (
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #2A1B3D 0%, #0D0F1C 70%)", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 540 - 1400, top: 760 - 1400, width: 2800, height: 2800, background: "repeating-conic-gradient(from 0deg, rgba(229,96,47,0.10) 0deg 6deg, transparent 6deg 18deg)", rotate: `${f * 0.25}deg`, borderRadius: "50%" }} />
+        {Array.from({ length: 40 }).map((_, k) => {
+          const x = random(`hx${k}`) * 1080;
+          const sp = 1 + random(`hs${k}`) * 3;
+          const y = 1920 - ((f * sp + random(`hy${k}`) * 1920) % 2100);
+          return <div key={k} style={{ position: "absolute", left: x, top: y, width: 6 + (k % 3) * 3, height: 6 + (k % 3) * 3, borderRadius: 6, background: k % 4 ? "rgba(255,255,255,0.35)" : L.acc }} />;
+        })}
+      </AbsoluteFill>
+    );
+  }
+  if (kind === "voice") {
+    return (
+      <AbsoluteFill style={{ background: "linear-gradient(170deg,#24124A,#130A2A)", overflow: "hidden" }}>
+        {[0, 1].map((row) => (
+          <div key={row} style={{ position: "absolute", left: 0, right: 0, top: row ? 1250 : 140, height: 520, display: "flex", alignItems: "center", gap: 10, padding: "0 10px", opacity: 0.22 }}>
+            {Array.from({ length: 48 }).map((_, k) => {
+              const h = 40 + Math.abs(Math.sin(k * 0.55 + f / 6 + row) * Math.cos(k * 0.21 - f / 11)) * 460;
+              return <div key={k} style={{ flex: 1, height: h, borderRadius: 8, background: k % 5 === 0 ? L.acc : "#A78BFA" }} />;
+            })}
+          </div>
+        ))}
+        <div style={{ position: "absolute", left: 540 - 600, top: 820 - 600, width: 1200, height: 1200, borderRadius: "50%", background: "radial-gradient(circle, rgba(167,139,250,0.30) 0%, rgba(167,139,250,0) 65%)", scale: String(1 + 0.08 * Math.sin(f / 8)) }} />
+      </AbsoluteFill>
+    );
+  }
+  if (kind === "connect") {
+    const nodes = Array.from({ length: 22 }).map((_, k) => ({ x: (random(`nx${k}`) * 1080 + Math.sin(f / 50 + k) * 60 + 1080) % 1080, y: (random(`ny${k}`) * 1920 + Math.cos(f / 60 + k * 2) * 60 + 1920) % 1920 }));
+    return (
+      <AbsoluteFill style={{ background: "linear-gradient(165deg,#0B3A3E,#071F22)", overflow: "hidden" }}>
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          {nodes.map((a, i) =>
+            nodes.slice(i + 1).map((b, j) => {
+              const dd = Math.hypot(a.x - b.x, a.y - b.y);
+              return dd < 420 ? <line key={`${i}-${j}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#5EEAD4" strokeWidth={2} opacity={0.35 * (1 - dd / 420)} /> : null;
+            }),
+          )}
+          {nodes.map((a, i) => (
+            <circle key={i} cx={a.x} cy={a.y} r={8 + (i % 3) * 3} fill={i % 5 ? "#5EEAD4" : L.acc} opacity={0.7} />
+          ))}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+  if (kind === "accounts") {
+    return (
+      <AbsoluteFill style={{ background: "#0E0E12", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: -300 + Math.sin(f / 30) * 60, top: 200, width: 1000, height: 1000, borderRadius: "50%", background: "radial-gradient(circle, rgba(37,244,238,0.30) 0%, rgba(37,244,238,0) 65%)" }} />
+        <div style={{ position: "absolute", left: -100 + Math.cos(f / 26) * 60, top: 900, width: 900, height: 900, borderRadius: "50%", background: "radial-gradient(circle, rgba(254,44,85,0.30) 0%, rgba(254,44,85,0) 65%)" }} />
+        <div style={{ position: "absolute", right: -320 + Math.sin(f / 28) * 60, top: 500, width: 1100, height: 1100, borderRadius: "50%", background: "radial-gradient(circle, rgba(255,0,0,0.30) 0%, rgba(255,0,0,0) 65%)" }} />
+        <AbsoluteFill style={{ backgroundImage: "repeating-linear-gradient(115deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 60px)", backgroundPosition: `${f * 2}px 0px` }} />
+      </AbsoluteFill>
+    );
+  }
+  if (kind === "sea") {
+    const wave = (amp: number, len: number, sp: number, y: number) => {
+      let d = `M0 ${y}`;
+      for (let x = 0; x <= 1080; x += 20) d += ` L${x} ${y + Math.sin(x / len + f * sp) * amp}`;
+      return d + " L1080 1920 L0 1920 Z";
+    };
+    return (
+      <AbsoluteFill style={{ background: "linear-gradient(180deg,#0B3D66 0%,#1479B8 60%,#2BA3D9 100%)", overflow: "hidden" }}>
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <path d={wave(30, 120, 0.05, 1280)} fill="rgba(255,255,255,0.10)" />
+          <path d={wave(40, 90, -0.07, 1380)} fill="rgba(255,255,255,0.12)" />
+          <path d={wave(26, 150, 0.09, 1500)} fill="rgba(11,61,102,0.35)" />
+        </svg>
+        {Array.from({ length: 26 }).map((_, k) => {
+          const x = random(`bx${k}`) * 1080 + Math.sin(f / 15 + k) * 14;
+          const y = 1920 - ((f * (1.5 + random(`bs${k}`) * 2) + random(`by${k}`) * 1920) % 2000);
+          const r = 8 + random(`br${k}`) * 18;
+          return <div key={k} style={{ position: "absolute", left: x, top: y, width: r, height: r, borderRadius: r, border: "2px solid rgba(255,255,255,0.45)" }} />;
+        })}
+      </AbsoluteFill>
+    );
+  }
+  // money
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, #1F7A54 0%, #0B2E21 75%)", overflow: "hidden" }}>
+      {Array.from({ length: 22 }).map((_, k) => {
+        const x = random(`cx${k}`) * 1000;
+        const y = ((f * (2 + random(`cs${k}`) * 3) + random(`cy${k}`) * 2000) % 2100) - 120;
+        return (
+          <div key={k} style={{ position: "absolute", left: x, top: y, width: 70, height: 70, borderRadius: 35, background: "linear-gradient(135deg,#FCD34D,#D97706)", display: "grid", placeItems: "center", fontFamily: SANS, fontWeight: 700, fontSize: 40, color: "#7C2D12", rotate: `${f * 3 + k * 40}deg`, scale: `${Math.cos(f / 8 + k)} 1`, opacity: 0.55 }}>
+            $
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// ------------------------------------------------------------ scene context (for entrance motion)
+const SceneCtx = createContext({ l: 100, idx: 0 });
+
 // ------------------------------------------------------------ phone + screen bits (screen is 552 x 1152)
 const SW = 552;
 const SH = 1152;
-const Phone: React.FC<{ x: number; s?: number; p?: number; children: React.ReactNode; tilt?: number }> = ({ x, s = 1, p = 1, children, tilt = 0 }) => (
-  <div style={{ position: "absolute", left: x - 290, top: 250 + (1 - p) * 900, width: 580, height: 1180, borderRadius: 74, background: "#141414", padding: 14, boxShadow: "0 50px 120px rgba(60,40,20,0.35), 0 0 0 3px #2a2a2a inset", scale: String(s), transformOrigin: "50% 0%", rotate: `${tilt}deg` }}>
-    <div style={{ position: "relative", width: SW, height: SH, borderRadius: 60, overflow: "hidden", background: L.app }}>
-      {children}
-      <div style={{ position: "absolute", left: SW / 2 - 70, top: 14, width: 140, height: 38, borderRadius: 20, background: "#000" }} />
+const Phone: React.FC<{ x: number; s?: number; p?: number; children: React.ReactNode; tilt?: number }> = ({ x, s = 1, p = 1, children, tilt = 0 }) => {
+  const f = useCurrentFrame();
+  const { l, idx } = useContext(SceneCtx);
+  const ent = spring({ frame: l, fps: 30, config: { damping: 13, stiffness: 110, mass: 0.9 } });
+  const ry = (1 - ent) * (idx % 2 ? -38 : 38);
+  const bob = Math.sin(f / 20) * 8;
+  const rz = Math.sin(f / 37) * 1.2 + tilt;
+  const shine = interpolate(l, [4, 34], [-0.4, 1.4], clamp);
+  return (
+    <div style={{ position: "absolute", left: x - 290, top: 250 + (1 - p) * 900 + bob, width: 580, height: 1180, borderRadius: 74, background: "#141414", padding: 14, boxShadow: `${-ry * 1.5}px 60px 120px rgba(0,0,0,0.38), 0 0 0 3px #2a2a2a inset`, scale: String(s * (0.9 + 0.1 * ent)), transformOrigin: "50% 0%", rotate: `${rz}deg`, transform: `perspective(2200px) rotateY(${ry}deg)` }}>
+      <div style={{ position: "relative", width: SW, height: SH, borderRadius: 60, overflow: "hidden", background: L.app }}>
+        {children}
+        <div style={{ position: "absolute", left: SW / 2 - 70, top: 14, width: 140, height: 38, borderRadius: 20, background: "#000" }} />
+        {shine > -0.3 && shine < 1.3 && <div style={{ position: "absolute", top: -200, bottom: -200, left: `${shine * 100}%`, width: 120, background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.45), rgba(255,255,255,0))", rotate: "18deg", pointerEvents: "none" }} />}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 const StatusBar: React.FC<{ dark?: boolean }> = ({ dark }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 64, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 40px 0", fontFamily: SANS, fontWeight: 700, fontSize: 22, color: dark ? "#fff" : L.appInk, direction: "ltr" }}>
     <span>9:41</span>
@@ -191,8 +320,9 @@ const CardStack: React.FC<{ f: number; items: CardItem[]; x?: number; top?: numb
       if (gone2 >= 1 || leave >= 1) return null;
       const w = c.w ?? 420;
       const mp = pop(f, c.t + 12, 30, 260, 10);
+      const bob = Math.sin(f / 18 + k * 1.7) * 7;
       return (
-        <div key={k} style={{ position: "absolute", left: x - w / 2, top, width: w, zIndex: k, translate: `${(1 - p) * 300 + gone * 70}px ${gone * -50}px`, scale: String(1 - gone * 0.14), rotate: `${(1 - p) * 8 + gone * 5}deg`, opacity: Math.min(1, p * 1.5) * (1 - gone * 0.65) * (1 - gone2) * (1 - leave) }}>
+        <div key={k} style={{ position: "absolute", left: x - w / 2, top: top + bob, width: w, zIndex: k, transform: `perspective(1600px) rotateY(${(1 - p) * -75}deg)`, translate: `${(1 - p) * 300 + gone * 70}px ${gone * -50}px`, scale: String(1 - gone * 0.14), rotate: `${(1 - p) * 8 + gone * 5}deg`, opacity: Math.min(1, p * 1.5) * (1 - gone * 0.65) * (1 - gone2) * (1 - leave) }}>
           <div style={{ borderRadius: 22, background: "#fff", boxShadow: "0 30px 70px rgba(60,40,20,0.28)", overflow: "hidden", border: `1px solid ${L.line}` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 16px", background: "#F1EEE8", borderBottom: `1px solid ${L.line}`, direction: "ltr" }}>
               <Ic n="lock" size={18} color={L.muted} />
@@ -232,7 +362,7 @@ const STEPS: [string, string, string][] = [
   ["T14", "", "من تجربتنا"],
   ["T15", "", "الختام"],
 ];
-const Header: React.FC<{ f: number }> = ({ f }) => {
+const Header: React.FC<{ f: number; dark: boolean }> = ({ f, dark }) => {
   let cur = STEPS[0];
   let since = 0;
   STEPS.forEach((s) => {
@@ -243,18 +373,18 @@ const Header: React.FC<{ f: number }> = ({ f }) => {
   });
   const p = pop(f, since + 2, 30, 220, 13);
   return (
-    <div dir="rtl" style={{ position: "absolute", top: 80, right: 60, left: 60, display: "flex", alignItems: "center", gap: 18 }}>
+    <div dir="rtl" style={{ position: "absolute", top: 64, right: 40, left: 40, display: "flex", alignItems: "center", gap: 18, padding: "14px 20px", borderRadius: 30, background: dark ? "rgba(10,10,20,0.55)" : "rgba(255,255,255,0.78)", boxShadow: "0 10px 40px rgba(0,0,0,0.12)", backdropFilter: "blur(8px)" }}>
       {cur[1] && (
         <div style={{ padding: "6px 22px 12px", borderRadius: 16, background: L.acc, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 40, scale: String(p) }}>
           الخطوة {cur[1]}
         </div>
       )}
-      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 52, color: L.ink, opacity: Math.min(1, p * 1.4), translate: `${(1 - p) * -30}px 0px` }}>{cur[2]}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 52, color: dark ? "#fff" : L.ink, textShadow: dark ? "0 4px 20px rgba(0,0,0,0.5)" : "none", opacity: Math.min(1, p * 1.4), translate: `${(1 - p) * -30}px 0px` }}>{cur[2]}</div>
       <div style={{ marginRight: "auto", display: "flex", gap: 8, direction: "rtl" }}>
         {["١", "٢", "٣", "٤", "٥", "٦", "٧"].map((n) => {
           const idx = STEPS.findIndex((s) => s[1] === n);
           const done = f >= start(STEPS[idx][0]);
-          return <div key={n} style={{ width: 18, height: 18, borderRadius: 9, background: done ? L.acc : L.line }} />;
+          return <div key={n} style={{ width: 18, height: 18, borderRadius: 9, background: done ? L.acc : dark ? "rgba(255,255,255,0.25)" : L.line }} />;
         })}
       </div>
     </div>
@@ -275,7 +405,7 @@ const CHUNKS: Word[][] = (() => {
   if (cur.length) out.push(cur);
   return out;
 })();
-const Captions: React.FC<{ f: number; top: number }> = ({ f, top }) => {
+const Captions: React.FC<{ f: number; top: number; dark: boolean }> = ({ f, top, dark }) => {
   let idx = -1;
   CHUNKS.forEach((c, i) => {
     if (f >= c[0].start - 3) idx = i;
@@ -291,7 +421,7 @@ const Captions: React.FC<{ f: number; top: number }> = ({ f, top }) => {
         const on = f >= w.start - 3;
         const active = on && (i === chunk.length - 1 || f < chunk[i + 1].start);
         return (
-          <span key={`${idx}-${i}`} style={{ position: "relative", display: "inline-block", opacity: on ? Math.min(1, s * 2) : 0, translate: `0px ${(1 - s) * 36}px`, scale: String((0.5 + 0.5 * s) * (active ? 1.08 : 1)), color: active ? "#fff" : L.ink, unicodeBidi: "isolate" }}>
+          <span key={`${idx}-${i}`} style={{ position: "relative", display: "inline-block", opacity: on ? Math.min(1, s * 2) : 0, translate: `0px ${(1 - s) * 36}px`, scale: String((0.5 + 0.5 * s) * (active ? 1.08 : 1)), color: active || dark ? "#fff" : L.ink, textShadow: dark && !active ? "0 4px 18px rgba(0,0,0,0.55)" : "none", unicodeBidi: "isolate" }}>
             {active && <span style={{ position: "absolute", left: "-7%", right: "-7%", top: "10%", bottom: "2%", borderRadius: 14, background: L.acc, zIndex: -1 }} />}
             {(w.raw ?? w.text).replace(/[«»]/g, "").replace(/[.،,:]$/, "")}
           </span>
@@ -301,12 +431,50 @@ const Captions: React.FC<{ f: number; top: number }> = ({ f, top }) => {
   );
 };
 
+// ------------------------------------------------------------ kinetic "slam" words at key moments
+type Slam = { t: number; text: string; color: string };
+const SLAMS: Slam[] = [
+  { t: at("T01", "مؤتمته") - 2, text: "مؤتمتة 🤖", color: L.acc },
+  { t: at("T02", "بعشرين") - 2, text: "$20", color: L.acc },
+  { t: at("T04", "اربع") - 2, text: "٤ وكلاء", color: L.ink },
+  { t: at("T05", "مجانيين") - 2, text: "مجاني", color: L.ok },
+  { t: at("T06", "ست") - 2, text: "$6", color: "#A78BFA" },
+  { t: at("T09", "مجانا") - 2, text: "مجاني", color: L.ok },
+  { t: at("T11", "برودوس") - 2, text: "/produce", color: L.acc },
+];
+const SlamLayer: React.FC<{ f: number }> = ({ f }) => (
+  <>
+    {SLAMS.map((s, k) => {
+      const l = f - s.t;
+      if (l < 0 || l > 34) return null;
+      const inP = interpolate(l, [0, 7], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) });
+      const out = interpolate(l, [24, 34], [0, 1], clamp);
+      return (
+        <div key={k} style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+          <div style={{ padding: "10px 60px 30px", borderRadius: 40, background: s.color, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 150, direction: s.text.startsWith("$") || s.text.startsWith("/") ? "ltr" : "rtl", boxShadow: "0 30px 90px rgba(0,0,0,0.35)", scale: String((2.6 - 1.6 * inP) * (1 - out * 0.3)), rotate: `${(1 - inP) * -12 + out * 8}deg`, opacity: inP * (1 - out), translate: `0px ${out * -260}px` }}>
+            {s.text}
+          </div>
+        </div>
+      );
+    })}
+  </>
+);
+const shakeAt = (f: number) => {
+  let a = 0;
+  SLAMS.forEach((s) => {
+    const l = f - s.t - 6;
+    if (l >= 0 && l < 14) a = Math.max(a, 1 - l / 14);
+  });
+  return [Math.sin(f * 2.7) * 16 * a, Math.cos(f * 3.1) * 12 * a];
+};
+
 // ------------------------------------------------------------ scenes
 type SP = { f: number; l: number; d: number };
 /** World layer: camera that zooms to points on the phone/cards. */
 const World: React.FC<{ f: number; cam: K[]; children: React.ReactNode }> = ({ f, cam, children }) => {
   const [cx, cy, z] = camAt(f, cam);
-  return <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${540 - cx * z}px, ${820 - cy * z}px) scale(${z})` }}>{children}</AbsoluteFill>;
+  const [sx, sy] = shakeAt(f);
+  return <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${540 - cx * z + sx}px, ${820 - cy * z + sy}px) scale(${z})` }}>{children}</AbsoluteFill>;
 };
 /** Phone x that slides aside when cards come in (and back). */
 const slideX = (f: number, inAt: number, outAt = 1e9, aside = 300) => interpolate(f, [inAt - 12, inAt + 4, outAt - 4, outAt + 12], [540, aside, aside, 540], { ...clamp, easing: smooth });
@@ -1054,15 +1222,26 @@ export const ClaudeGuide: React.FC = () => {
   const l = f - sc.from;
   const d = end(sc.id) - sc.from;
   const swipe = idx > 0 ? interpolate(l, [0, 10], [1, 0], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }) : 0;
+  const kind = KIND[sc.id];
+  const prevKind = idx > 0 ? KIND[claudeGuideTimeline.scenes[idx - 1].id] : kind;
+  const iris = prevKind !== kind ? interpolate(l, [0, 18], [0, 1], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }) : 1;
+  const dark = DARK[kind];
+  const dir = idx % 2 ? -1 : 1;
   return (
     <AbsoluteFill style={{ background: L.bg, fontFamily: SANS, color: L.ink }}>
-      <Desk f={f} />
-      <AbsoluteFill style={{ opacity: interpolate(l, [0, 5], [0, 1], clamp), translate: `${swipe * 180}px 0px`, filter: swipe > 0.03 ? `blur(${swipe * 10}px)` : undefined }}>
-        <C f={f} l={l} d={d} />
+      {iris < 1 && <Bg kind={prevKind} f={f} />}
+      <AbsoluteFill style={{ clipPath: iris < 1 ? `circle(${iris * 1500}px at 540px 820px)` : undefined }}>
+        <Bg kind={kind} f={f} />
       </AbsoluteFill>
-      <Header f={f} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1420, height: 500, background: `linear-gradient(180deg, rgba(244,240,232,0) 0%, ${L.bg} 20%)` }} />
-      <Captions f={f} top={1500} />
+      <AbsoluteFill style={{ opacity: interpolate(l, [0, 5], [0, 1], clamp), translate: `${swipe * 220 * dir}px 0px`, filter: swipe > 0.03 ? `blur(${swipe * 12}px)` : undefined }}>
+        <SceneCtx.Provider value={{ l, idx }}>
+          <C f={f} l={l} d={d} />
+        </SceneCtx.Provider>
+      </AbsoluteFill>
+      <SlamLayer f={f} />
+      <Header f={f} dark={dark} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1440, height: 480, background: dark ? "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 30%)" : `linear-gradient(180deg, rgba(244,240,232,0) 0%, rgba(244,240,232,0.92) 25%)` }} />
+      <Captions f={f} top={1500} dark={dark} />
       <div style={{ position: "absolute", top: 1810, left: 80, right: 80, height: 12, borderRadius: 6, background: L.line, direction: "ltr" }}>
         <div style={{ width: `${(f / T) * 100}%`, height: "100%", borderRadius: 6, background: L.acc }} />
       </div>
@@ -1073,6 +1252,9 @@ export const ClaudeGuide: React.FC = () => {
         <Sfx key={s.id} name="whoosh" at={s.from} gain={0.45} />
       ))}
       <Sfx name="pop" at={2} />
+      {SLAMS.map((x, k) => (
+        <Sfx key={`sl${k}`} name="impact" at={x.t + 4} gain={0.5} />
+      ))}
       {["فكره", "وسكربت", "وصوت", "وموشن", "ونشر"].map((w) => (
         <Sfx key={w} name="pop" at={at("T01", w) - 3} gain={0.6} />
       ))}
