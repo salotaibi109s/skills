@@ -2,168 +2,262 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, OffthreadVideo, random, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import data from "../data/claudeguide-timeline.json";
 import type { TimelineData, Word } from "../lib/timing";
-import { Backdrop, Card, MONO, P, SANS } from "../yt/base";
-import { clamp, ease, makeStory, MusicBed, pop, Voices } from "./kit";
+import { MONO } from "../yt/base";
+import { clamp, ease, makeStory, MusicBed, pop, SANS, Voices } from "./kit";
 
-/** «قناة كاملة… بدون برنامج مونتاج» — Claude Code + tools + connectors explainer. Dark/red template, voice: Nasser. */
+/**
+ * «شرح عملي: قناة يوتيوب وتيك توك من جوالك» — hands-on tutorial on a phone.
+ * Light desk look, a phone that shows each step, and cropped price cards from the official sites.
+ * Voice: Nasser.
+ */
 export const claudeGuideTimeline = data as TimelineData;
 const { Sfx, SceneVoice, at, start, end } = makeStory(claudeGuideTimeline, "audio/claudeguide");
 const T = claudeGuideTimeline.durationInFrames;
 
-// ------------------------------------------------------------ icons (line, 24px grid)
+// ------------------------------------------------------------ palette (light desk)
+const L = {
+  bg: "#F4F0E8",
+  ink: "#1F1B16",
+  ink2: "#5E574D",
+  muted: "#9A9183",
+  line: "#DDD5C6",
+  acc: "#E5602F",
+  accSoft: "rgba(229,96,47,0.14)",
+  ok: "#1E9E6A",
+  no: "#D93A3A",
+  app: "#FAF9F5",
+  appInk: "#1F1E1D",
+  appLine: "#E8E5DC",
+  appAcc: "#D97757",
+  mc: "#2B1B3D",
+};
+const web = (n: string) => staticFile(`claudeguide/web/${n}.jpg`);
+
+// ------------------------------------------------------------ small helpers
+const typed = (s: string, f: number, t0: number, cps = 1.2) => s.slice(0, Math.max(0, Math.min(s.length, Math.floor((f - t0) * cps))));
+const smooth = (x: number) => x * x * (3 - 2 * x);
+type K = [number, number, number, number]; // frame, cx, cy, zoom
+const camAt = (f: number, keys: K[]): [number, number, number] => {
+  if (!keys.length) return [540, 820, 1];
+  if (f <= keys[0][0]) return [keys[0][1], keys[0][2], keys[0][3]];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i];
+    const b = keys[i + 1];
+    if (f <= b[0]) {
+      const t = smooth(Math.min(1, Math.max(0, (f - a[0]) / Math.max(1, b[0] - a[0]))));
+      return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
+    }
+  }
+  const z = keys[keys.length - 1];
+  return [z[1], z[2], z[3]];
+};
+
 const ICON: Record<string, string[]> = {
-  play: ["M9 7.5l8 4.5-8 4.5z"],
-  user: ["M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z", "M4 21a8 8 0 0 1 16 0"],
-  film: ["M4 5h16v14H4z", "M8 5v14", "M16 5v14", "M4 9h4", "M16 9h4", "M4 15h4", "M16 15h4"],
-  doc: ["M6 3h9l4 4v14H6z", "M15 3v4h4", "M9 12h7", "M9 16h7"],
-  gear: ["M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z", "M12 2v3", "M12 19v3", "M2 12h3", "M19 12h3", "M4.9 4.9l2.1 2.1", "M17 17l2.1 2.1", "M4.9 19.1l2.1-2.1", "M17 7l2.1-2.1"],
-  plug: ["M9 3v5", "M15 3v5", "M6 8h12v3a6 6 0 0 1-12 0z", "M12 17v4"],
-  term: ["M3 5h18v14H3z", "M7 10l3 2-3 2", "M12 15h5"],
-  cloud: ["M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"],
-  link: ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1", "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"],
-  phone: ["M7 2h10v20H7z", "M11 18.5h2"],
-  pen: ["M4 20l4-1 11-11-3-3L5 16z", "M14 7l3 3"],
-  send: ["M4 12l16-8-6 16-3-7z", "M11 13l9-9"],
-  trend: ["M3 17l6-6 4 4 8-8", "M15 7h6v6"],
-  warn: ["M12 3l10 18H2z", "M12 10v5", "M12 18h.01"],
-  eye: ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"],
   check: ["M5 12.5l4.5 4.5L19 7.5"],
   x: ["M6 6l12 12", "M18 6L6 18"],
+  lock: ["M6 11h12v9H6z", "M8.5 11V8a3.5 3.5 0 0 1 7 0v3"],
+  bulb: ["M9 18h6", "M10 21h4", "M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"],
+  pen: ["M4 20l4-1 11-11-3-3L5 16z"],
   mic: ["M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z", "M6 11a6 6 0 0 0 12 0", "M12 17v3.5"],
-  comment: ["M4 5h16v11H9l-5 4z"],
-  calendar: ["M4 6h16v14H4z", "M4 10h16", "M8 3v4", "M16 3v4"],
-  chart: ["M4 20V10", "M10 20V4", "M16 20v-7", "M22 20H2"],
+  film: ["M4 5h16v14H4z", "M8 5v14", "M16 5v14"],
+  send: ["M4 12l16-8-6 16-3-7z"],
+  eye: ["M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z", "M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"],
+  warn: ["M12 3l10 18H2z", "M12 10v5", "M12 18h.01"],
   search: ["M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z", "M16 16l5 5"],
-  battery: ["M3 7h16v10H3z", "M21 10v4"],
-  bolt: ["M13 2L4 14h7l-1 8 9-12h-7z"],
-  hand: ["M8 13V5a1.5 1.5 0 0 1 3 0v6", "M11 11V4a1.5 1.5 0 0 1 3 0v7", "M14 11V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.5 0-4-1.2-5.5-3.5L3.6 14.6a1.5 1.5 0 0 1 2.5-1.7L8 15"],
+  plug: ["M9 3v5", "M15 3v5", "M6 8h12v3a6 6 0 0 1-12 0z", "M12 17v4"],
+  key: ["M8 15a4 4 0 1 1 0-8a4 4 0 0 1 0 8z", "M11.5 11H21", "M18 11v3", "M15 11v2"],
+  bell: ["M6 16V11a6 6 0 0 1 12 0v5l2 2H4z", "M10 20a2 2 0 0 0 4 0"],
+  comment: ["M4 5h16v11H9l-5 4z"],
+  arrowUp: ["M12 19V5", "M6 11l6-6 6 6"],
+  menu: ["M4 7h16", "M4 12h16", "M4 17h16"],
+  folder: ["M3 6h7l2 2h9v11H3z"],
+  play: ["M9 7.5l8 4.5-8 4.5z"],
 };
-const Line: React.FC<{ n: string; size?: number; color?: string; w?: number }> = ({ n, size = 48, color = P.ink, w = 1.8 }) => (
+const Ic: React.FC<{ n: string; size?: number; color?: string; w?: number }> = ({ n, size = 32, color = L.ink, w = 2 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
     {ICON[n].map((d, i) => (
       <path key={i} d={d} />
     ))}
   </svg>
 );
-const Ring: React.FC<{ icon: string; label?: string; sub?: string; p: number; color?: string; size?: number; fill?: boolean; glow?: number }> = ({ icon, label, sub, p, color = P.clay, size = 120, fill, glow = 0 }) => (
-  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, opacity: Math.min(1, p * 1.4), scale: String(Math.max(0, 0.6 + 0.4 * p)) }}>
-    <div style={{ width: size, height: size, borderRadius: size / 2, border: `3px solid ${color}`, background: fill ? color : "rgba(255,0,51,0.06)", display: "grid", placeItems: "center", boxShadow: `0 0 ${30 + glow * 50}px ${color}${glow > 0.3 ? "AA" : "33"}` }}>
-      <Line n={icon} size={size * 0.46} color={fill ? "#fff" : color} />
+
+// ------------------------------------------------------------ background
+const Desk: React.FC<{ f: number }> = ({ f }) => (
+  <AbsoluteFill style={{ background: L.bg, overflow: "hidden" }}>
+    <AbsoluteFill style={{ backgroundImage: `radial-gradient(${L.line} 2px, transparent 2.5px)`, backgroundSize: "44px 44px", backgroundPosition: `${(f * 0.3) % 44}px ${(f * 0.2) % 44}px`, opacity: 0.8 }} />
+    <div style={{ position: "absolute", left: 540 + Math.sin(f / 90) * 300 - 500, top: 300 + Math.cos(f / 110) * 140 - 500, width: 1000, height: 1000, borderRadius: "50%", background: "radial-gradient(circle, rgba(229,96,47,0.16) 0%, rgba(229,96,47,0) 65%)" }} />
+    <div style={{ position: "absolute", left: 540 + Math.cos(f / 100) * 320 - 550, top: 1300 + Math.sin(f / 80) * 160 - 550, width: 1100, height: 1100, borderRadius: "50%", background: "radial-gradient(circle, rgba(30,158,106,0.10) 0%, rgba(30,158,106,0) 65%)" }} />
+  </AbsoluteFill>
+);
+
+// ------------------------------------------------------------ phone + screen bits (screen is 552 x 1152)
+const SW = 552;
+const SH = 1152;
+const Phone: React.FC<{ x: number; s?: number; p?: number; children: React.ReactNode; tilt?: number }> = ({ x, s = 1, p = 1, children, tilt = 0 }) => (
+  <div style={{ position: "absolute", left: x - 290, top: 250 + (1 - p) * 900, width: 580, height: 1180, borderRadius: 74, background: "#141414", padding: 14, boxShadow: "0 50px 120px rgba(60,40,20,0.35), 0 0 0 3px #2a2a2a inset", scale: String(s), transformOrigin: "50% 0%", rotate: `${tilt}deg` }}>
+    <div style={{ position: "relative", width: SW, height: SH, borderRadius: 60, overflow: "hidden", background: L.app }}>
+      {children}
+      <div style={{ position: "absolute", left: SW / 2 - 70, top: 14, width: 140, height: 38, borderRadius: 20, background: "#000" }} />
     </div>
-    {label && (
-      <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 32, color: P.ink, whiteSpace: "nowrap" }}>
-        {label}
-      </div>
-    )}
-    {sub && <div style={{ fontFamily: MONO, fontSize: 22, color: P.ink2, whiteSpace: "nowrap", direction: "ltr" }}>{sub}</div>}
   </div>
 );
-const Pill: React.FC<{ p: number; text: string; color?: string; style?: React.CSSProperties; size?: number }> = ({ p, text, color = P.clay, style, size = 36 }) =>
-  p > 0.01 ? (
-    <div dir="rtl" style={{ display: "inline-block", padding: "8px 26px 14px", borderRadius: 999, background: color, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: size, scale: String(p), whiteSpace: "nowrap", ...style }}>
-      {text}
-    </div>
-  ) : null;
-/** A tool name as plain text (no logos). */
-const Tag: React.FC<{ p: number; text: string; red?: boolean; style?: React.CSSProperties; size?: number }> = ({ p, text, red, style, size = 30 }) =>
-  p > 0.01 ? (
-    <div style={{ display: "inline-flex", alignItems: "center", padding: "8px 22px 10px", borderRadius: 14, border: `2px solid ${red ? P.clay : P.border}`, background: red ? P.claySoft : P.card, color: P.ink, fontFamily: MONO, fontWeight: 500, fontSize: size, direction: "ltr", whiteSpace: "nowrap", scale: String(p), ...style }}>
-      {text}
-    </div>
-  ) : null;
-const Center: React.FC<{ top: number; children: React.ReactNode }> = ({ top, children }) => <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center" }}>{children}</div>;
-const typed = (s: string, f: number, t0: number, cps = 1.4) => s.slice(0, Math.max(0, Math.min(s.length, Math.floor((f - t0) * cps))));
-
-/** Terminal window: each line types its command at `at`, then shows its output. */
-type TL = { cmd: string; out?: string; at: number; ok?: boolean };
-const Term: React.FC<{ f: number; lines: TL[]; w?: number; title?: string; p?: number; size?: number }> = ({ f, lines, w = 920, title = "terminal", p = 1, size = 32 }) => (
-  <Card style={{ width: w, padding: 0, overflow: "hidden", scale: String(0.85 + 0.15 * p), opacity: Math.min(1, p * 1.5), boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
-    <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 20px", background: P.paper2, direction: "ltr" }}>
-      {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
-        <div key={c} style={{ width: 16, height: 16, borderRadius: 8, background: c }} />
-      ))}
-      <div style={{ marginLeft: 16, fontFamily: MONO, fontSize: 22, color: P.muted }}>{title}</div>
-    </div>
-    <div style={{ padding: "22px 28px 28px", direction: "ltr", fontFamily: MONO, fontSize: size, lineHeight: 1.55, minHeight: 60 }}>
-      {lines.map((ln, i) => {
-        if (f < ln.at) return null;
-        const t = typed(ln.cmd, f, ln.at, 1.6);
-        const done = t.length === ln.cmd.length;
-        const outAt = ln.at + ln.cmd.length / 1.6 + 8;
-        const last = i === lines.length - 1 || f < lines[i + 1].at;
-        return (
-          <div key={i}>
-            {ln.cmd && <div style={{ color: P.ink, whiteSpace: "pre" }}>
-              <span style={{ color: P.clay }}>$ </span>
-              {t}
-              {last && !done && <span style={{ background: P.ink, opacity: Math.floor(f / 8) % 2 ? 1 : 0.2 }}>&nbsp;</span>}
-            </div>}
-            {ln.out && f >= outAt && <div style={{ color: ln.ok === false ? P.clay : P.sage, whiteSpace: "pre" }}>{ln.out}</div>}
-          </div>
-        );
-      })}
-    </div>
-  </Card>
+const StatusBar: React.FC<{ dark?: boolean }> = ({ dark }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 64, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 40px 0", fontFamily: SANS, fontWeight: 700, fontSize: 22, color: dark ? "#fff" : L.appInk, direction: "ltr" }}>
+    <span>9:41</span>
+    <span style={{ letterSpacing: 3 }}>●●● ▮</span>
+  </div>
 );
-
-/** Animated line between two points (draws in with p). */
-const Wire: React.FC<{ x1: number; y1: number; x2: number; y2: number; p: number; color?: string; dash?: boolean; f?: number }> = ({ x1, y1, x2, y2, p, color = P.clay, dash, f = 0 }) => {
-  const len = Math.hypot(x2 - x1, y2 - y1);
-  return (
-    <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1080} height={1920}>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={5} strokeLinecap="round" strokeDasharray={dash ? "14 14" : `${len}`} strokeDashoffset={dash ? -f * 2 : len * (1 - p)} opacity={dash ? p : 1} />
-    </svg>
-  );
-};
-
-// ------------------------------------------------------------ chapter bar + captions
-const CHAPTERS: [string, string][] = [
-  ["S01", "المقدمة"],
-  ["S03", "الخريطة"],
-  ["S04", "١ · التثبيت"],
-  ["S06", "٢ · الدستور"],
-  ["S07", "٣ · الفريق"],
-  ["S09", "٤ · الاستوديو"],
-  ["S11", "٥ · الربط"],
-  ["S13", "٦ · أمر واحد"],
-  ["S15", "٧ · بصراحة"],
-  ["S16", "الختام"],
-];
-const mm = (f: number) => {
-  const s = Math.floor(f / 30);
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-};
-const ChapterBar: React.FC<{ f: number }> = ({ f }) => {
-  const left = 60;
-  const width = 960;
-  const x = (fr: number) => left + (fr / T) * width;
-  let title = CHAPTERS[0][1];
-  CHAPTERS.forEach(([id, t]) => {
-    if (f >= start(id)) title = t;
-  });
+const AppTop: React.FC<{ title: string; sub?: string; dark?: boolean; bg?: string }> = ({ title, sub, dark, bg }) => (
+  <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 150, background: bg ?? L.app, borderBottom: `1px solid ${dark ? "transparent" : L.appLine}` }}>
+    <StatusBar dark={dark} />
+    <div style={{ position: "absolute", left: 28, right: 28, top: 76, display: "flex", alignItems: "center", gap: 14, direction: "ltr" }}>
+      <Ic n="menu" size={30} color={dark ? "#fff" : L.appInk} />
+      <div style={{ flex: 1 }}>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 28, color: dark ? "#fff" : L.appInk }}>{title}</div>
+        {sub && <div style={{ fontFamily: MONO, fontSize: 18, color: dark ? "rgba(255,255,255,0.7)" : L.muted }}>{sub}</div>}
+      </div>
+    </div>
+  </div>
+);
+/** Finger tap: a dot that lands and ripples. Screen coordinates. */
+const Tap: React.FC<{ f: number; t: number; x: number; y: number }> = ({ f, t, x, y }) => {
+  const l = f - t;
+  if (l < -10 || l > 22) return null;
+  const land = interpolate(l, [-10, 0], [0, 1], clamp);
+  const r = interpolate(l, [0, 20], [0, 70], clamp);
   return (
     <>
-      {CHAPTERS.map(([id], i) => {
-        const a = x(start(id)) + (i ? 4 : 0);
-        const bF = i < CHAPTERS.length - 1 ? start(CHAPTERS[i + 1][0]) : T;
-        const b = x(bF) - 4;
-        const fill = Math.max(0, Math.min(1, (f - start(id)) / Math.max(1, bF - start(id))));
-        return (
-          <div key={id} style={{ position: "absolute", left: a, top: 110, width: b - a, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.22)", overflow: "hidden" }}>
-            <div style={{ width: `${fill * 100}%`, height: "100%", background: P.clay }} />
-          </div>
-        );
-      })}
-      <div style={{ position: "absolute", left: x(f) - 11, top: 103, width: 22, height: 22, borderRadius: 11, background: P.clay, boxShadow: "0 0 14px rgba(255,0,51,0.9)" }} />
-      <div style={{ position: "absolute", left, top: 140, width, display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: SANS, fontSize: 30, color: P.ink2 }}>
-        <div dir="ltr" style={{ fontFamily: MONO }}>
-          {mm(f)} / {mm(T)}
-        </div>
-        <div dir="rtl" style={{ fontWeight: 700, color: P.ink }}>
-          {title}
-        </div>
-      </div>
+      <div style={{ position: "absolute", left: x - 34, top: y - 34, width: 68, height: 68, borderRadius: 34, background: "rgba(229,96,47,0.35)", border: "3px solid rgba(229,96,47,0.9)", scale: String(0.6 + 0.4 * land), opacity: land * (l > 12 ? interpolate(l, [12, 22], [1, 0], clamp) : 1) }} />
+      {l >= 0 && <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: r, border: `3px solid ${L.acc}`, opacity: interpolate(l, [0, 20], [0.8, 0], clamp) }} />}
     </>
+  );
+};
+const Btn: React.FC<{ text: string; dark?: boolean; color?: string; style?: React.CSSProperties; on?: boolean }> = ({ text, dark, color, style, on }) => (
+  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: 64, borderRadius: 16, background: on ? L.ok : color ?? (dark ? L.appInk : "#fff"), color: dark || on || color ? "#fff" : L.appInk, border: dark || on || color ? "none" : `2px solid ${L.appLine}`, fontFamily: SANS, fontWeight: 700, fontSize: 24, direction: "ltr", ...style }}>
+    {on ? "✓ " : ""}
+    {text}
+  </div>
+);
+const Input: React.FC<{ text: string; f: number; caret?: boolean; h?: number }> = ({ text, f, caret, h = 110 }) => (
+  <div style={{ position: "absolute", left: 18, right: 18, bottom: 28, minHeight: h, borderRadius: 26, background: "#fff", border: `2px solid ${L.appLine}`, boxShadow: "0 6px 20px rgba(0,0,0,0.06)", padding: "18px 22px 64px" }}>
+    <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 500, fontSize: 24, lineHeight: 1.5, color: text ? L.appInk : L.muted, unicodeBidi: "plaintext", textAlign: "right" }}>
+      {text || "اكتب لـ Claude…"}
+      {caret && <span style={{ display: "inline-block", width: 3, height: 26, marginRight: 2, background: L.appAcc, opacity: Math.floor(f / 8) % 2 ? 1 : 0, verticalAlign: "middle" }} />}
+    </div>
+    <div style={{ position: "absolute", left: 16, bottom: 12, width: 48, height: 48, borderRadius: 24, background: text ? L.appAcc : L.appLine, display: "grid", placeItems: "center" }}>
+      <Ic n="arrowUp" size={26} color="#fff" />
+    </div>
+  </div>
+);
+const Bubble: React.FC<{ text: string; p: number; mono?: boolean }> = ({ text, p, mono }) => (
+  <div style={{ display: "flex", justifyContent: "flex-end", opacity: Math.min(1, p * 1.5), translate: `0px ${(1 - p) * 30}px` }}>
+    <div dir="rtl" style={{ maxWidth: 440, padding: "14px 20px 18px", borderRadius: "22px 22px 6px 22px", background: "#EFEBE1", fontFamily: mono ? MONO : SANS, fontWeight: 500, fontSize: 21, lineHeight: 1.5, color: L.appInk, unicodeBidi: "plaintext" }}>{text}</div>
+  </div>
+);
+/** Claude's work log: lines that spin, then tick. */
+type Step = { t: number; text: string };
+const WorkLog: React.FC<{ f: number; steps: Step[] }> = ({ f, steps }) => (
+  <div style={{ display: "flex", flexDirection: "column", gap: 10, direction: "ltr" }}>
+    {steps.map((s, i) => {
+      if (f < s.t) return null;
+      const done = i < steps.length - 1 ? f >= steps[i + 1].t : f >= s.t + 14;
+      const p = pop(f, s.t, 30, 260, 14);
+      return (
+        <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: MONO, fontSize: 19, color: L.appInk, opacity: Math.min(1, p * 1.5), translate: `${(1 - p) * 20}px 0px` }}>
+          <div style={{ width: 26, height: 26, borderRadius: 13, display: "grid", placeItems: "center", background: done ? L.ok : "transparent", border: done ? "none" : `3px solid ${L.appAcc}`, borderTopColor: done ? undefined : "transparent", rotate: done ? "0deg" : `${f * 18}deg`, flexShrink: 0 }}>{done && <Ic n="check" size={18} color="#fff" w={3} />}</div>
+          <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.text}</span>
+        </div>
+      );
+    })}
+  </div>
+);
+const ClaudeMark: React.FC = () => (
+  <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: SANS, fontWeight: 700, fontSize: 20, color: L.appAcc, direction: "ltr", marginBottom: 8 }}>
+    <span style={{ fontSize: 24 }}>✻</span> Claude
+  </div>
+);
+
+// ------------------------------------------------------------ website price cards (cropped from the official pages)
+type CardItem = { t: number; img: string; url: string; note?: string; mark?: "ok" | "no"; w?: number; out?: number };
+const CardStack: React.FC<{ f: number; items: CardItem[]; x?: number; top?: number }> = ({ f, items, x = 800, top = 300 }) => (
+  <>
+    {items.map((c, k) => {
+      if (f < c.t - 2) return null;
+      const p = pop(f, c.t, 30, 190, 14);
+      const next = items[k + 1];
+      const gone = next ? ease(f, next.t - 2, next.t + 10) : 0;
+      const gone2 = items[k + 2] ? ease(f, items[k + 2].t - 2, items[k + 2].t + 10) : 0;
+      const leave = c.out ? ease(f, c.out - 6, c.out + 6) : 0;
+      if (gone2 >= 1 || leave >= 1) return null;
+      const w = c.w ?? 420;
+      const mp = pop(f, c.t + 12, 30, 260, 10);
+      return (
+        <div key={k} style={{ position: "absolute", left: x - w / 2, top, width: w, zIndex: k, translate: `${(1 - p) * 300 + gone * 70}px ${gone * -50}px`, scale: String(1 - gone * 0.14), rotate: `${(1 - p) * 8 + gone * 5}deg`, opacity: Math.min(1, p * 1.5) * (1 - gone * 0.65) * (1 - gone2) * (1 - leave) }}>
+          <div style={{ borderRadius: 22, background: "#fff", boxShadow: "0 30px 70px rgba(60,40,20,0.28)", overflow: "hidden", border: `1px solid ${L.line}` }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 16px", background: "#F1EEE8", borderBottom: `1px solid ${L.line}`, direction: "ltr" }}>
+              <Ic n="lock" size={18} color={L.muted} />
+              <span style={{ fontFamily: MONO, fontSize: 19, color: L.ink2 }}>{c.url}</span>
+            </div>
+            <Img src={web(c.img)} style={{ display: "block", width: "100%", maxHeight: 760, objectFit: "cover", objectPosition: "top" }} />
+          </div>
+          {c.mark && (
+            <div style={{ position: "absolute", top: -22, left: -22, width: 76, height: 76, borderRadius: 38, background: c.mark === "ok" ? L.ok : L.no, display: "grid", placeItems: "center", scale: String(mp), boxShadow: "0 10px 30px rgba(0,0,0,0.25)" }}>
+              <Ic n={c.mark === "ok" ? "check" : "x"} size={44} color="#fff" w={3.2} />
+            </div>
+          )}
+          {c.note && (
+            <div style={{ display: "flex", justifyContent: "center", marginTop: -30 }}>
+              <div dir="rtl" style={{ padding: "8px 24px 14px", borderRadius: 999, background: c.mark === "no" ? L.no : L.acc, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 32, scale: String(mp), whiteSpace: "nowrap", boxShadow: "0 10px 30px rgba(0,0,0,0.2)" }}>
+                {c.note}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </>
+);
+
+// ------------------------------------------------------------ header (step) + captions
+const STEPS: [string, string, string][] = [
+  ["T01", "", "قبل نبدأ"],
+  ["T02", "١", "اشتراك Claude"],
+  ["T03", "٢", "افتح Code"],
+  ["T04", "٣", "برومت التثبيت"],
+  ["T06", "٤", "الصوت"],
+  ["T08", "٥", "الموصلات"],
+  ["T10", "٦", "ربط الحسابات"],
+  ["T11", "٧", "أول فيديو"],
+  ["T13", "", "الحسبة"],
+  ["T14", "", "من تجربتنا"],
+  ["T15", "", "الختام"],
+];
+const Header: React.FC<{ f: number }> = ({ f }) => {
+  let cur = STEPS[0];
+  let since = 0;
+  STEPS.forEach((s) => {
+    if (f >= start(s[0])) {
+      cur = s;
+      since = start(s[0]);
+    }
+  });
+  const p = pop(f, since + 2, 30, 220, 13);
+  return (
+    <div dir="rtl" style={{ position: "absolute", top: 80, right: 60, left: 60, display: "flex", alignItems: "center", gap: 18 }}>
+      {cur[1] && (
+        <div style={{ padding: "6px 22px 12px", borderRadius: 16, background: L.acc, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 40, scale: String(p) }}>
+          الخطوة {cur[1]}
+        </div>
+      )}
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 52, color: L.ink, opacity: Math.min(1, p * 1.4), translate: `${(1 - p) * -30}px 0px` }}>{cur[2]}</div>
+      <div style={{ marginRight: "auto", display: "flex", gap: 8, direction: "rtl" }}>
+        {["١", "٢", "٣", "٤", "٥", "٦", "٧"].map((n) => {
+          const idx = STEPS.findIndex((s) => s[1] === n);
+          const done = f >= start(STEPS[idx][0]);
+          return <div key={n} style={{ width: 18, height: 18, borderRadius: 9, background: done ? L.acc : L.line }} />;
+        })}
+      </div>
+    </div>
   );
 };
 
@@ -191,14 +285,14 @@ const Captions: React.FC<{ f: number; top: number }> = ({ f, top }) => {
   if (f > chunk[chunk.length - 1].end + 30) return null;
   const punch = spring({ frame: f - (chunk[0].start - 3), fps: 30, config: { damping: 12, stiffness: 320, mass: 0.5 } });
   return (
-    <div dir="rtl" style={{ position: "absolute", top, left: 70, right: 70, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", columnGap: "0.3em", rowGap: 8, fontFamily: SANS, fontWeight: 700, fontSize: 76, lineHeight: 1.45, scale: String(1.08 - 0.08 * punch) }}>
+    <div dir="rtl" style={{ position: "absolute", top, left: 60, right: 60, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", columnGap: "0.3em", rowGap: 6, fontFamily: SANS, fontWeight: 700, fontSize: 70, lineHeight: 1.4, scale: String(1.08 - 0.08 * punch) }}>
       {chunk.map((w, i) => {
         const s = spring({ frame: f - w.start + 3, fps: 30, config: { damping: 10, stiffness: 340, mass: 0.45 } });
         const on = f >= w.start - 3;
         const active = on && (i === chunk.length - 1 || f < chunk[i + 1].start);
         return (
-          <span key={`${idx}-${i}`} style={{ position: "relative", display: "inline-block", opacity: on ? Math.min(1, s * 2) : 0, translate: `0px ${(1 - s) * 40}px`, scale: String((0.5 + 0.5 * s) * (active ? 1.08 : 1)), color: "#fff", unicodeBidi: "isolate", textShadow: "0 4px 20px rgba(0,0,0,0.6)" }}>
-            {active && <span style={{ position: "absolute", left: "-6%", right: "-6%", top: "10%", bottom: "2%", borderRadius: 14, background: P.clay, zIndex: -1 }} />}
+          <span key={`${idx}-${i}`} style={{ position: "relative", display: "inline-block", opacity: on ? Math.min(1, s * 2) : 0, translate: `0px ${(1 - s) * 36}px`, scale: String((0.5 + 0.5 * s) * (active ? 1.08 : 1)), color: active ? "#fff" : L.ink, unicodeBidi: "isolate" }}>
+            {active && <span style={{ position: "absolute", left: "-7%", right: "-7%", top: "10%", bottom: "2%", borderRadius: 14, background: L.acc, zIndex: -1 }} />}
             {(w.raw ?? w.text).replace(/[«»]/g, "").replace(/[.،,:]$/, "")}
           </span>
         );
@@ -207,839 +301,700 @@ const Captions: React.FC<{ f: number; top: number }> = ({ f, top }) => {
   );
 };
 
-// ------------------------------------------------------------ scenes (visual area ≈ 250–1000)
-type SceneProps = { f: number; l: number; d: number; i: number };
-/** Slow camera: alternating push-in / pull-out with a little drift. */
-const Cam: React.FC<{ l: number; d: number; i: number; children: React.ReactNode; punch?: number }> = ({ l, d, i, children, punch = 0 }) => {
-  const inward = i % 2 === 0;
-  const z = interpolate(l, [0, d], inward ? [1.06, 1] : [0.98, 1.04], clamp) + punch * 0.06;
-  const dx = interpolate(l, [0, d], inward ? [14, -14] : [-14, 14], clamp);
-  return <AbsoluteFill style={{ scale: String(z), translate: `${dx}px 0px`, transformOrigin: "50% 40%" }}>{children}</AbsoluteFill>;
+// ------------------------------------------------------------ scenes
+type SP = { f: number; l: number; d: number };
+/** World layer: camera that zooms to points on the phone/cards. */
+const World: React.FC<{ f: number; cam: K[]; children: React.ReactNode }> = ({ f, cam, children }) => {
+  const [cx, cy, z] = camAt(f, cam);
+  return <AbsoluteFill style={{ transformOrigin: "0 0", transform: `translate(${540 - cx * z}px, ${820 - cy * z}px) scale(${z})` }}>{children}</AbsoluteFill>;
 };
-const punchAt = (f: number, t: number) => Math.max(0, 1 - Math.abs(f - t - 4) / 10) * (f >= t ? 1 : 0);
+/** Phone x that slides aside when cards come in (and back). */
+const slideX = (f: number, inAt: number, outAt = 1e9, aside = 300) => interpolate(f, [inAt - 12, inAt + 4, outAt - 4, outAt + 12], [540, aside, aside, 540], { ...clamp, easing: smooth });
+/** Screen point (sx, sy) → canvas point for a phone centred at x with scale s. */
+const scr = (x: number, s: number, sx: number, sy: number): [number, number] => [x - 290 * s + (14 + sx) * s, 250 + (14 + sy) * s];
 
-const SCENES: Record<string, React.FC<SceneProps>> = {
-  // «هذا الفيديو… ما انفتح فيه برنامج مونتاج، ولا مرة.»
-  S01: ({ f, l, d, i }) => {
-    const ed = pop(f, 2, 30, 170, 16);
-    const xT = at("S01", "مونتاج") + 4;
-    const xp = ease(f, xT, xT + 12);
-    const shake = f > xT && f < xT + 14 ? Math.sin(f * 2.3) * 8 * (1 - (f - xT) / 14) : 0;
-    const zero = pop(f, at("S01", "مره") - 2, 30, 240, 10);
-    const head = ((l * 6) % 820) + 40;
-    const tracks = [
-      [0, 220, 300, 180, 520, 260],
-      [60, 160, 260, 300, 600, 160],
-      [0, 380, 420, 220],
+const ChatList: React.FC = () => (
+  <div style={{ position: "absolute", top: 250, left: 28, right: 28, display: "flex", flexDirection: "column", gap: 22 }}>
+    {[0.8, 0.6, 0.7, 0.5, 0.75].map((w, i) => (
+      <div key={i}>
+        <div style={{ height: 18, width: `${w * 100}%`, borderRadius: 9, background: "#E9E5DA" }} />
+        <div style={{ height: 14, width: `${w * 70}%`, borderRadius: 7, background: "#F0ECE3", marginTop: 10 }} />
+      </div>
+    ))}
+  </div>
+);
+const Seg: React.FC<{ on: number }> = ({ on }) => (
+  <div style={{ position: "absolute", top: 166, left: 120, right: 120, height: 60, borderRadius: 30, background: "#ECE8DE", display: "flex", padding: 5, direction: "ltr" }}>
+    {["Chat", "Code"].map((t, i) => (
+      <div key={t} style={{ flex: 1, borderRadius: 25, display: "grid", placeItems: "center", background: on === i ? "#fff" : "transparent", fontFamily: SANS, fontWeight: 700, fontSize: 24, color: on === i ? L.appInk : L.muted, boxShadow: on === i ? "0 2px 8px rgba(0,0,0,0.1)" : "none" }}>
+        {t}
+      </div>
+    ))}
+  </div>
+);
+const SessionTop: React.FC = () => <AppTop title="my-channel" sub="Claude Code · main" />;
+
+const SCENES: Record<string, React.FC<SP>> = {
+  // hook: my phone runs the whole channel
+  T01: ({ f, l, d }) => {
+    const ph = pop(f, start("T01") + 2, 30, 120, 16);
+    const chips: [string, string, string, number, number][] = [
+      ["فكره", "bulb", "فكرة", 170, 430],
+      ["وسكربت", "pen", "سكربت", 910, 560],
+      ["وصوت", "mic", "صوت", 170, 760],
+      ["وموشن", "film", "موشن", 910, 960],
+      ["ونشر", "send", "نشر", 180, 1130],
     ];
+    const price = pop(f, at("T01", "وبالاسعار") - 2, 30, 240, 10);
     return (
-      <Cam l={l} d={d} i={i} punch={punchAt(f, xT)}>
-        <div style={{ position: "absolute", left: 90, top: 270, translate: `${shake}px 0px`, scale: String(0.9 + 0.1 * ed), opacity: Math.min(1, ed * 1.4) }}>
-          <Card style={{ width: 900, padding: 0, overflow: "hidden" }}>
-            <div style={{ display: "flex", gap: 14, padding: 18, background: P.paper2 }}>
-              <div style={{ width: 520, height: 292, borderRadius: 10, background: "linear-gradient(135deg,#3a1018,#151515)", display: "grid", placeItems: "center" }}>
-                <Line n="play" size={90} color={P.ink2} />
-              </div>
-              <div style={{ flex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                {Array.from({ length: 6 }).map((_, k) => (
-                  <div key={k} style={{ borderRadius: 8, background: "rgba(255,255,255,0.06)", border: `1px solid ${P.border}` }} />
-                ))}
-              </div>
-            </div>
-            <div style={{ position: "relative", padding: "18px 18px 24px", direction: "ltr" }}>
-              {tracks.map((tr, r) => (
-                <div key={r} style={{ position: "relative", height: 52, marginBottom: 10, borderRadius: 6, background: "rgba(255,255,255,0.04)" }}>
-                  {Array.from({ length: tr.length / 2 }).map((_, k) => (
-                    <div key={k} style={{ position: "absolute", left: tr[k * 2], width: tr[k * 2 + 1] - 8, top: 4, bottom: 4, borderRadius: 6, background: r === 2 ? "#2B6CB0" : r === 1 ? "#6B46C1" : "#C05621", opacity: 0.85 }} />
-                  ))}
-                </div>
-              ))}
-              <div style={{ position: "absolute", left: head, top: 8, bottom: 14, width: 4, background: "#fff" }} />
-            </div>
-          </Card>
-          {xp > 0 && (
-            <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={900} height={560}>
-              <line x1={80} y1={40} x2={80 + 740 * Math.min(1, xp * 2)} y2={40 + 480 * Math.min(1, xp * 2)} stroke={P.clay} strokeWidth={34} strokeLinecap="round" />
-              {xp > 0.5 && <line x1={820} y1={40} x2={820 - 740 * (xp * 2 - 1)} y2={40 + 480 * (xp * 2 - 1)} stroke={P.clay} strokeWidth={34} strokeLinecap="round" />}
-            </svg>
-          )}
-        </div>
-        <Center top={880}>
-          <Pill p={zero} text="✕ صفر مونتاج" size={50} />
-        </Center>
-      </Cam>
-    );
-  },
-  // «لا قص، ولا تايم لاين، ولا سحب وإفلات. كل حركة فيه انكتبت بالكلام… داخل محادثة مع كلود.»
-  S02: ({ f, l, d, i }) => {
-    const words: [string, string][] = [
-      ["قص", "قص ✂"],
-      ["تايم", "تايم لاين"],
-      ["وافلات", "سحب وإفلات"],
-    ];
-    const chatAt = at("S02", "انكتبت") - 6;
-    const msg = "خلّ الكاميرا تزوم على الحاسبة… وبعدها انتقال سريع";
-    const bub = pop(f, chatAt, 30, 200, 13);
-    const vidAt = at("S02", "محادثه");
-    const vid = pop(f, vidAt, 30, 200, 13);
-    const zoom = interpolate(f, [vidAt + 10, vidAt + 40], [1, 1.6], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
-    return (
-      <Cam l={l} d={d} i={i}>
-        <div dir="rtl" style={{ position: "absolute", top: 270, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 24 }}>
-          {words.map(([cueW, label]) => {
-            const t = at("S02", cueW);
-            const p = pop(f, t - 6, 30, 220, 12);
-            const s = ease(f, t + 4, t + 12);
-            return (
-              <div key={label} style={{ position: "relative", padding: "10px 28px 18px", borderRadius: 18, background: P.card, border: `2px solid ${P.border}`, fontFamily: SANS, fontWeight: 700, fontSize: 40, scale: String(p), opacity: s > 0 ? 0.55 : 1 }}>
-                {label}
-                <div style={{ position: "absolute", left: 10, right: 10, top: "52%", height: 7, borderRadius: 4, background: P.clay, scale: `${s} 1`, transformOrigin: "right" }} />
-              </div>
-            );
-          })}
-        </div>
-        {bub > 0.01 && (
-          <div dir="rtl" style={{ position: "absolute", top: 430, right: 100, maxWidth: 760, padding: "22px 34px 30px", borderRadius: "34px 34px 8px 34px", background: P.paper2, border: `2px solid ${P.border}`, fontFamily: SANS, fontWeight: 600, fontSize: 40, lineHeight: 1.5, scale: String(bub), transformOrigin: "right bottom" }}>
-            {typed(msg, f, chatAt + 4, 1.3)}
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8, fontSize: 24, color: P.muted, fontFamily: MONO, direction: "ltr", justifyContent: "flex-end" }}>
-              <Line n="comment" size={26} color={P.muted} /> Claude Code
-            </div>
+      <World f={f} cam={[[start("T01"), 540, 900, 0.9], [end("T01"), 540, 820, 1.02]]}>
+        <Phone x={540} p={ph} tilt={interpolate(l, [0, d], [-3, 2], clamp)}>
+          <div style={{ position: "absolute", inset: 0, background: "#000" }}>
+            <Sequence from={start("T01")} layout="none">
+              <OffthreadVideo src={staticFile("claudeguide/farm-clip.mp4")} muted style={{ width: SW, height: (SW * 16) / 9 }} />
+            </Sequence>
           </div>
-        )}
-        {vid > 0.01 && (
-          <div style={{ position: "absolute", top: 700, left: 140, scale: String(vid), opacity: Math.min(1, vid * 1.5) }}>
-            <Card style={{ width: 800, padding: 0, overflow: "hidden" }}>
-              <div style={{ position: "relative", height: 300, background: "linear-gradient(180deg,#3a1018,#151515)", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, scale: String(zoom), transformOrigin: "62% 60%" }}>
-                  <div style={{ position: "absolute", left: 440, top: 140, width: 120, height: 150, borderRadius: 12, background: "#2c2c2c", border: "3px solid #555" }}>
-                    {Array.from({ length: 6 }).map((_, k) => (
-                      <div key={k} style={{ position: "absolute", left: 14 + (k % 3) * 34, top: 56 + Math.floor(k / 3) * 38, width: 26, height: 26, borderRadius: 5, background: k === 5 ? P.clay : "#666" }} />
-                    ))}
-                    <div style={{ position: "absolute", left: 14, right: 14, top: 14, height: 30, borderRadius: 4, background: "#9AE6B4" }} />
-                  </div>
-                </div>
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 10, background: "rgba(255,255,255,0.2)" }}>
-                  <div style={{ width: `${Math.min(1, (f - vidAt) / 80) * 100}%`, height: "100%", background: P.clay }} />
-                </div>
-              </div>
-            </Card>
-          </div>
-        )}
-        {vid > 0.01 && (
-          <div style={{ position: "absolute", top: 640, left: 520, scale: String(vid), rotate: "90deg" }}>
-            <Line n="send" size={54} color={P.clay} />
-          </div>
-        )}
-      </Cam>
-    );
-  },
-  // roadmap of the 7 chapters
-  S03: ({ f, l, d, i }) => {
-    const items: [string, string][] = [
-      ["gear", "التثبيت"],
-      ["doc", "الدستور"],
-      ["user", "الفريق"],
-      ["film", "الاستوديو"],
-      ["plug", "الربط"],
-      ["term", "أمر واحد"],
-      ["warn", "بصراحة"],
-    ];
-    const t0 = start("S03") + 4;
-    const pos = (k: number) => {
-      const row = k < 4 ? 0 : 1;
-      const col = k < 4 ? k : k - 4;
-      const n = row ? 3 : 4;
-      const gap = 230;
-      return { x: 540 + (col - (n - 1) / 2) * gap * -1, y: 360 + row * 260 };
-    };
-    const yt = pop(f, at("S03", "يوتيوب") - 3, 30, 220, 12);
-    const tk = pop(f, at("S03", "تيك") - 3, 30, 220, 12);
-    const secret = at("S03", "يقولونها") - 4;
-    return (
-      <Cam l={l} d={d} i={i}>
-        {items.map(([ic, lb], k) => {
-          const p = pop(f, t0 + k * 7, 30, 200, 12);
-          const { x, y } = pos(k);
-          const hot = k === 6 && f >= secret;
+          <StatusBar dark />
+        </Phone>
+        {chips.map(([cue, ic, txt, x, y]) => {
+          const p = pop(f, at("T01", cue) - 3, 30, 240, 11);
           return (
-            <div key={lb} style={{ position: "absolute", left: x - 90, top: y, width: 180, display: "flex", justifyContent: "center" }}>
-              <div style={{ position: "relative" }}>
-                <Ring icon={ic} label={lb} p={p} fill={hot} glow={hot ? 1 : 0} size={hot ? 140 : 120} />
-                <div style={{ position: "absolute", top: -8, right: -6, width: 46, height: 46, borderRadius: 23, background: P.ink, color: P.paper, fontFamily: SANS, fontWeight: 700, fontSize: 28, display: "grid", placeItems: "center", opacity: p }}>{"١٢٣٤٥٦٧"[k]}</div>
+            <div key={txt} style={{ position: "absolute", left: x - 120, top: y, width: 240, display: "flex", justifyContent: "center", scale: String(p), opacity: Math.min(1, p * 1.5) }}>
+              <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 10, padding: "12px 24px 16px", borderRadius: 999, background: "#fff", boxShadow: "0 14px 40px rgba(60,40,20,0.2)", fontFamily: SANS, fontWeight: 700, fontSize: 36 }}>
+                <Ic n={ic} size={36} color={L.acc} /> {txt}
               </div>
             </div>
           );
         })}
-        <div style={{ position: "absolute", top: 900, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 24 }}>
-          <Tag p={yt} text="YouTube" red />
-          <Tag p={tk} text="TikTok" red />
-        </div>
-      </Cam>
+        {price > 0.01 && (
+          <div style={{ position: "absolute", left: 640, top: 280, scale: String(price), rotate: "8deg" }}>
+            <div dir="rtl" style={{ padding: "10px 30px 18px", borderRadius: 20, background: L.acc, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 50, boxShadow: "0 14px 40px rgba(229,96,47,0.4)" }}>
+              بالأسعار $
+            </div>
+          </div>
+        )}
+      </World>
     );
   },
-  // install: node, claude code, rclone
-  S04: ({ f, l, d, i }) => {
-    const term = pop(f, start("S04") + 2, 30, 180, 15);
-    const a = at("S04", "نود") - 4;
-    const b = at("S04", "ينزل") - 6;
-    const c = at("S04", "كلون") - 4;
-    const tags: [number, string, string][] = [
-      [at("S04", "المحرك"), "Node.js", "المحرّك"],
-      [at("S04", "بسطر"), "Claude Code", "سطر واحد"],
-      [at("S04", "درايف"), "rclone ⇄ Drive", "التخزين"],
+  // step 1: the plan
+  T02: ({ f }) => {
+    const c0 = at("T02", "المجاني") - 4;
+    const x = slideX(f, c0);
+    const s = interpolate(x, [300, 540], [0.88, 1], clamp);
+    const sel = f >= at("T02", "برو") ? 1 : -1;
+    const rows: [string, string, string][] = [
+      ["Free", "$0", "بدون Claude Code"],
+      ["Pro", "$20 / شهر", "فيه Claude Code ✓"],
+      ["Max", "$100 / شهر", "استخدام ٥ أضعاف"],
     ];
     return (
-      <Cam l={l} d={d} i={i}>
-        <div style={{ position: "absolute", top: 270, left: 80 }}>
-          <Term
-            f={f}
-            p={term}
-            title="~ — install"
-            size={31}
-            lines={[
-              { cmd: "node -v", out: "v22.12.0  ✓", at: a },
-              { cmd: "npm i -g @anthropic-ai/claude-code", out: "added 1 package  ✓", at: b },
-              { cmd: "brew install rclone", out: "rclone installed  ✓", at: c },
-            ]}
-          />
-        </div>
-        <div style={{ position: "absolute", top: 760, left: 60, right: 60, display: "flex", justifyContent: "space-between" }}>
-          {tags.map(([t, name, sub], k) => {
-            const p = pop(f, t - 2, 30, 220, 12);
-            return (
-              <div key={name} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, width: 300 }}>
-                <Tag p={p} text={name} red={k === 1} />
-                <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 600, fontSize: 30, color: P.ink2, opacity: p }}>
-                  {sub}
+      <World f={f} cam={[[start("T02"), 540, 820, 1]]}>
+        <Phone x={x} s={s}>
+          <AppTop title="Settings" sub="Plan" />
+          <div style={{ position: "absolute", top: 190, left: 28, right: 28, display: "flex", flexDirection: "column", gap: 18 }}>
+            <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30, color: L.appInk }}>
+              اختر الخطة
+            </div>
+            {rows.map(([n, pr, sub], i) => (
+              <div key={n} style={{ padding: "20px 24px", borderRadius: 22, background: "#fff", border: `3px solid ${sel === i ? L.appAcc : L.appLine}`, direction: "ltr", display: "flex", alignItems: "center", gap: 16 }}>
+                <div style={{ width: 30, height: 30, borderRadius: 15, border: `3px solid ${sel === i ? L.appAcc : L.appLine}`, display: "grid", placeItems: "center" }}>{sel === i && <div style={{ width: 14, height: 14, borderRadius: 7, background: L.appAcc }} />}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 28 }}>{n}</div>
+                  <div style={{ fontFamily: SANS, fontSize: 20, color: L.muted, unicodeBidi: "plaintext" }}>{sub}</div>
+                </div>
+                <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 24 }}>
+                  {pr}
                 </div>
               </div>
-            );
-          })}
-        </div>
-      </Cam>
+            ))}
+            <Btn text="Upgrade to Pro" color={sel === 1 ? L.appAcc : "#D8D3C8"} style={{ marginTop: 10 }} />
+          </div>
+          <Tap f={f} t={at("T02", "برو") + 2} x={276} y={400} />
+        </Phone>
+        <CardStack
+          f={f}
+          items={[
+            { t: c0, img: "claude-free", url: "claude.com/pricing", mark: "no", note: "ما فيه Claude Code", w: 400 },
+            { t: at("T02", "برو") - 4, img: "claude-pro", url: "claude.com/pricing", mark: "ok", note: "$20 شهري · $17 سنوي", w: 400 },
+            { t: at("T02", "وماكس") - 4, img: "claude-max", url: "claude.com/pricing", note: "$100 · مو لازم الحين", w: 440 },
+          ]}
+        />
+      </World>
     );
   },
-  // open + login; not a chat — reads, writes, runs
-  S05: ({ f, l, d, i }) => {
-    const t1 = start("S05") + 4;
-    const t2 = at("S05", "تكتب") - 2;
-    const welcome = pop(f, at("S05", "وتسجل"), 30, 200, 13);
-    const phase2 = at("S05", "شات") - 6;
-    const chat = pop(f, phase2, 30, 220, 12);
-    const strike = ease(f, at("S05", "نصايح") + 6, at("S05", "نصايح") + 16);
-    const rings: [string, string, string, string][] = [
-      ["يقرا", "doc", "يقرا ملفاتك", "Read"],
-      ["ويكتب", "pen", "يكتب الكود", "Write"],
-      ["ويشغل", "term", "يشغّل الأوامر", "Bash"],
-    ];
-    if (f < phase2) {
-      return (
-        <Cam l={l} d={d} i={i}>
-          <div style={{ position: "absolute", top: 280, left: 80 }}>
-            <Term
-              f={f}
-              size={34}
-              lines={[
-                { cmd: "cd dabbirha-agency", at: t1 },
-                { cmd: "claude", at: t2 },
-              ]}
-            />
-          </div>
-          {welcome > 0.01 && (
-            <div style={{ position: "absolute", top: 600, left: 140, scale: String(welcome) }}>
-              <div style={{ width: 800, padding: "26px 34px", borderRadius: 18, border: `3px solid ${P.clay}`, background: P.card, fontFamily: MONO, fontSize: 32, direction: "ltr", color: P.ink }}>
-                <div>
-                  <span style={{ color: P.clay }}>✻</span> Welcome to Claude Code
-                </div>
-                <div style={{ color: P.ink2, fontSize: 26, marginTop: 10 }}>Login with your claude.ai account ✓</div>
-              </div>
+  // step 2: open Code, connect GitHub, choose repo
+  T03: ({ f }) => {
+    const tCode = at("T03", "لتبويب") + 4;
+    const tGit = at("T03", "قيت") - 2;
+    const tRepo = at("T03", "المستودع") - 2;
+    const scene = f < tCode + 10 ? 0 : f < tRepo - 6 ? 1 : 2;
+    const cardT = at("T03", "تطبيق") - 4;
+    const x = slideX(f, cardT, tCode - 6, 320);
+    const s = interpolate(x, [320, 540], [0.9, 1], clamp);
+    const gitOn = f >= tGit + 18;
+    const repos = ["my-channel", "website", "notes"];
+    const [fx, fy] = scr(540, 1, 276, 520);
+    return (
+      <World f={f} cam={[[start("T03"), 540, 820, 1], [tCode + 6, 540, 820, 1], [tCode + 24, fx, fy, 1.16], [end("T03") - 10, fx, fy, 1.16], [end("T03"), 540, 820, 1.04]]}>
+        <Phone x={x} s={s}>
+          <AppTop title="Claude" />
+          <Seg on={scene === 0 ? 0 : 1} />
+          {scene === 0 && <ChatList />}
+          {scene >= 1 && (
+            <div style={{ position: "absolute", top: 260, left: 28, right: 28, display: "flex", flexDirection: "column", gap: 18 }}>
+              <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30, direction: "ltr" }}>Claude Code</div>
+              <Btn text={gitOn ? "GitHub connected" : "Connect GitHub"} dark={!gitOn} on={gitOn} />
+              {scene === 2 && (
+                <>
+                  <div style={{ fontFamily: SANS, fontSize: 22, color: L.muted, direction: "ltr", marginTop: 8 }}>Select repository</div>
+                  {repos.map((r, i) => {
+                    const on = i === 0 && f >= tRepo + 10;
+                    return (
+                      <div key={r} style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 20px", borderRadius: 18, background: on ? L.accSoft : "#fff", border: `2px solid ${on ? L.appAcc : L.appLine}`, direction: "ltr", fontFamily: MONO, fontSize: 24 }}>
+                        <Ic n="folder" size={28} color={on ? L.appAcc : L.muted} /> {r}
+                        {on && <span style={{ marginLeft: "auto", color: L.ok }}>✓</span>}
+                      </div>
+                    );
+                  })}
+                  <Btn text="Start session" color={f >= tRepo + 10 ? L.appAcc : "#D8D3C8"} style={{ marginTop: 6 }} />
+                </>
+              )}
             </div>
           )}
-        </Cam>
-      );
-    }
-    return (
-      <Cam l={l} d={d} i={i}>
-        <div dir="rtl" style={{ position: "absolute", top: 280, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-          <div style={{ position: "relative", padding: "18px 36px 26px", borderRadius: "34px 34px 34px 8px", background: P.paper2, border: `2px solid ${P.border}`, fontFamily: SANS, fontWeight: 600, fontSize: 40, color: P.ink2, scale: String(chat) }}>
-            💬 «جرّب تنشر الصبح… واستخدم هاشتاقات»
-            <div style={{ position: "absolute", left: 14, right: 14, top: "48%", height: 8, borderRadius: 4, background: P.clay, scale: `${strike} 1`, transformOrigin: "right" }} />
-          </div>
-        </div>
-        <Center top={420}>
-          <Pill p={strike} text="مو شات نصايح" color={P.paper2} style={{ border: `2px solid ${P.clay}` }} />
-        </Center>
-        <div dir="rtl" style={{ position: "absolute", top: 600, left: 60, right: 60, display: "flex", justifyContent: "space-around" }}>
-          {rings.map(([cue, ic, lb, en], k) => {
-            const t = at("S05", cue);
-            const p = pop(f, t - 4, 30, 220, 12);
-            const on = f >= t && (k === 2 || f < at("S05", rings[k + 1][0]));
-            return <Ring key={lb} icon={ic} label={lb} sub={en} p={p} fill={on} glow={on ? 1 : 0} size={150} />;
-          })}
-        </div>
-      </Cam>
+          <Tap f={f} t={tCode} x={360} y={196} />
+          <Tap f={f} t={tGit + 6} x={276} y={360} />
+          <Tap f={f} t={tRepo + 8} x={276} y={510} />
+        </Phone>
+        <CardStack f={f} items={[{ t: cardT, img: "claude-code", url: "claude.com/product/claude-code", note: "على الجوال والويب", w: 400, out: tCode - 6 }]} />
+      </World>
     );
   },
-  // CLAUDE.md = the channel constitution
-  S06: ({ f, l, d, i }) => {
-    const doc = pop(f, at("S06", "ملف") - 4, 30, 190, 14);
-    const rows: [string, string, string][] = [
-      ["اللهجه", "اللهجة", "سعودية بيضاء"],
-      ["والجمهور", "الجمهور", "٢٠–٤٥ سنة"],
-      ["وصوت", "الصوت", "ناصر · فهد · جداوي"],
-      ["والممنوعات", "الممنوعات", "ادعاءات بلا مصدر"],
-    ];
-    const scanT = at("S06", "جلسه") - 4;
-    const scan = interpolate(f, [scanT, scanT + 40], [0, 1], clamp);
-    const ruleT = at("S06", "النصايح") - 4;
-    const rule = pop(f, ruleT, 30, 220, 11);
-    const bounceT = at("S06", "يخالفه") - 4;
-    const fly = interpolate(f, [bounceT, bounceT + 14, bounceT + 26], [-420, 60, -80], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 2) });
-    const stamp = pop(f, at("S06", "يرجع") - 2, 30, 260, 9);
+  // step 3: the install prompt
+  T04: ({ f }) => {
+    const t0 = at("T04", "تكتب") - 2;
+    const prompt =
+      "ثبّت استوديو Remotion لفيديوهات عمودية 1080×1920 بالعربي، وركّب مهارات الموشن والمحتوى الفايرل، وسوّ لي ٤ وكلاء: مسوّق، كاتب، مصمم موشن، ناشر. واكتب CLAUDE.md بلهجتنا السعودية وجمهورنا وقواعدنا.";
+    const cps = prompt.length / Math.max(30, end("T04") - 24 - t0);
+    const txt = typed(prompt, f, t0, cps);
+    const [ix, iy] = scr(540, 1, 276, 900);
     return (
-      <Cam l={l} d={d} i={i} punch={punchAt(f, at("S06", "يرجع") - 2)}>
-        <div dir="rtl" style={{ position: "absolute", top: 260, left: 150, width: 780, scale: String(0.85 + 0.15 * doc), opacity: Math.min(1, doc * 1.5) }}>
-          <Card style={{ padding: "24px 34px 30px", position: "relative", overflow: "hidden" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 18 }}>
-              <Line n="doc" size={52} color={P.clay} />
-              <div style={{ fontFamily: MONO, fontSize: 40, fontWeight: 500, direction: "ltr" }}>CLAUDE.md</div>
-              <div style={{ marginRight: "auto", fontFamily: SANS, fontSize: 28, color: P.ink2 }}>دستور القناة</div>
+      <World f={f} cam={[[start("T04"), 540, 820, 1], [t0 + 4, ix, iy - 170, 1.22], [end("T04") - 16, ix, iy - 190, 1.24], [end("T04"), 540, 800, 1.1]]}>
+        <Phone x={540}>
+          <SessionTop />
+          <div style={{ position: "absolute", top: 190, left: 28, right: 28 }}>
+            <ClaudeMark />
+            <div dir="rtl" style={{ fontFamily: SANS, fontSize: 24, color: L.ink2 }}>
+              وش نشتغل عليه اليوم؟
             </div>
-            {rows.map(([cue, k, v]) => {
-              const p = ease(f, at("S06", cue) - 4, at("S06", cue) + 6);
-              return (
-                <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0 16px", borderTop: `1px solid ${P.border}`, fontFamily: SANS, fontSize: 36, opacity: p, translate: `${(1 - p) * -40}px 0px` }}>
-                  <span style={{ fontWeight: 700 }}>{k}</span>
-                  <span style={{ color: P.ink2 }}>{v}</span>
+          </div>
+          <Input text={txt} f={f} caret={f >= t0} h={320} />
+        </Phone>
+        <div style={{ position: "absolute", left: 70, top: 280, scale: String(pop(f, start("T04") + 4, 30, 220, 12)) }}>
+          <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 22px 14px", borderRadius: 16, background: L.ink, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 30 }}>
+            <Ic n="pen" size={30} color="#fff" /> البرومت
+          </div>
+        </div>
+      </World>
+    );
+  },
+  // Claude does the work
+  T05: ({ f }) => {
+    const t0 = start("T05") + 2;
+    const steps: Step[] = [
+      { t: t0 + 6, text: "npm install remotion @remotion/cli" },
+      { t: t0 + 24, text: ".claude/skills/remotion-*  (13)" },
+      { t: t0 + 36, text: ".claude/skills/viral-*  (7)" },
+      { t: t0 + 48, text: ".claude/agents/marketer.md" },
+      { t: t0 + 56, text: ".claude/agents/content-writer.md" },
+      { t: t0 + 64, text: ".claude/agents/motion-designer.md" },
+      { t: t0 + 72, text: ".claude/agents/publisher.md" },
+      { t: t0 + 84, text: "CLAUDE.md" },
+      { t: at("T05", "رندر") - 4, text: "npx remotion render → test.mp4" },
+    ];
+    const nodeT = at("T05", "ونود") - 4;
+    const remT = at("T05", "مجاني") - 4;
+    const x = slideX(f, nodeT);
+    const s = interpolate(x, [300, 540], [0.88, 1], clamp);
+    return (
+      <World f={f} cam={[[start("T05"), 540, 700, 1.14], [nodeT - 12, 540, 700, 1.14], [nodeT + 6, 540, 820, 1]]}>
+        <Phone x={x} s={s}>
+          <SessionTop />
+          <div style={{ position: "absolute", top: 180, left: 24, right: 24, display: "flex", flexDirection: "column", gap: 18 }}>
+            <Bubble p={1} text="ثبّت استوديو Remotion… وسوّ لي ٤ وكلاء… واكتب CLAUDE.md" />
+            <div>
+              <ClaudeMark />
+              <WorkLog f={f} steps={steps} />
+            </div>
+          </div>
+          <Input text="" f={f} />
+        </Phone>
+        <CardStack
+          f={f}
+          items={[
+            { t: nodeT, img: "node-home", url: "nodejs.org", note: "جاهز على السيرفر", mark: "ok", w: 400 },
+            { t: remT, img: "remotion-free", url: "remotion.dev/license", note: "مجاني لين ٣ أشخاص", mark: "ok", w: 440 },
+          ]}
+        />
+      </World>
+    );
+  },
+  // step 4: voice — pricing
+  T06: ({ f }) => {
+    const c0 = at("T06", "المجاني") - 4;
+    const x = slideX(f, c0);
+    const s = interpolate(x, [300, 540], [0.88, 1], clamp);
+    const ask = start("T06") + 4;
+    return (
+      <World f={f} cam={[[start("T06"), 540, 820, 1]]}>
+        <Phone x={x} s={s}>
+          <SessionTop />
+          <div style={{ position: "absolute", top: 190, left: 24, right: 24, display: "flex", flexDirection: "column", gap: 18 }}>
+            <Bubble p={pop(f, ask, 30, 220, 13)} text="كم باقي من رصيد الصوت؟" />
+            {f > ask + 20 && (
+              <div style={{ opacity: ease(f, ask + 20, ask + 30) }}>
+                <ClaudeMark />
+                <div dir="rtl" style={{ fontFamily: SANS, fontSize: 24, lineHeight: 1.6, color: L.appInk }}>
+                  باقي <b style={{ color: L.appAcc }}>٦٬٢٨٢</b> رصيد في ElevenLabs. الحلقة الجاية تاخذ تقريباً ٢٬٠٠٠.
                 </div>
-              );
-            })}
-            {rule > 0.01 && (
-              <div style={{ marginTop: 10, padding: "12px 22px 18px", borderRadius: 14, background: P.claySoft, border: `3px solid ${P.clay}`, fontFamily: SANS, fontWeight: 700, fontSize: 38, scale: String(rule) }}>
-                ✕ النصائح العامة مرفوضة
               </div>
             )}
-            {scan > 0 && scan < 1 && <div style={{ position: "absolute", left: 0, right: 0, top: `${scan * 100}%`, height: 6, background: P.clay, boxShadow: "0 0 30px rgba(255,0,51,0.9)" }} />}
-          </Card>
-          {scan > 0 && (
-            <div style={{ position: "absolute", top: -26, left: 20, opacity: interpolate(f, [scanT, scanT + 6, scanT + 50, scanT + 60], [0, 1, 1, 0], clamp) }}>
-              <Pill p={1} text="كل جلسة تقراه أول" size={28} color={P.paper2} style={{ border: `2px solid ${P.clay}` }} />
-            </div>
-          )}
-        </div>
-        {f >= bounceT && (
-          <div dir="rtl" style={{ position: "absolute", top: 860, left: 140 + fly, width: 330, padding: "16px 22px 20px", borderRadius: 16, background: P.paper2, border: `2px solid ${P.border}`, rotate: `${-4 + (fly > 0 ? 0 : 4)}deg` }}>
-            <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30 }}>سكربت: «٣ نصايح…»</div>
-            {[0, 1].map((k) => (
-              <div key={k} style={{ height: 10, borderRadius: 5, marginTop: 12, width: `${80 - k * 25}%`, background: "rgba(255,255,255,0.15)" }} />
-            ))}
-            {stamp > 0.01 && <div style={{ position: "absolute", top: 14, left: -30, padding: "4px 20px 10px", border: `5px solid ${P.clay}`, borderRadius: 12, color: P.clay, fontFamily: SANS, fontWeight: 700, fontSize: 48, rotate: "-14deg", scale: String(2 - stamp), opacity: Math.min(1, stamp * 1.4), background: "rgba(15,15,15,0.85)" }}>مرفوض</div>}
           </div>
-        )}
-      </Cam>
+          <Input text="" f={f} />
+        </Phone>
+        <CardStack
+          f={f}
+          items={[
+            { t: c0, img: "eleven-free", url: "elevenlabs.io/pricing", mark: "no", note: "مجاني · بدون تجاري", w: 380 },
+            { t: at("T06", "ستارتر") - 4, img: "eleven-starter", url: "elevenlabs.io/pricing", mark: "ok", note: "$6 شهري · تجاري", w: 380 },
+          ]}
+        />
+      </World>
     );
   },
-  // the team: 4 agents = 4 files
-  S07: ({ f, l, d, i }) => {
-    const agents: [string, string, string, string][] = [
-      ["المسوق", "trend", "المسوّق", "marketer.md"],
-      ["والكاتب", "pen", "الكاتب", "content-writer.md"],
-      ["ومصمم", "film", "مصمم الموشن", "motion-designer.md"],
-      ["والناشر", "send", "الناشر", "publisher.md"],
-    ];
-    const t0 = at("S07", "اربع") - 6;
-    const file = ease(f, at("S07", "ملف") - 4, at("S07", "ملف") + 8);
-    const xy = (k: number) => ({ x: k % 2 === 0 ? 560 : 120, y: 300 + Math.floor(k / 2) * 330 });
+  // API key → environment network secret
+  T07: ({ f }) => {
+    const tEnv = at("T07", "اعدادات") - 6;
+    const tSave = at("T07", "الشبكه") + 10;
+    const [cx, cy] = scr(540, 1, 276, 480);
     return (
-      <Cam l={l} d={d} i={i}>
-        {[0, 1, 2].map((k) => {
-          const a = xy(k);
-          const b = xy(k + 1);
-          const t = at("S07", agents[k + 1][0]);
-          return <Wire key={k} x1={a.x + 200} y1={a.y + 140} x2={b.x + 200} y2={b.y + 140} p={ease(f, t - 10, t)} />;
-        })}
-        {agents.map(([cue, ic, name, fileName], k) => {
-          const p = pop(f, t0 + k * 5, 30, 200, 13);
-          const t = at("S07", cue);
-          const on = f >= t - 2 && (k === 3 || f < at("S07", agents[k + 1][0]) - 2);
-          const { x, y } = xy(k);
-          return (
-            <div key={name} style={{ position: "absolute", left: x, top: y, width: 400, scale: String(p * (on ? 1.06 : 1)), opacity: Math.min(1, p * 1.5) }}>
-              <Card style={{ padding: "22px 20px 24px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, border: `3px solid ${on ? P.clay : P.border}`, boxShadow: on ? "0 0 50px rgba(255,0,51,0.45)" : "none" }}>
-                <div style={{ width: 110, height: 110, borderRadius: 55, background: on ? P.clay : P.paper2, display: "grid", placeItems: "center" }}>
-                  <Line n={ic} size={56} color="#fff" />
-                </div>
-                <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 38 }}>{name}</div>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: MONO, fontSize: 24, color: P.ink2, opacity: 0.35 + 0.65 * file, direction: "ltr" }}>
-                  <Line n="doc" size={26} color={P.ink2} /> {fileName}
-                </div>
-              </Card>
-            </div>
-          );
-        })}
-      </Cam>
-    );
-  },
-  // 20 skills
-  S08: ({ f, l, d, i }) => {
-    const names = ["best-practices", "captions", "create", "docs", "interactivity", "license", "maps", "markup", "multimedia", "render", "saas", "studio", "upgrade", "hooks", "captions-ctas", "short-form", "ideas", "tiktok", "shorts", "reels"];
-    const t0 = at("S08", "عشرين") - 6;
-    const red = at("S08", "ثلاطعش") - 4;
-    const white = at("S08", "وسبع") - 4;
-    const count = Math.round(interpolate(f, [t0, t0 + 40], [0, 20], clamp));
-    const pills: [string, string][] = [
-      ["الهوك", "الهوك"],
-      ["والكابشن", "الكابشن"],
-      ["وخوارزميه", "خوارزمية كل منصة"],
-    ];
-    return (
-      <Cam l={l} d={d} i={i}>
-        <Center top={250}>
-          <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 64, display: "flex", gap: 18, alignItems: "baseline", direction: "rtl" }}>
-            <span style={{ color: P.clay, fontSize: 110 }}>{count.toLocaleString("ar-EG")}</span> مهارة
-          </div>
-        </Center>
-        <div style={{ position: "absolute", top: 400, left: 110, right: 110, display: "flex", justifyContent: "space-between", fontFamily: MONO, fontSize: 26, direction: "ltr" }}>
-          <span style={{ color: P.clay, opacity: f >= red ? 1 : 0.3 }}>remotion-* ×13</span>
-          <span style={{ color: "#fff", opacity: f >= white ? 1 : 0.3 }}>viral-* ×7</span>
-        </div>
-        <div style={{ position: "absolute", top: 450, left: 110, right: 110, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, direction: "ltr" }}>
-          {names.map((n, k) => {
-            const p = pop(f, t0 + k * 2, 30, 260, 13);
-            const isR = k < 13;
-            const lit = isR ? f >= red : f >= white;
-            const dim = (isR && f >= white) || (!isR && f >= red && f < white);
-            return (
-              <div key={n} style={{ height: 66, borderRadius: 12, display: "grid", placeItems: "center", fontFamily: MONO, fontSize: 22, scale: String(p), background: lit ? (isR ? P.clay : "#fff") : P.card, color: lit && !isR ? P.paper : P.ink, border: `2px solid ${P.border}`, opacity: dim ? 0.35 : 1 }}>
-                {n}
-              </div>
-            );
-          })}
-        </div>
-        <div style={{ position: "absolute", top: 860, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 16, direction: "rtl" }}>
-          {pills.map(([cue, txt]) => (
-            <Pill key={txt} p={pop(f, at("S08", cue) - 3, 30, 240, 12)} text={txt} size={32} color={P.paper2} style={{ border: `2px solid ${P.clay}` }} />
-          ))}
-        </div>
-      </Cam>
-    );
-  },
-  // Remotion: the video is code
-  S09: ({ f, l, d, i }) => {
-    const code = pop(f, at("S09", "ريموشن") - 4, 30, 200, 14);
-    const zT = at("S09", "الزوم");
-    const z = interpolate(f, [zT, zT + 20], [1, 1.3], { ...clamp, easing: (x) => x * x * (3 - 2 * x) });
-    const tT = at("S09", "والانتقال");
-    const whip = Math.max(0, 1 - Math.abs(f - tT - 6) / 6);
-    const cT = at("S09", "الكاميرا");
-    const x = interpolate(f, [cT, cT + 24], [0, -120], { ...clamp, easing: (v) => v * v * (3 - 2 * v) });
-    const askT = at("S09", "بجمله") - 4;
-    const ask = pop(f, askT, 30, 220, 12);
-    const z2 = interpolate(f, [askT + 14, askT + 30], [0, 0.25], clamp);
-    const zz = z + z2;
-    const hiZ = (f >= zT && f < zT + 24) || (f >= askT + 14 && f < askT + 34);
-    const hiX = f >= cT && f < cT + 28;
-    const val = (v: number, hi: boolean) => <span style={{ color: hi ? "#fff" : "#F6AD55", background: hi ? P.clay : "transparent", borderRadius: 6, padding: "0 6px" }}>{v.toFixed(2)}</span>;
-    return (
-      <Cam l={l} d={d} i={i}>
-        <div style={{ position: "absolute", top: 260, left: 90, scale: String(code), opacity: Math.min(1, code * 1.5) }}>
-          <Card style={{ width: 900, padding: "24px 32px", direction: "ltr", fontFamily: MONO, fontSize: 34, lineHeight: 1.6 }}>
-            <div style={{ color: P.muted, fontSize: 24 }}>// Scene.tsx — Remotion</div>
-            <div>
-              <span style={{ color: "#F687B3" }}>{"<Camera"}</span>
-            </div>
-            <div>
-              {"  "}scale={"{"}
-              {val(zz, hiZ)}
-              {"}"}
-            </div>
-            <div>
-              {"  "}x={"{"}
-              {val(x, hiX)}
-              {"}"}
-            </div>
-            <div>
-              {"  "}transition=<span style={{ color: "#9AE6B4", background: whip > 0.2 ? P.clay : "transparent", borderRadius: 6 }}>"whip"</span>
-            </div>
-            <div style={{ color: "#F687B3" }}>{"/>"}</div>
-          </Card>
-        </div>
-        <div style={{ position: "absolute", top: 640, left: 190 }}>
-          <Card style={{ width: 700, padding: 0, overflow: "hidden" }}>
-            <div style={{ position: "relative", height: 340, background: "linear-gradient(180deg,#5a1a24,#1a1a1a)", overflow: "hidden", filter: `blur(${whip * 10}px)` }}>
-              <div style={{ position: "absolute", inset: 0, scale: String(zz), translate: `${x + whip * 200}px 0px`, transformOrigin: "50% 60%" }}>
-                <div style={{ position: "absolute", left: 470, top: 50, width: 90, height: 90, borderRadius: 45, background: "#FBD38D" }} />
-                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 90, background: "#2D3748" }} />
-                <div style={{ position: "absolute", left: 250, bottom: 90, width: 200, height: 130, background: "#E2E8F0" }} />
-                <div style={{ position: "absolute", left: 230, bottom: 220, width: 0, height: 0, borderLeft: "120px solid transparent", borderRight: "120px solid transparent", borderBottom: `80px solid ${P.clay}` }} />
-                <div style={{ position: "absolute", left: 320, bottom: 90, width: 60, height: 80, background: "#4A5568" }} />
-              </div>
-            </div>
-          </Card>
-        </div>
-        {ask > 0.01 && (
-          <div dir="rtl" style={{ position: "absolute", top: 600, right: 70, padding: "12px 26px 18px", borderRadius: "26px 26px 6px 26px", background: P.clay, fontFamily: SANS, fontWeight: 700, fontSize: 34, scale: String(ask), transformOrigin: "right bottom" }}>
-            «زوّد الزوم شوي»
-          </div>
-        )}
-      </Cam>
-    );
-  },
-  // ElevenLabs: timing of every character
-  S10: ({ f, l, d, i }) => {
-    const wv = pop(f, start("S10") + 2, 30, 190, 14);
-    const charT = at("S10", "حرف") - 6;
-    const letters = ["د", "ب", "ّ", "ر", "ه", "ا"];
-    const times = ["0.21", "0.27", "0.31", "0.36", "0.44", "0.50"];
-    const capT = at("S10", "يتلون") - 4;
-    const cap = pop(f, capT, 30, 200, 13);
-    const capWords = ["الكابشن", "يتلوّن", "مع", "الكلمة"];
-    const active = Math.floor(Math.max(0, f - capT - 6) / 9) % capWords.length;
-    const handT = at("S10", "بيدك") - 4;
-    const hand = pop(f, handT, 30, 220, 11);
-    return (
-      <Cam l={l} d={d} i={i}>
-        <div style={{ position: "absolute", top: 260, left: 90, scale: String(wv), opacity: Math.min(1, wv * 1.5) }}>
-          <Card style={{ width: 900, padding: "22px 28px", display: "flex", alignItems: "center", gap: 20, direction: "ltr" }}>
-            <Line n="mic" size={54} color={P.clay} />
-            <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 5, height: 110 }}>
-              {Array.from({ length: 46 }).map((_, k) => {
-                const h = 16 + Math.abs(Math.sin(k * 0.9 + f / 3) * Math.cos(k * 0.37 + f / 7)) * 90 * (0.4 + random(`w${k}`) * 0.6);
-                return <div key={k} style={{ flex: 1, height: h, borderRadius: 3, background: k / 46 < ((f - start("S10")) % 90) / 90 ? P.clay : "rgba(255,255,255,0.3)" }} />;
-              })}
-            </div>
-            <div style={{ fontFamily: MONO, fontSize: 24, color: P.ink2 }}>ElevenLabs</div>
-          </Card>
-        </div>
-        <div style={{ position: "absolute", top: 470, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 12, direction: "rtl" }}>
-          {letters.map((ch, k) => {
-            const p = pop(f, charT + k * 4, 30, 240, 12);
-            return (
-              <div key={k} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, scale: String(p) }}>
-                <div style={{ width: 120, height: 120, borderRadius: 16, background: P.card, border: `2px solid ${P.clay}`, display: "grid", placeItems: "center", fontFamily: SANS, fontWeight: 700, fontSize: 70 }}>{ch === "ّ" ? "ـّ" : ch}</div>
-                <div style={{ fontFamily: MONO, fontSize: 24, color: P.clay, direction: "ltr" }}>{times[k]}s</div>
-              </div>
-            );
-          })}
-        </div>
-        {cap > 0.01 && (
-          <div dir="rtl" style={{ position: "absolute", top: 740, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 18, scale: String(cap) }}>
-            {capWords.map((w, k) => (
-              <span key={w} style={{ position: "relative", fontFamily: SANS, fontWeight: 700, fontSize: 58, padding: "0 14px 8px", borderRadius: 12, background: k === active ? P.clay : "transparent" }}>
-                {w}
-              </span>
-            ))}
-          </div>
-        )}
-        {hand > 0.01 && (
-          <div style={{ position: "absolute", top: 860, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 16, scale: String(hand) }}>
-            <div style={{ position: "relative" }}>
-              <Line n="hand" size={70} color={P.ink2} />
-              <div style={{ position: "absolute", left: -6, right: -6, top: "46%", height: 7, background: P.clay, rotate: "-30deg", borderRadius: 4 }} />
-            </div>
-            <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 40 }}>بدون مزامنة يدوية</div>
-          </div>
-        )}
-      </Cam>
-    );
-  },
-  // connectors hub
-  S11: ({ f, l, d, i }) => {
-    const hub = pop(f, start("S11") + 4, 30, 190, 13);
-    const mT = at("S11", "ميتريكول") - 4;
-    const vT = at("S11", "كيو") - 6;
-    const mcpT = at("S11", "سلاش") - 6;
-    const C = { x: 540, y: 400 };
-    const M = { x: 280, y: 640 };
-    const V = { x: 800, y: 640 };
-    const mFeat: [string, string, string][] = [
-      ["يجدول", "calendar", "جدولة"],
-      ["وقت", "eye", "أفضل وقت"],
-      ["الارقام", "chart", "الأرقام"],
-    ];
-    const vFeat = ["كلمات", "ترند", "منافسين"];
-    const vFeatCue = ["للكلمات", "والترند", "والمنافسين"];
-    const mcp = pop(f, mcpT, 30, 200, 14);
-    const dim = 1 - 0.65 * ease(f, mcpT, mcpT + 10);
-    const Node: React.FC<{ x: number; y: number; p: number; name: string; red?: boolean }> = ({ x, y, p, name, red }) => (
-      <div style={{ position: "absolute", left: x - 150, top: y - 50, width: 300, display: "flex", justifyContent: "center", scale: String(p), opacity: Math.min(1, p * 1.5) }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 26px", borderRadius: 18, background: red ? P.clay : P.card, border: `3px solid ${P.clay}`, fontFamily: MONO, fontSize: 34, fontWeight: 500, direction: "ltr" }}>
-          <Line n="plug" size={36} color="#fff" /> {name}
-        </div>
-      </div>
-    );
-    return (
-      <Cam l={l} d={d} i={i}>
-        <AbsoluteFill style={{ opacity: dim }}>
-          <Wire x1={C.x} y1={C.y} x2={M.x} y2={M.y} p={ease(f, mT - 4, mT + 10)} />
-          <Wire x1={C.x} y1={C.y} x2={V.x} y2={V.y} p={ease(f, vT - 4, vT + 10)} />
-          <Wire x1={M.x} y1={M.y} x2={M.x - 110} y2={M.y + 140} p={ease(f, at("S11", "تيك"), at("S11", "تيك") + 8)} />
-          <Wire x1={M.x} y1={M.y} x2={M.x + 110} y2={M.y + 140} p={ease(f, at("S11", "ويوتيوب"), at("S11", "ويوتيوب") + 8)} />
-          <div style={{ position: "absolute", left: C.x - 130, top: C.y - 130, width: 260, height: 260, borderRadius: 130, background: P.ink, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, scale: String(hub), boxShadow: "0 0 80px rgba(255,0,51,0.35)" }}>
-            <Line n="term" size={70} color={P.paper} />
-            <div style={{ fontFamily: MONO, fontWeight: 500, fontSize: 32, color: P.paper }}>Claude Code</div>
-          </div>
-          <Node x={M.x} y={M.y} p={pop(f, mT, 30, 220, 12)} name="Metricool" red={f >= mT && f < vT} />
-          <Node x={V.x} y={V.y} p={pop(f, vT, 30, 220, 12)} name="vidIQ" red={f >= vT && f < mcpT} />
-          <div style={{ position: "absolute", left: M.x - 110 - 90, top: M.y + 150, width: 180, display: "flex", justifyContent: "center" }}>
-            <Tag p={pop(f, at("S11", "تيك"), 30, 240, 12)} text="TikTok" size={26} />
-          </div>
-          <div style={{ position: "absolute", left: M.x + 110 - 90, top: M.y + 150, width: 180, display: "flex", justifyContent: "center" }}>
-            <Tag p={pop(f, at("S11", "ويوتيوب"), 30, 240, 12)} text="YouTube" size={26} />
-          </div>
-          <div dir="rtl" style={{ position: "absolute", top: 260, left: 120, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
-            {mFeat.map(([cue, ic, txt]) => {
-              const p = pop(f, at("S11", cue) - 3, 30, 240, 12);
-              return (
-                <div key={txt} style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: SANS, fontWeight: 700, fontSize: 30, scale: String(p), opacity: Math.min(1, p * 1.4) }}>
-                  <Line n={ic} size={34} color={P.clay} /> {txt}
-                </div>
-              );
-            })}
-          </div>
-          <div dir="rtl" style={{ position: "absolute", top: 760, left: V.x - 130, width: 260, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-            {vFeat.map((txt, k) => {
-              const p = pop(f, at("S11", vFeatCue[k]) - 3, 30, 240, 12);
-              return (
-                <div key={txt} style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: SANS, fontWeight: 700, fontSize: 30, scale: String(p), opacity: Math.min(1, p * 1.4) }}>
-                  <Line n={k === 0 ? "search" : k === 1 ? "trend" : "user"} size={32} color={P.clay} /> {txt}
-                </div>
-              );
-            })}
-          </div>
-        </AbsoluteFill>
-        {mcp > 0.01 && (
-          <div style={{ position: "absolute", top: 500, left: 110 }}>
-            <Term
-              f={f}
-              p={mcp}
-              w={860}
-              title="claude"
-              size={32}
-              lines={[
-                { cmd: "/mcp", at: mcpT + 4 },
-                { cmd: "", out: "Metricool   ✔ connected\nvidIQ       ✔ connected", at: mcpT + 10 },
-              ]}
-            />
-          </div>
-        )}
-      </Cam>
-    );
-  },
-  // why Google Drive: Metricool needs a link
-  S12: ({ f, l, d, i }) => {
-    const q = pop(f, start("S12") + 2, 30, 220, 11);
-    const linkT = at("S12", "رابط") - 4;
-    const fileT = at("S12", "ملف") - 4;
-    const flowT = at("S12", "يرفعه") - 6;
-    const nodes: [string, string, string][] = [
-      ["film", "video.mp4", "ملف"],
-      ["cloud", "Google Drive", "rclone"],
-      ["link", "https://…", "رابط"],
-      ["calendar", "Metricool", "جدولة"],
-    ];
-    const prog = interpolate(f, [flowT, flowT + 60], [0, 3], clamp);
-    const y = 680;
-    const xs = [930, 670, 410, 150];
-    return (
-      <Cam l={l} d={d} i={i}>
-        <Center top={250}>
-          <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 54, scale: String(q) }}>
-            ليش <span style={{ fontFamily: MONO, fontWeight: 500 }}>Google Drive</span>؟
-          </div>
-        </Center>
-        <div dir="rtl" style={{ position: "absolute", top: 380, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 30 }}>
-          <Pill p={pop(f, linkT, 30, 240, 12)} text="✓ يبغى رابط" color={P.sage} />
-          <Pill p={pop(f, fileT, 30, 240, 12)} text="✕ مو ملف" />
-        </div>
-        {xs.slice(0, 3).map((x, k) => (
-          <Wire key={k} x1={x - 70} y1={y} x2={xs[k + 1] + 70} y2={y} p={ease(f, flowT - 10 + k * 6, flowT + k * 6)} color={P.border} />
-        ))}
-        {f >= flowT && prog < 3 && (
-          <div style={{ position: "absolute", left: interpolate(prog, [0, 1, 2, 3], xs) - 16, top: y - 16, width: 32, height: 32, borderRadius: 16, background: P.clay, boxShadow: "0 0 30px rgba(255,0,51,0.9)" }} />
-        )}
-        {nodes.map(([ic, name, sub], k) => {
-          const p = pop(f, flowT - 12 + k * 5, 30, 220, 12);
-          const reached = prog >= k - 0.05 && f >= flowT;
-          return (
-            <div key={name} style={{ position: "absolute", left: xs[k] - 120, top: y - 70, width: 240, display: "flex", justifyContent: "center" }}>
-              <Ring icon={ic} p={p} size={140} fill={reached} glow={reached ? 0.6 : 0} label={sub} sub={name} />
-            </div>
-          );
-        })}
-      </Cam>
-    );
-  },
-  // one command: /produce
-  S13: ({ f, l, d, i }) => {
-    const t0 = at("S13", "برودوس") - 8;
-    const stages: [string, string, string, string][] = [
-      ["المسوق", "trend", "المسوّق", "💡 فكرة"],
-      ["والكاتب", "pen", "الكاتب", "brief.md"],
-      ["والمصمم", "film", "المصمم", "video.mp4"],
-      ["والناشر", "send", "الناشر", "✓ مجدول"],
-    ];
-    const phoneT = at("S13", "توافق") - 6;
-    const repT = at("S13", "ريبورت") - 6;
-    const phone = pop(f, phoneT, 30, 200, 13);
-    const rep = pop(f, repT, 30, 200, 13);
-    const out = 1 - ease(f, phoneT - 4, phoneT + 6);
-    return (
-      <Cam l={l} d={d} i={i}>
-        <div style={{ position: "absolute", top: 250, left: 190 }}>
-          <Term f={f} w={700} size={38} lines={[{ cmd: f >= repT ? "/report" : "/produce", at: f >= repT ? repT : t0 }]} title="claude" />
-        </div>
-        <div style={{ position: "absolute", top: 450, left: 80, right: 80, display: "flex", justifyContent: "space-between", direction: "rtl", opacity: 0.25 + 0.75 * out }}>
-          {stages.map(([cue, ic, name, outp], k) => {
-            const t = at("S13", cue);
-            const on = f >= t - 2;
-            const p = pop(f, t0 + 10 + k * 4, 30, 220, 13);
-            const render = k === 2 ? interpolate(f, [t, t + 24], [0, 1], clamp) : 1;
-            return (
-              <div key={name} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, width: 210, scale: String(p) }}>
-                <Ring icon={ic} label={name} p={1} fill={on} glow={on && f < t + 20 ? 1 : 0} size={130} />
-                <div style={{ fontFamily: MONO, fontSize: 24, padding: "8px 14px", borderRadius: 10, background: P.card, border: `2px solid ${on ? P.clay : P.border}`, opacity: on ? 1 : 0.3, direction: "ltr", whiteSpace: "nowrap" }}>{outp}</div>
-                {k === 2 && on && (
-                  <div style={{ width: 160, height: 10, borderRadius: 5, background: "rgba(255,255,255,0.15)", direction: "ltr" }}>
-                    <div style={{ width: `${render * 100}%`, height: "100%", borderRadius: 5, background: P.clay }} />
+      <World f={f} cam={[[start("T07"), 540, 820, 1], [start("T07") + 20, cx, cy, 1.12], [end("T07") - 15, cx, cy, 1.12], [end("T07"), 540, 820, 1]]}>
+        <Phone x={540}>
+          {f < tEnv ? (
+            <>
+              <AppTop title="ElevenLabs" sub="Developers · API Keys" />
+              <div style={{ position: "absolute", top: 190, left: 28, right: 28, display: "flex", flexDirection: "column", gap: 18, direction: "ltr" }}>
+                <Btn text="+ Create API Key" dark />
+                {f > start("T07") + 24 && (
+                  <div style={{ padding: 22, borderRadius: 18, background: "#fff", border: `2px solid ${L.appLine}`, opacity: ease(f, start("T07") + 24, start("T07") + 32) }}>
+                    <div style={{ fontFamily: SANS, fontSize: 20, color: L.muted }}>Your new key</div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8, fontFamily: MONO, fontSize: 24 }}>
+                      <Ic n="key" size={28} color={L.appAcc} /> sk_••••••••••
+                      <span style={{ marginLeft: "auto", fontFamily: SANS, fontSize: 20, padding: "4px 12px", borderRadius: 10, background: "#F1EEE8" }}>Copy</span>
+                    </div>
                   </div>
                 )}
               </div>
-            );
-          })}
-        </div>
-        {phone > 0.01 && f < repT - 2 && (
-          <div dir="rtl" style={{ position: "absolute", top: 560, left: 160, width: 760, translate: `0px ${(1 - phone) * -120}px`, opacity: Math.min(1, phone * 1.5) }}>
-            <Card style={{ padding: "22px 28px", display: "flex", alignItems: "center", gap: 20, boxShadow: "0 30px 80px rgba(0,0,0,0.7)", border: `2px solid ${P.clay}` }}>
-              <div style={{ width: 90, height: 90, borderRadius: 22, background: P.clay, display: "grid", placeItems: "center" }}>
-                <Line n="phone" size={50} color="#fff" />
+              <Tap f={f} t={start("T07") + 14} x={276} y={222} />
+              <Tap f={f} t={start("T07") + 40} x={470} y={320} />
+            </>
+          ) : (
+            <>
+              <AppTop title="Environment" sub="my-channel · Edit" />
+              <div style={{ position: "absolute", top: 180, left: 28, right: 28, display: "flex", flexDirection: "column", gap: 16, direction: "ltr" }}>
+                <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 26 }}>Network secrets</div>
+                {[
+                  ["Host", "api.elevenlabs.io"],
+                  ["Header", "xi-api-key"],
+                  ["Value", "••••••••••••••"],
+                ].map(([k, v], i) => (
+                  <div key={k}>
+                    <div style={{ fontFamily: SANS, fontSize: 19, color: L.muted, marginBottom: 6 }}>{k}</div>
+                    <div style={{ padding: "16px 18px", minHeight: 30, borderRadius: 14, background: "#fff", border: `2px solid ${i === 2 && f > tEnv + 30 ? L.appAcc : L.appLine}`, fontFamily: MONO, fontSize: 22 }}>{typed(v, f, tEnv + 6 + i * 12, 1.6)}</div>
+                  </div>
+                ))}
+                <Btn text={f > tSave ? "✓ Saved" : "Save"} color={f > tSave ? L.ok : L.appAcc} />
+                {f > tSave + 8 && (
+                  <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 18px", borderRadius: 14, background: L.accSoft, fontFamily: SANS, fontWeight: 700, fontSize: 22, color: L.appInk, opacity: ease(f, tSave + 8, tSave + 16) }}>
+                    <Ic n="lock" size={26} color={L.appAcc} /> المفتاح محفوظ… وما يظهر في المحادثة
+                  </div>
+                )}
               </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 34 }}>جاهز للنشر — وافق؟</div>
-                <div style={{ fontFamily: SANS, fontSize: 26, color: P.ink2 }}>تيك توك + يوتيوب · ٩:٠٠ م</div>
-              </div>
-              <div style={{ padding: "10px 26px 16px", borderRadius: 999, background: f > phoneT + 30 ? P.sage : P.ink, color: f > phoneT + 30 ? "#fff" : P.paper, fontFamily: SANS, fontWeight: 700, fontSize: 30 }}>{f > phoneT + 30 ? "✓ تم" : "نشر"}</div>
-            </Card>
+              <Tap f={f} t={tSave} x={276} y={636} />
+            </>
+          )}
+        </Phone>
+        {f >= at("T07", "المحادثه") - 4 && (
+          <div style={{ position: "absolute", left: 40, top: 1160, scale: String(pop(f, at("T07", "المحادثه") - 4, 30, 240, 11)) }}>
+            <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 22px 14px", borderRadius: 16, background: L.no, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 30, rotate: "-3deg" }}>
+              <Ic n="x" size={30} color="#fff" w={3} /> لا تلصقه في الشات
+            </div>
           </div>
         )}
-        {rep > 0.01 && (
-          <div style={{ position: "absolute", top: 560, left: 190, scale: String(rep) }}>
-            <Card style={{ width: 700, padding: "22px 28px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: MONO, fontSize: 26, color: P.ink2, direction: "ltr" }}>
-                <span>reports/week-49.md</span>
-                <Line n="chart" size={34} color={P.clay} />
+      </World>
+    );
+  },
+  // step 5: connectors
+  T08: ({ f }) => {
+    const tOpen = at("T08", "الموصلات", 1) - 4;
+    const tM = at("T08", "ميتريكول") + 2;
+    const tV = at("T08", "كيو") + 2;
+    const tMcp = at("T08", "سلاش") - 6;
+    const items: [string, number, string][] = [
+      ["Metricool", tM, "Social media scheduling"],
+      ["vidIQ", tV, "YouTube research"],
+      ["Gmail", 1e9, "Email"],
+      ["Google Drive", 1e9, "Files"],
+    ];
+    const [cx, cy] = scr(540, 1, 276, 420);
+    return (
+      <World f={f} cam={[[start("T08"), 540, 820, 1], [tOpen, cx, cy, 1.15], [tMcp - 4, cx, cy, 1.15], [tMcp + 10, 540, 820, 1]]}>
+        <Phone x={540}>
+          {f < tMcp ? (
+            <>
+              <AppTop title="Settings" sub="Connectors" />
+              <div style={{ position: "absolute", top: 180, left: 24, right: 24, display: "flex", flexDirection: "column", gap: 14, direction: "ltr" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 18px", borderRadius: 14, background: "#fff", border: `2px solid ${L.appLine}`, fontFamily: SANS, fontSize: 22, color: L.muted }}>
+                  <Ic n="search" size={24} color={L.muted} /> Browse connectors
+                </div>
+                {items.map(([n, t, sub]) => {
+                  const on = f >= t + 16;
+                  return (
+                    <div key={n} style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 18, background: "#fff", border: `2px solid ${on ? L.ok : L.appLine}`, opacity: t < 1e9 ? 1 : 0.5 }}>
+                      <div style={{ width: 52, height: 52, borderRadius: 14, background: "#F1EEE8", display: "grid", placeItems: "center" }}>
+                        <Ic n="plug" size={28} color={on ? L.ok : L.muted} />
+                      </div>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 24 }}>{n}</div>
+                        <div style={{ fontFamily: SANS, fontSize: 18, color: L.muted }}>{sub}</div>
+                      </div>
+                      <div style={{ padding: "8px 16px", borderRadius: 12, background: on ? L.ok : t < 1e9 ? L.appInk : "#F1EEE8", color: on || t < 1e9 ? "#fff" : L.muted, fontFamily: SANS, fontWeight: 700, fontSize: 19 }}>{on ? "✓ Connected" : "Connect"}</div>
+                    </div>
+                  );
+                })}
               </div>
-              <div style={{ display: "flex", alignItems: "flex-end", gap: 18, height: 180, marginTop: 14, direction: "ltr" }}>
-                {[0.35, 0.5, 0.42, 0.7, 0.62, 0.9, 0.78].map((h, k) => (
-                  <div key={k} style={{ flex: 1, height: `${h * 100 * ease(f, repT + k * 3, repT + k * 3 + 14)}%`, borderRadius: 6, background: k === 5 ? P.clay : "rgba(255,255,255,0.25)" }} />
+              <Tap f={f} t={tM} x={450} y={300} />
+              <Tap f={f} t={tV} x={450} y={400} />
+            </>
+          ) : (
+            <>
+              <SessionTop />
+              <div style={{ position: "absolute", top: 190, left: 24, right: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+                <Bubble p={pop(f, tMcp + 4, 30, 220, 13)} text="/mcp" mono />
+                {f > tMcp + 16 && (
+                  <div style={{ padding: 20, borderRadius: 18, background: "#1F1E1D", color: "#EDEAE0", fontFamily: MONO, fontSize: 22, lineHeight: 1.7, direction: "ltr", opacity: ease(f, tMcp + 16, tMcp + 24) }}>
+                    <div>
+                      Metricool <span style={{ color: "#5BD69A" }}>✔ connected</span>
+                    </div>
+                    <div>
+                      vidIQ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: "#5BD69A" }}>✔ connected</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <Input text="" f={f} />
+            </>
+          )}
+        </Phone>
+      </World>
+    );
+  },
+  // connector pricing
+  T09: ({ f }) => {
+    const c0 = start("T09") + 4;
+    const x = slideX(f, c0);
+    const s = interpolate(x, [300, 540], [0.88, 1], clamp);
+    const used = Math.round(interpolate(f, [c0 + 10, at("T09", "بالشهر")], [0, 20], clamp));
+    return (
+      <World f={f} cam={[[start("T09"), 540, 820, 1]]}>
+        <Phone x={x} s={s}>
+          <AppTop title="Metricool" sub="Free plan" dark bg={L.mc} />
+          <div style={{ position: "absolute", top: 190, left: 28, right: 28, display: "flex", flexDirection: "column", gap: 18 }}>
+            <div style={{ padding: 22, borderRadius: 20, background: "#fff", border: `2px solid ${L.appLine}` }}>
+              <div dir="rtl" style={{ fontFamily: SANS, fontSize: 22, color: L.muted }}>
+                منشورات هالشهر
+              </div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8, direction: "ltr", fontFamily: SANS, fontWeight: 700 }}>
+                <span style={{ fontSize: 64, color: used >= 20 ? L.no : L.appInk }}>{used}</span>
+                <span style={{ fontSize: 30, color: L.muted }}>/ 20</span>
+              </div>
+              <div style={{ height: 14, borderRadius: 7, background: "#F1EEE8", direction: "ltr" }}>
+                <div style={{ width: `${(used / 20) * 100}%`, height: "100%", borderRadius: 7, background: used >= 20 ? L.no : L.appAcc }} />
+              </div>
+            </div>
+          </div>
+        </Phone>
+        <CardStack
+          f={f}
+          items={[
+            { t: c0, img: "metricool-free", url: "metricool.com/pricing", mark: "ok", note: "٢٠ منشور · وفيه الربط", w: 420 },
+            { t: at("T09", "ستارتر") - 4, img: "metricool-starter", url: "metricool.com/pricing", note: "من $25 شهري", w: 420 },
+            { t: at("T09", "كيو") - 4, img: "vidiq-free", url: "vidiq.com/pricing", mark: "ok", note: "١٥٠ رصيد مجاناً", w: 420 },
+            { t: at("T09", "وبوست") - 4, img: "vidiq-boost", url: "vidiq.com/pricing", note: "$19 شهري", w: 420 },
+          ]}
+        />
+      </World>
+    );
+  },
+  // step 6: connect TikTok + YouTube in Metricool
+  T10: ({ f }) => {
+    const tOpen = at("T10", "الاتصالات") - 4;
+    const tTk = at("T10", "تيك") + 2;
+    const tTkOk = at("T10", "ووافق") + 2;
+    const tYt = at("T10", "يوتيوب") + 2;
+    const tAcc = at("T10", "قوقل") + 2;
+    const tCh = at("T10", "القناه") + 2;
+    const tAllow = at("T10", "وتسمح") + 2;
+    const tkOn = f >= tTkOk + 14;
+    const ytOn = f >= tAllow + 14;
+    const nets: [string, boolean, string][] = [
+      ["TikTok", tkOn, "#111"],
+      ["YouTube", ytOn, "#E62117"],
+      ["Instagram", false, "#C13584"],
+      ["Facebook", false, "#1877F2"],
+    ];
+    const sheet = f >= tTk + 8 && f < tTkOk + 12 ? "tk" : f >= tYt + 8 && f < tAllow + 12 ? (f < tCh ? "acc" : "ch") : "";
+    const sAt = sheet === "tk" ? tTk + 8 : sheet === "acc" ? tYt + 8 : tCh;
+    const sp = sheet ? (sheet === "ch" ? 1 : ease(f, sAt, sAt + 10)) * (1 - ease(f, (sheet === "tk" ? tTkOk : tAllow) + 4, (sheet === "tk" ? tTkOk : tAllow) + 12)) : 0;
+    const [cx, cy] = scr(540, 1, 276, 520);
+    return (
+      <World f={f} cam={[[start("T10"), 540, 820, 1], [tOpen + 6, cx, cy, 1.14], [end("T10") - 10, cx, cy, 1.14], [end("T10"), 540, 820, 1]]}>
+        <Phone x={540}>
+          <AppTop title="Metricool" sub="Brand settings · Connections" dark bg={L.mc} />
+          <div style={{ position: "absolute", top: 180, left: 24, right: 24, display: "flex", flexDirection: "column", gap: 14, direction: "ltr" }}>
+            {nets.map(([n, on, c]) => (
+              <div key={n} style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 18px", borderRadius: 18, background: "#fff", border: `2px solid ${on ? L.ok : L.appLine}` }}>
+                <div style={{ width: 48, height: 48, borderRadius: 12, background: c, display: "grid", placeItems: "center" }}>
+                  <Ic n="play" size={26} color="#fff" />
+                </div>
+                <div style={{ flex: 1, fontFamily: SANS, fontWeight: 700, fontSize: 24 }}>{n}</div>
+                <div style={{ padding: "8px 16px", borderRadius: 12, background: on ? L.ok : L.mc, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 19 }}>{on ? "✓ Connected" : "Connect"}</div>
+              </div>
+            ))}
+          </div>
+          {sp > 0 && (
+            <>
+              <div style={{ position: "absolute", inset: 0, background: `rgba(0,0,0,${0.35 * sp})` }} />
+              <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 640, borderRadius: "36px 36px 0 0", background: "#fff", translate: `0px ${(1 - sp) * 640}px`, padding: "36px 32px", direction: "ltr", display: "flex", flexDirection: "column", gap: 18 }}>
+                {sheet === "tk" && (
+                  <>
+                    <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30 }}>TikTok</div>
+                    <div style={{ fontFamily: SANS, fontSize: 22, color: L.ink2, lineHeight: 1.5 }}>Metricool would like to access your TikTok account to post videos and read stats.</div>
+                    <div style={{ padding: "16px 18px", borderRadius: 14, border: `2px solid ${L.appLine}`, fontFamily: SANS, fontSize: 22 }}>@your_account</div>
+                    <Btn text={f >= tTkOk ? "✓ Authorized" : "Authorize"} color={f >= tTkOk ? L.ok : "#FE2C55"} style={{ marginTop: "auto" }} />
+                  </>
+                )}
+                {sheet === "acc" && (
+                  <>
+                    <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30 }}>Choose an account</div>
+                    {["you@gmail.com", "work@gmail.com"].map((a, i) => (
+                      <div key={a} style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 14, border: `2px solid ${i === 0 && f >= tAcc + 6 ? L.appAcc : L.appLine}`, fontFamily: SANS, fontSize: 22 }}>
+                        <div style={{ width: 40, height: 40, borderRadius: 20, background: i ? "#7E57C2" : "#1E9E6A" }} /> {a}
+                      </div>
+                    ))}
+                  </>
+                )}
+                {sheet === "ch" && (
+                  <>
+                    <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 30 }}>Choose a channel</div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 14, border: `2px solid ${L.appAcc}`, fontFamily: SANS, fontSize: 22 }}>
+                      <div style={{ width: 40, height: 40, borderRadius: 20, background: "#E62117" }} /> Your channel
+                    </div>
+                    <div style={{ fontFamily: SANS, fontSize: 20, color: L.ink2 }}>Metricool wants to manage your YouTube videos.</div>
+                    <Btn text={f >= tAllow ? "✓ Allowed" : "Allow"} color={f >= tAllow ? L.ok : "#1A73E8"} style={{ marginTop: "auto" }} />
+                  </>
+                )}
+              </div>
+            </>
+          )}
+          <Tap f={f} t={tTk} x={470} y={225} />
+          <Tap f={f} t={tTkOk} x={276} y={1040} />
+          <Tap f={f} t={tYt} x={470} y={325} />
+          <Tap f={f} t={tAcc} x={276} y={620} />
+          <Tap f={f} t={tAllow} x={276} y={1040} />
+        </Phone>
+      </World>
+    );
+  },
+  // step 7: /produce
+  T11: ({ f }) => {
+    const t0 = at("T11", "تكتب") - 4;
+    const cmd = "/produce حيلة الفرن بالبخار";
+    const sent = at("T11", "وفكرتك") + 8;
+    const tScript = at("T11", "السكربت") - 4;
+    const tImgs = at("T11", "والصور") - 4;
+    const tOk = at("T11", "تعتمد") - 2;
+    const tRender = at("T11", "ويرندر") - 6;
+    const tSched = at("T11", "ويجدول") - 4;
+    const prog = interpolate(f, [tRender, tSched - 4], [0, 1], clamp);
+    const [cx, cy] = scr(540, 1, 276, 560);
+    return (
+      <World f={f} cam={[[start("T11"), 540, 820, 1], [sent, cx, cy, 1.12], [end("T11"), cx, cy + 40, 1.12]]}>
+        <Phone x={540}>
+          <SessionTop />
+          <div style={{ position: "absolute", top: 172, left: 22, right: 22, display: "flex", flexDirection: "column", gap: 14 }}>
+            {f >= sent && <Bubble p={pop(f, sent, 30, 220, 13)} text={cmd} mono />}
+            {f >= tScript && (
+              <div style={{ opacity: ease(f, tScript, tScript + 8) }}>
+                <ClaudeMark />
+                <div dir="rtl" style={{ padding: "12px 16px", borderRadius: 14, background: "#fff", border: `2px solid ${L.appLine}`, fontFamily: SANS, fontSize: 20, lineHeight: 1.5 }}>
+                  📄 <b>السكربت:</b> «فرنك يتنظف بكوب موية…» — ٦ مشاهد
+                </div>
+              </div>
+            )}
+            {f >= tImgs && (
+              <div style={{ display: "flex", gap: 8, direction: "ltr" }}>
+                {[0, 1, 2, 3].map((k) => (
+                  <Img key={k} src={staticFile(`claudeguide/thumb${k}.jpg`)} style={{ width: 118, height: 210, objectFit: "cover", borderRadius: 10, scale: String(pop(f, tImgs + k * 4, 30, 240, 12)) }} />
                 ))}
               </div>
-            </Card>
+            )}
+            {f >= tOk && <Bubble p={pop(f, tOk, 30, 220, 13)} text="اعتمد ✓ ولّد" />}
+            {f >= tRender && (
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, direction: "ltr", fontFamily: MONO, fontSize: 19 }}>
+                <div>🎙 voice ✓ &nbsp; 🎬 render {Math.round(prog * 100)}%</div>
+                <div style={{ height: 12, borderRadius: 6, background: "#ECE8DE" }}>
+                  <div style={{ width: `${prog * 100}%`, height: "100%", borderRadius: 6, background: L.appAcc }} />
+                </div>
+              </div>
+            )}
+            {f >= tSched && (
+              <div style={{ padding: "12px 16px", borderRadius: 14, background: "rgba(30,158,106,0.12)", border: `2px solid ${L.ok}`, fontFamily: SANS, fontWeight: 700, fontSize: 20, direction: "ltr", opacity: ease(f, tSched, tSched + 8) }}>
+                ✓ Scheduled · TikTok 9:00 PM · YouTube 9:00 PM
+              </div>
+            )}
           </div>
-        )}
-      </Cam>
+          {f < sent && <Input text={typed(cmd, f, t0, 1)} f={f} caret />}
+        </Phone>
+      </World>
     );
   },
-  // real example: the farm episode
-  S14: ({ f, l, d, i }) => {
-    const ph = pop(f, start("S14") + 2, 30, 180, 15);
-    const stats: [string, number, string, string][] = [
-      ["واربعين", 46, "جملة", "comment"],
-      ["اصوات", 6, "أصوات", "mic"],
-      ["لقطه", 0, "حركة كاميرا لكل لقطة", "film"],
-    ];
+  // notification
+  T12: ({ f }) => {
+    const n = pop(f, start("T12") + 6, 30, 200, 14);
+    const tap = at("T12", "وتنشر") + 4;
     return (
-      <Cam l={l} d={d} i={i}>
-        <div style={{ position: "absolute", top: 250, right: 80 }}>
-          <Pill p={pop(f, start("S14") + 4, 30, 220, 12)} text="مثال حقيقي" size={34} />
-        </div>
-        <div style={{ position: "absolute", top: 340, left: 150, width: 380, height: 676, borderRadius: 50, border: "12px solid #2a2a2a", background: "#000", overflow: "hidden", scale: String(ph), rotate: `${interpolate(l, [0, d], [-4, 2], clamp)}deg`, boxShadow: "0 30px 90px rgba(0,0,0,0.7)" }}>
-          <Sequence from={start("S14")} layout="none">
-            <OffthreadVideo src={staticFile("claudeguide/farm-clip.mp4")} muted style={{ width: 356, height: 633 }} />
-          </Sequence>
-        </div>
-        <div dir="rtl" style={{ position: "absolute", top: 400, left: 580, width: 400, display: "flex", flexDirection: "column", gap: 34 }}>
-          <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 44, opacity: ph }}>مزرعة ابوهشام</div>
-          {stats.map(([cue, n, lb, ic]) => {
-            const t = at("S14", cue) - 6;
-            const p = pop(f, t, 30, 220, 12);
-            const v = Math.round(interpolate(f, [t, t + 20], [0, n], clamp));
-            return (
-              <div key={lb} style={{ display: "flex", alignItems: "center", gap: 18, scale: String(p), opacity: Math.min(1, p * 1.5), transformOrigin: "right" }}>
-                <Line n={ic} size={54} color={P.clay} />
-                {n > 0 && <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 84, color: P.clay }}>{v.toLocaleString("ar-EG")}</span>}
-                <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: n > 0 ? 40 : 34 }}>{lb}</span>
+      <World f={f} cam={[[start("T12"), 540, 820, 1], [start("T12") + 20, 540, 640, 1.2], [end("T12"), 540, 640, 1.22]]}>
+        <Phone x={540}>
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#3B2F4A,#1E1A24)" }} />
+          <StatusBar dark />
+          <div style={{ position: "absolute", top: 120, left: 0, right: 0, textAlign: "center", color: "#fff", fontFamily: SANS, fontWeight: 600, fontSize: 110, direction: "ltr" }}>8:58</div>
+          <div style={{ position: "absolute", top: 320, left: 20, right: 20, translate: `0px ${(1 - n) * -200}px`, opacity: n }}>
+            <div style={{ padding: "18px 20px", borderRadius: 26, background: "rgba(255,255,255,0.92)", display: "flex", gap: 14, alignItems: "center" }}>
+              <div style={{ width: 60, height: 60, borderRadius: 14, background: L.mc, display: "grid", placeItems: "center" }}>
+                <Ic n="bell" size={32} color="#fff" />
               </div>
-            );
-          })}
-          <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 36, color: P.ink2, opacity: pop(f, at("S14", "بالكلام") - 4, 30, 220, 12) }}>💬 كلها انطلبت بالكلام</div>
-        </div>
-      </Cam>
+              <div dir="rtl" style={{ flex: 1 }}>
+                <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 22 }}>Metricool</div>
+                <div style={{ fontFamily: SANS, fontSize: 21, color: L.ink2 }}>منشورك جاهز — تيك توك ويوتيوب</div>
+              </div>
+            </div>
+            {f >= tap && (
+              <div style={{ display: "flex", justifyContent: "center", marginTop: 16 }}>
+                <Btn text={f >= tap + 10 ? "✓ Published" : "Publish"} color={f >= tap + 10 ? L.ok : L.appAcc} style={{ width: 300 }} />
+              </div>
+            )}
+          </div>
+          <Tap f={f} t={tap} x={276} y={440} />
+        </Phone>
+      </World>
     );
   },
-  // honest limits
-  S15: ({ f, l, d, i }) => {
-    const cards: [string, string, string, string][] = [
-      ["رصيد", "battery", "رصيد الصوت يخلص", "احسب قبل التوليد"],
-      ["وميتريكول", "warn", "ميتريكول المجاني له حد", "وصلناه ← ننزل يدوي بنصوص جاهزة"],
-      ["والاهم", "eye", "المراجعة عليك", "لا ينشر شي قبل ما تشوفه"],
+  // the monthly cost
+  T13: ({ f }) => {
+    const rows: [string, string, string][] = [
+      ["برو", "Claude Pro", "$20"],
+      ["لابز", "ElevenLabs Starter", "$6"],
+      ["مجاني", "Metricool Free", "$0"],
+      ["مجاني", "vidIQ Free", "$0"],
+      ["مجاني", "Remotion", "$0"],
     ];
-    const bat = interpolate(f, [at("S15", "يخلص"), at("S15", "يخلص") + 30], [1, 0.15], clamp);
-    const lim = interpolate(f, [at("S15", "حد") - 6, at("S15", "وصلناه")], [0.3, 1], clamp);
+    const tTot = at("T13", "وعشرين") - 4;
+    const tot = pop(f, tTot, 30, 220, 10);
+    const total = Math.round(interpolate(f, [tTot, tTot + 20], [0, 26], clamp));
     return (
-      <Cam l={l} d={d} i={i} punch={punchAt(f, at("S15", "عليك") - 2)}>
-        <div dir="rtl" style={{ position: "absolute", top: 260, left: 90, right: 90, display: "flex", flexDirection: "column", gap: 26 }}>
-          {cards.map(([cue, ic, title, sub], k) => {
-            const t = at("S15", cue) - 6;
+      <World f={f} cam={[[start("T13"), 540, 860, 1.06], [end("T13"), 540, 820, 1]]}>
+        <div style={{ position: "absolute", top: 300, left: 140, width: 800, scale: String(pop(f, start("T13") + 2, 30, 180, 15)) }}>
+          <div style={{ borderRadius: 30, background: "#fff", boxShadow: "0 40px 100px rgba(60,40,20,0.25)", padding: "40px 46px", border: `1px solid ${L.line}` }}>
+            <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 46, marginBottom: 20 }}>
+              🧾 التكلفة الشهرية
+            </div>
+            {rows.map(([cue, n, pr], k) => {
+              const t = k < 2 ? at("T13", cue) - 4 : at("T13", "مجاني") - 4 + (k - 2) * 5;
+              const p = ease(f, t, t + 10);
+              return (
+                <div key={n} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 0", borderBottom: `2px dashed ${L.line}`, fontFamily: SANS, fontSize: 38, opacity: p, translate: `${(1 - p) * -60}px 0px`, direction: "ltr" }}>
+                  <span style={{ fontWeight: 600 }}>{n}</span>
+                  <span style={{ fontWeight: 700, color: pr === "$0" ? L.ok : L.ink }}>{pr}</span>
+                </div>
+              );
+            })}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 26, fontFamily: SANS, fontWeight: 700, direction: "ltr", scale: String(0.8 + 0.2 * tot), opacity: tot }}>
+              <span style={{ fontSize: 42 }}>Total / month</span>
+              <span style={{ fontSize: 90, color: L.acc }}>${total}</span>
+            </div>
+          </div>
+        </div>
+      </World>
+    );
+  },
+  // tips from our experience
+  T14: ({ f }) => {
+    const tips: [string, string, string, string][] = [
+      ["العشرين", "warn", "الـ ٢٠ منشور المجانية تخلص بسرعة", "إحنا وصلنا الحد… وصرنا ننزل يدوي"],
+      ["وارصده", "search", "أرصدة vidIQ تروح في البحث", "١٥٠ رصيد = بحوث قليلة بالشهر"],
+      ["نشر", "eye", "شوف الفيديو بنفسك قبل النشر", "النشر بموافقتك، مو تلقائي"],
+    ];
+    return (
+      <World f={f} cam={[[start("T14"), 540, 820, 1], [end("T14"), 540, 820, 1.04]]}>
+        <div dir="rtl" style={{ position: "absolute", top: 300, left: 80, right: 80, display: "flex", flexDirection: "column", gap: 30 }}>
+          {tips.map(([cue, ic, t1, t2], k) => {
+            const t = at("T14", cue) - 6;
             const p = pop(f, t, 30, 200, 13);
-            const last = k === 2;
-            const on = f >= t && (k === 2 || f < at("S15", cards[k + 1][0]) - 6);
+            const hot = k === 2 && f >= t;
             return (
-              <div key={title} style={{ translate: `${(1 - p) * 300}px 0px`, opacity: Math.min(1, p * 1.5) * (on ? 1 : 0.55) }}>
-                <Card style={{ padding: "22px 28px", display: "flex", alignItems: "center", gap: 24, border: `3px solid ${on ? P.clay : P.border}`, background: last && on ? P.claySoft : P.card }}>
-                  <div style={{ width: 100, height: 100, borderRadius: 50, background: on ? P.clay : P.paper2, display: "grid", placeItems: "center", flexShrink: 0 }}>
-                    <Line n={ic} size={52} color="#fff" />
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 40 }}>{title}</div>
-                    <div style={{ fontFamily: SANS, fontSize: 30, color: P.ink2, marginTop: 4 }}>{sub}</div>
-                    {k < 2 && (
-                      <div style={{ marginTop: 12, height: 14, borderRadius: 7, background: "rgba(255,255,255,0.12)", direction: "ltr" }}>
-                        <div style={{ width: `${(k === 0 ? bat : lim) * 100}%`, height: "100%", borderRadius: 7, background: (k === 0 ? bat < 0.3 : lim > 0.95) ? P.clay : P.sage }} />
-                      </div>
-                    )}
-                  </div>
-                </Card>
+              <div key={t1} style={{ display: "flex", alignItems: "center", gap: 26, padding: "28px 30px", borderRadius: 28, background: hot ? L.acc : "#fff", color: hot ? "#fff" : L.ink, boxShadow: "0 24px 60px rgba(60,40,20,0.18)", translate: `${(1 - p) * -400}px 0px`, opacity: Math.min(1, p * 1.5) }}>
+                <div style={{ width: 100, height: 100, borderRadius: 50, background: hot ? "rgba(255,255,255,0.2)" : L.accSoft, display: "grid", placeItems: "center", flexShrink: 0 }}>
+                  <Ic n={ic} size={54} color={hot ? "#fff" : L.acc} />
+                </div>
+                <div>
+                  <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 40, lineHeight: 1.3 }}>{t1}</div>
+                  <div style={{ fontFamily: SANS, fontSize: 30, opacity: 0.75, marginTop: 6 }}>{t2}</div>
+                </div>
               </div>
             );
           })}
         </div>
-      </Cam>
+      </World>
     );
   },
   // outro
-  S16: ({ f, l, d, i }) => {
-    const endAt = at("S16", "وتابع") - 4;
+  T15: ({ f }) => {
+    const endAt = at("T15", "وتابع") - 4;
     if (f < endAt) {
-      const tools = ["Claude Code", "Remotion", "ElevenLabs", "Metricool", "vidIQ", "rclone"];
+      const steps = ["الاشتراك", "Code", "البرومت", "الصوت", "الموصلات", "الحسابات", "أول فيديو"];
       return (
-        <Cam l={l} d={d} i={i}>
-          <Center top={270}>
-            <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 56, scale: String(pop(f, start("S16") + 2, 30, 220, 12)) }}>
-              وش أول أداة نشرحها؟
+        <World f={f} cam={[[start("T15"), 540, 820, 1]]}>
+          <div style={{ position: "absolute", top: 300, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+            <div dir="rtl" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 60, scale: String(pop(f, start("T15") + 2, 30, 220, 12)) }}>
+              أي خطوة نفصّلها؟
             </div>
-          </Center>
-          <div style={{ position: "absolute", top: 420, left: 90, right: 90, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 20 }}>
-            {tools.map((t, k) => (
-              <Tag key={t} p={pop(f, start("S16") + 8 + k * 4, 30, 240, 12)} text={t} red={k === Math.floor(f / 10) % tools.length} size={34} />
-            ))}
           </div>
-          <Center top={720}>
-            <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: SANS, fontWeight: 700, fontSize: 42, color: P.ink2, opacity: pop(f, at("S16", "بالتعليقات") - 2, 30, 220, 12) }}>
-              <Line n="comment" size={52} color={P.clay} /> اكتبها بالتعليقات
+          <div dir="rtl" style={{ position: "absolute", top: 460, left: 80, right: 80, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 18 }}>
+            {steps.map((s, k) => {
+              const hot = k === Math.floor(f / 10) % steps.length;
+              return (
+                <div key={s} style={{ padding: "12px 28px 18px", borderRadius: 999, background: hot ? L.acc : "#fff", color: hot ? "#fff" : L.ink, fontFamily: SANS, fontWeight: 700, fontSize: 38, boxShadow: "0 10px 30px rgba(60,40,20,0.15)", scale: String(pop(f, start("T15") + 8 + k * 4, 30, 240, 12)) }}>
+                  {["١", "٢", "٣", "٤", "٥", "٦", "٧"][k]} · {s}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{ position: "absolute", top: 860, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+            <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: SANS, fontWeight: 700, fontSize: 44, color: L.ink2, opacity: pop(f, at("T15", "بالتعليقات") - 2, 30, 220, 12) }}>
+              <Ic n="comment" size={52} color={L.acc} /> اكتبها بالتعليقات
             </div>
-          </Center>
-        </Cam>
+          </div>
+        </World>
       );
     }
     const e = f - endAt;
@@ -1050,13 +1005,13 @@ const SCENES: Record<string, React.FC<SceneProps>> = {
           const a = random(`sc${k}`) * Math.PI * 2;
           const v = 6 + random(`sv${k}`) * 12;
           const dd = v * e * Math.exp(-e / 36);
-          return <div key={k} style={{ position: "absolute", left: 540 + Math.cos(a) * dd - 6, top: 640 + Math.sin(a) * dd - 6 + e, width: 12, height: 12, borderRadius: 3, background: k % 2 ? P.clay : "#fff", opacity: interpolate(e, [0, 40, 70], [1, 1, 0], clamp) }} />;
+          return <div key={k} style={{ position: "absolute", left: 540 + Math.cos(a) * dd - 6, top: 640 + Math.sin(a) * dd - 6 + e, width: 12, height: 12, borderRadius: 3, background: k % 2 ? L.acc : L.ok, opacity: interpolate(e, [0, 40, 70], [1, 1, 0], clamp) }} />;
         })}
-        <div style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
-          <div style={{ width: 400, height: 400, borderRadius: "50%", background: "#fff", display: "grid", placeItems: "center", scale: String(logo), boxShadow: "0 0 80px rgba(255,0,51,0.4)" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
+          <div style={{ width: 400, height: 400, borderRadius: "50%", background: "#fff", display: "grid", placeItems: "center", scale: String(logo), boxShadow: "0 30px 80px rgba(60,40,20,0.25)" }}>
             <Img src={staticFile("brand/logo-color.png")} style={{ width: 330 }} />
           </div>
-          <div dir="rtl" style={{ padding: "12px 60px 22px", borderRadius: 60, background: P.clay, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 62, scale: String(logo * (1 + 0.04 * Math.sin(f / 5))) }}>
+          <div dir="rtl" style={{ padding: "12px 60px 22px", borderRadius: 60, background: L.acc, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 62, scale: String(logo * (1 + 0.04 * Math.sin(f / 5))) }}>
             + تابع دبّرها
           </div>
         </div>
@@ -1068,23 +1023,36 @@ const SCENES: Record<string, React.FC<SceneProps>> = {
 // ------------------------------------------------------------ cover + main
 const Cover: React.FC = () => (
   <AbsoluteFill>
-    <Backdrop />
-    <div dir="rtl" style={{ position: "absolute", top: 280, left: 60, right: 60, textAlign: "center", fontFamily: SANS, fontWeight: 700, color: P.ink }}>
-      <div style={{ fontSize: 110, lineHeight: 1.15 }}>قناة كاملة</div>
-      <div style={{ fontSize: 76, color: P.ink2, marginTop: 10 }}>بدون برنامج مونتاج</div>
-      <div style={{ display: "inline-block", marginTop: 50, padding: "12px 50px 26px", borderRadius: 24, background: P.clay, color: "#fff", fontSize: 72, rotate: "-3deg" }}>
-        <span style={{ fontFamily: MONO, fontWeight: 500 }}>Claude</span> + الأدوات
+    <Desk f={0} />
+    <div dir="rtl" style={{ position: "absolute", top: 150, left: 60, right: 60, textAlign: "center", fontFamily: SANS, fontWeight: 700, color: L.ink }}>
+      <div style={{ fontSize: 96, lineHeight: 1.2 }}>قناتك كاملة</div>
+      <div style={{ fontSize: 96, lineHeight: 1.2 }}>من جوالك</div>
+      <div style={{ display: "inline-block", marginTop: 30, padding: "10px 44px 22px", borderRadius: 24, background: L.acc, color: "#fff", fontSize: 60, rotate: "-3deg" }}>شرح عملي + الأسعار</div>
+    </div>
+    <div style={{ position: "absolute", left: 540 - 220, top: 760, width: 440, height: 900, borderRadius: 60, background: "#141414", padding: 12, boxShadow: "0 50px 120px rgba(60,40,20,0.35)", rotate: "-4deg" }}>
+      <div style={{ width: "100%", height: "100%", borderRadius: 50, background: L.app, overflow: "hidden", position: "relative" }}>
+        <div style={{ position: "absolute", top: 70, left: 26, right: 26, fontFamily: SANS, fontWeight: 700, fontSize: 26, color: L.appAcc, direction: "ltr" }}>✻ Claude</div>
+        <div dir="rtl" style={{ position: "absolute", top: 130, left: 26, right: 26, padding: 16, borderRadius: 18, background: "#EFEBE1", fontFamily: SANS, fontSize: 22, lineHeight: 1.5 }}>
+          ثبّت استوديو Remotion وسوّ لي ٤ وكلاء…
+        </div>
+        {["npm install remotion", ".claude/agents ×4", "CLAUDE.md", "render → test.mp4"].map((t, i) => (
+          <div key={t} style={{ position: "absolute", top: 300 + i * 50, left: 30, fontFamily: MONO, fontSize: 20, color: L.appInk, direction: "ltr" }}>
+            <span style={{ color: L.ok }}>✓</span> {t}
+          </div>
+        ))}
       </div>
     </div>
-    <div style={{ position: "absolute", top: 1060, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 26 }}>
-      {["term", "doc", "user", "film", "plug"].map((ic, k) => (
-        <Ring key={ic} icon={ic} p={1} size={150} fill={k === 0} />
-      ))}
-    </div>
-    <div style={{ position: "absolute", top: 1300, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 20 }}>
-      <Tag p={1} text="YouTube" red size={40} />
-      <Tag p={1} text="TikTok" red size={40} />
-    </div>
+    {(
+      [
+        ["$20", 120, 900],
+        ["$6", 840, 1010],
+        ["$0", 140, 1250],
+      ] as [string, number, number][]
+    ).map(([t, x, y]) => (
+      <div key={t} style={{ position: "absolute", left: x, top: y, padding: "10px 26px 16px", borderRadius: 20, background: "#fff", boxShadow: "0 14px 40px rgba(60,40,20,0.2)", fontFamily: SANS, fontWeight: 700, fontSize: 52, color: L.acc }}>
+        {t}
+      </div>
+    ))}
   </AbsoluteFill>
 );
 
@@ -1096,81 +1064,73 @@ export const ClaudeGuide: React.FC = () => {
   const C = SCENES[sc.id];
   const l = f - sc.from;
   const d = end(sc.id) - sc.from;
-  const whip = idx > 0 ? interpolate(l, [0, 9], [1, 0], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }) : 0;
-  const dir = idx % 2 ? 1 : -1;
+  const swipe = idx > 0 ? interpolate(l, [0, 10], [1, 0], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }) : 0;
   return (
-    <AbsoluteFill style={{ background: P.paper, fontFamily: SANS, color: P.ink }}>
-      <Backdrop />
-      <AbsoluteFill style={{ opacity: interpolate(l, [0, 5], [0, 1], clamp), scale: "1.13", transformOrigin: "50% 18%", translate: `${dir * whip * 260}px 0px`, filter: whip > 0.02 ? `blur(${whip * 14}px)` : undefined }}>
-        <C f={f} l={l} d={d} i={Math.max(0, idx)} />
+    <AbsoluteFill style={{ background: L.bg, fontFamily: SANS, color: L.ink }}>
+      <Desk f={f} />
+      <AbsoluteFill style={{ opacity: interpolate(l, [0, 5], [0, 1], clamp), translate: `${swipe * 180}px 0px`, filter: swipe > 0.03 ? `blur(${swipe * 10}px)` : undefined }}>
+        <C f={f} l={l} d={d} />
       </AbsoluteFill>
-      {whip > 0.3 &&
-        Array.from({ length: 7 }).map((_, k) => (
-          <div key={k} style={{ position: "absolute", left: 0, right: 0, top: 260 + k * 120 + random(`st${k}`) * 60, height: 3 + random(`sh${k}`) * 4, background: `linear-gradient(90deg, transparent, rgba(255,${k % 2 ? 0 : 255},${k % 2 ? 51 : 255},${whip * 0.6}), transparent)` }} />
-        ))}
-      <ChapterBar f={f} />
-      <Captions f={f} top={1180} />
-      <div style={{ position: "absolute", top: 1560, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 30, fontFamily: SANS, fontWeight: 700, fontSize: 96, direction: "ltr" }}>
-        <span style={{ color: P.ink }}>{mm(f)}</span>
-        <span style={{ color: P.muted }}>/</span>
-        <span style={{ color: P.muted }}>{mm(T)}</span>
-      </div>
-      <div style={{ position: "absolute", top: 1740, left: 80, right: 80, height: 14, borderRadius: 7, background: "rgba(255,255,255,0.18)", direction: "ltr" }}>
-        <div style={{ width: `${(f / T) * 100}%`, height: "100%", borderRadius: 7, background: P.ink2 }} />
-        <div style={{ position: "absolute", left: `calc(${(f / T) * 100}% - 12px)`, top: -8, width: 24, height: 30, borderRadius: 6, background: "#fff" }} />
+      <Header f={f} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1420, height: 500, background: `linear-gradient(180deg, rgba(244,240,232,0) 0%, ${L.bg} 20%)` }} />
+      <Captions f={f} top={1500} />
+      <div style={{ position: "absolute", top: 1810, left: 80, right: 80, height: 12, borderRadius: 6, background: L.line, direction: "ltr" }}>
+        <div style={{ width: `${(f / T) * 100}%`, height: "100%", borderRadius: 6, background: L.acc }} />
       </div>
 
       <Voices timeline={claudeGuideTimeline} SceneVoice={SceneVoice} />
       <MusicBed timeline={claudeGuideTimeline} src="audio/claudeguide/music/calm.mp3" />
       {claudeGuideTimeline.scenes.slice(1).map((s) => (
-        <Sfx key={s.id} name="whoosh" at={s.from} gain={0.5} />
+        <Sfx key={s.id} name="whoosh" at={s.from} gain={0.45} />
       ))}
       <Sfx name="pop" at={2} />
-      <Sfx name="impact" at={at("S01", "مونتاج") + 4} />
-      <Sfx name="ding" at={at("S01", "مره") - 2} />
-      <Sfx name="swish" at={at("S02", "قص") + 4} />
-      <Sfx name="swish" at={at("S02", "تايم") + 4} />
-      <Sfx name="swish" at={at("S02", "وافلات") + 4} />
-      <Sfx name="type" at={at("S02", "انكتبت") - 2} />
-      <Sfx name="sparkle" at={at("S02", "محادثه")} />
-      <Sfx name="type" at={at("S04", "نود") - 4} gain={0.6} />
-      <Sfx name="type" at={at("S04", "ينزل") - 6} gain={0.6} />
-      <Sfx name="type" at={at("S04", "كلون") - 4} gain={0.6} />
-      <Sfx name="enter" at={at("S05", "تكتب") + 4} />
-      <Sfx name="swish" at={at("S05", "نصايح") + 6} />
-      <Sfx name="check" at={at("S05", "يقرا")} />
-      <Sfx name="check" at={at("S05", "ويكتب")} />
-      <Sfx name="check" at={at("S05", "ويشغل")} />
-      <Sfx name="riser" at={at("S06", "جلسه") - 4} gain={0.5} />
-      <Sfx name="glitch" at={at("S06", "النصايح") - 4} />
-      <Sfx name="impact" at={at("S06", "يرجع") - 2} />
-      <Sfx name="pop" at={at("S07", "المسوق")} />
-      <Sfx name="pop" at={at("S07", "والكاتب")} />
-      <Sfx name="pop" at={at("S07", "ومصمم")} />
-      <Sfx name="pop" at={at("S07", "والناشر")} />
-      <Sfx name="level" at={at("S08", "عشرين") - 6} />
-      <Sfx name="tick" at={at("S09", "الزوم")} />
-      <Sfx name="whoosh" at={at("S09", "والانتقال")} />
-      <Sfx name="pop" at={at("S09", "بجمله") - 4} />
-      <Sfx name="sparkle" at={at("S10", "حرف") - 6} />
-      <Sfx name="check" at={at("S10", "بيدك") - 4} />
-      <Sfx name="enter" at={at("S11", "ميتريكول") - 4} />
-      <Sfx name="enter" at={at("S11", "كيو") - 6} />
-      <Sfx name="type" at={at("S11", "سلاش") - 2} />
-      <Sfx name="check" at={at("S11", "سلاش") + 14} />
-      <Sfx name="swish" at={at("S12", "يرفعه") - 6} />
-      <Sfx name="ding" at={at("S12", "الرابط")} />
-      <Sfx name="type" at={at("S13", "برودوس") - 8} />
-      <Sfx name="ding" at={at("S13", "توافق") - 6} />
-      <Sfx name="check" at={at("S13", "توافق") + 24} />
-      <Sfx name="level" at={at("S13", "ريبورت") - 6} />
-      <Sfx name="pop" at={at("S14", "واربعين") - 6} />
-      <Sfx name="pop" at={at("S14", "اصوات") - 6} />
-      <Sfx name="thud" at={at("S15", "رصيد") - 6} gain={0.6} />
-      <Sfx name="thud" at={at("S15", "وميتريكول") - 6} gain={0.6} />
-      <Sfx name="impact" at={at("S15", "عليك") - 2} />
-      <Sfx name="riser" at={at("S16", "وتابع") - 16} />
-      <Sfx name="pop" at={at("S16", "وتابع")} />
+      {["فكره", "وسكربت", "وصوت", "وموشن", "ونشر"].map((w) => (
+        <Sfx key={w} name="pop" at={at("T01", w) - 3} gain={0.6} />
+      ))}
+      <Sfx name="ding" at={at("T01", "وبالاسعار") - 2} />
+      <Sfx name="swish" at={at("T02", "المجاني") - 4} />
+      <Sfx name="check" at={at("T02", "برو") + 8} />
+      <Sfx name="swish" at={at("T02", "وماكس") - 4} />
+      <Sfx name="tick" at={at("T03", "لتبويب") + 4} />
+      <Sfx name="tick" at={at("T03", "قيت") + 4} />
+      <Sfx name="tick" at={at("T03", "المستودع") + 6} />
+      <Sfx name="type" at={at("T04", "تكتب") - 2} />
+      <Sfx name="type" at={at("T04", "مهارات")} />
+      <Sfx name="type" at={at("T04", "وكلاء")} />
+      <Sfx name="enter" at={start("T05")} />
+      <Sfx name="check" at={at("T05", "ونود") - 4} />
+      <Sfx name="check" at={at("T05", "مجاني") - 4} />
+      <Sfx name="swish" at={at("T06", "المجاني") - 4} />
+      <Sfx name="check" at={at("T06", "ستارتر") + 8} />
+      <Sfx name="tick" at={start("T07") + 14} />
+      <Sfx name="type" at={at("T07", "اعدادات")} />
+      <Sfx name="check" at={at("T07", "الشبكه") + 10} />
+      <Sfx name="thud" at={at("T07", "المحادثه") - 4} gain={0.6} />
+      <Sfx name="check" at={at("T08", "ميتريكول") + 18} />
+      <Sfx name="check" at={at("T08", "كيو") + 18} />
+      <Sfx name="enter" at={at("T08", "سلاش") - 2} />
+      <Sfx name="swish" at={start("T09") + 4} />
+      <Sfx name="swish" at={at("T09", "ستارتر") - 4} />
+      <Sfx name="swish" at={at("T09", "كيو") - 4} />
+      <Sfx name="swish" at={at("T09", "وبوست") - 4} />
+      <Sfx name="tick" at={at("T10", "تيك") + 2} />
+      <Sfx name="check" at={at("T10", "ووافق") + 14} />
+      <Sfx name="tick" at={at("T10", "يوتيوب") + 2} />
+      <Sfx name="check" at={at("T10", "وتسمح") + 14} />
+      <Sfx name="type" at={at("T11", "تكتب") - 4} />
+      <Sfx name="enter" at={at("T11", "وفكرتك") + 8} />
+      <Sfx name="sparkle" at={at("T11", "والصور") - 4} />
+      <Sfx name="level" at={at("T11", "ويجدول") - 4} />
+      <Sfx name="ding" at={start("T12") + 6} />
+      <Sfx name="check" at={at("T12", "وتنشر") + 14} />
+      <Sfx name="pop" at={at("T13", "برو") - 4} />
+      <Sfx name="pop" at={at("T13", "لابز") - 4} />
+      <Sfx name="impact" at={at("T13", "وعشرين") - 4} />
+      <Sfx name="thud" at={at("T14", "العشرين") - 6} gain={0.6} />
+      <Sfx name="thud" at={at("T14", "وارصده") - 6} gain={0.6} />
+      <Sfx name="impact" at={at("T14", "نشر") - 6} />
+      <Sfx name="riser" at={at("T15", "وتابع") - 16} />
+      <Sfx name="pop" at={at("T15", "وتابع")} />
     </AbsoluteFill>
   );
 };
