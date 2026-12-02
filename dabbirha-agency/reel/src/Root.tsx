@@ -82,6 +82,7 @@ import { YtThumbs, YtThumbsThumb, ytThumbTimeline } from "./scratch/YtThumbs";
 import { YtSubs, YtSubsThumb, ytSubsTimeline } from "./scratch/YtSubs";
 import { Yt5Settings, Yt5SettingsThumb, yt5Timeline } from "./scratch/Yt5Settings";
 import { YtStory, YtStoryThumb, ytStoryTimeline } from "./scratch/YtStory";
+import { ClaudeGuide, ClaudeGuideThumb, claudeGuideTimeline } from "./scratch/ClaudeGuide";
 import { AbuHisham, AbuHishamThumb, farmTimeline } from "./scratch/AbuHisham";
 import { AbuHisham2, AbuHisham2Thumb, farm2Timeline } from "./scratch/AbuHisham2";
 import { OilStory, OilStoryThumb, oilTimeline } from "./scratch/OilStory";
@@ -378,6 +379,8 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Yt5SettingsThumb" component={Yt5SettingsThumb} width={1080} height={1920} />
       <Composition id="YtStory" component={YtStory} durationInFrames={ytStoryTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="YtStoryThumb" component={YtStoryThumb} width={1080} height={1920} />
+      <Composition id="ClaudeGuide" component={ClaudeGuide} durationInFrames={claudeGuideTimeline.durationInFrames} fps={30} width={1080} height={1920} />
+      <Still id="ClaudeGuideThumb" component={ClaudeGuideThumb} width={1080} height={1920} />
       <Composition id="AbuHisham" component={AbuHisham} durationInFrames={farmTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="AbuHishamThumb" component={AbuHishamThumb} width={1080} height={1920} />
       <Composition id="AbuHisham2" component={AbuHisham2} durationInFrames={farm2Timeline.durationInFrames + 60} fps={30} width={1080} height={1920} />
