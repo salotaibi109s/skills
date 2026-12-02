@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { AbsoluteFill, Img, interpolate, OffthreadVideo, random, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, interpolate, random, spring, staticFile, useCurrentFrame } from "remotion";
 import data from "../data/claudeguide-timeline.json";
 import type { TimelineData, Word } from "../lib/timing";
 import { MONO } from "../yt/base";
@@ -437,9 +437,9 @@ const SLAMS: Slam[] = [
   { t: at("T01", "مؤتمته") - 2, text: "مؤتمتة 🤖", color: L.acc },
   { t: at("T02", "بعشرين") - 2, text: "$20", color: L.acc },
   { t: at("T04", "اربع") - 2, text: "٤ وكلاء", color: L.ink },
-  { t: at("T05", "مجانيين") - 2, text: "مجاني", color: L.ok },
+  { t: at("T05", "ببلاش") - 2, text: "ببلاش", color: L.ok },
   { t: at("T06", "ست") - 2, text: "$6", color: "#A78BFA" },
-  { t: at("T09", "مجانا") - 2, text: "مجاني", color: L.ok },
+  { t: at("T09", "ببلاش") - 2, text: "ببلاش", color: L.ok },
   { t: at("T11", "برودوس") - 2, text: "/produce", color: L.acc },
 ];
 const SlamLayer: React.FC<{ f: number }> = ({ f }) => (
@@ -517,12 +517,23 @@ const SCENES: Record<string, React.FC<SP>> = {
     return (
       <World f={f} cam={[[start("T01"), 540, 900, 0.9], [end("T01"), 540, 820, 1.02]]}>
         <Phone x={540} p={ph} tilt={interpolate(l, [0, d], [-3, 2], clamp)}>
-          <div style={{ position: "absolute", inset: 0, background: "#000" }}>
-            <Sequence from={start("T01")} layout="none">
-              <OffthreadVideo src={staticFile("claudeguide/sea-clip.mp4")} muted style={{ width: SW, height: (SW * 16) / 9 }} />
-            </Sequence>
+          <SessionTop />
+          <div style={{ position: "absolute", top: 180, left: 24, right: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+            <Bubble p={pop(f, start("T01") + 6, 30, 220, 13)} text="/produce" mono />
+            <div>
+              <ClaudeMark />
+              <WorkLog
+                f={f}
+                steps={[
+                  { t: at("T01", "فكره") - 3, text: "idea      backlog.md" },
+                  { t: at("T01", "وسكربت") - 3, text: "script    brief.md" },
+                  { t: at("T01", "وصوت") - 3, text: "voice     vo/*.mp3" },
+                  { t: at("T01", "وموشن") - 3, text: "motion    video.mp4" },
+                  { t: at("T01", "ونشر") - 3, text: "publish   TikTok · YouTube" },
+                ]}
+              />
+            </div>
           </div>
-          <StatusBar dark />
         </Phone>
         {chips.map(([cue, ic, txt, x, y]) => {
           const p = pop(f, at("T01", cue) - 3, 30, 240, 11);
@@ -788,8 +799,8 @@ const SCENES: Record<string, React.FC<SP>> = {
             </>
           )}
         </Phone>
-        {f >= at("T07", "المحادثه") - 4 && (
-          <div style={{ position: "absolute", left: 40, top: 1160, scale: String(pop(f, at("T07", "المحادثه") - 4, 30, 240, 11)) }}>
+        {f >= at("T07", "الشات") - 4 && (
+          <div style={{ position: "absolute", left: 40, top: 1160, scale: String(pop(f, at("T07", "الشات") - 4, 30, 240, 11)) }}>
             <div dir="rtl" style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 22px 14px", borderRadius: 16, background: L.no, color: "#fff", fontFamily: SANS, fontWeight: 700, fontSize: 30, rotate: "-3deg" }}>
               <Ic n="x" size={30} color="#fff" w={3} /> لا تلصقه في الشات
             </div>
@@ -977,7 +988,7 @@ const SCENES: Record<string, React.FC<SP>> = {
   // step 7: /produce
   T11: ({ f }) => {
     const t0 = at("T11", "تكتب") - 4;
-    const cmd = "/produce كيف تصير موية البحر موية تشربها";
+    const cmd = "/produce فكرتك هنا";
     const sent = at("T11", "وفكرتك") + 8;
     const tScript = at("T11", "السكربت") - 4;
     const tImgs = at("T11", "والصور") - 4;
@@ -996,14 +1007,16 @@ const SCENES: Record<string, React.FC<SP>> = {
               <div style={{ opacity: ease(f, tScript, tScript + 8) }}>
                 <ClaudeMark />
                 <div dir="rtl" style={{ padding: "12px 16px", borderRadius: 14, background: "#fff", border: `2px solid ${L.appLine}`, fontFamily: SANS, fontSize: 20, lineHeight: 1.5 }}>
-                  📄 <b>السكربت:</b> «لو وقفت على البحر وانت عطشان…» — ١٣ مشهد
+                  📄 <b>السكربت جاهز:</b> هوك + ٦ مشاهد + ختام
                 </div>
               </div>
             )}
             {f >= tImgs && (
               <div style={{ display: "flex", gap: 8, direction: "ltr" }}>
                 {[0, 1, 2, 3].map((k) => (
-                  <Img key={k} src={staticFile(`claudeguide/sea${k}.jpg`)} style={{ width: 118, height: 210, objectFit: "cover", borderRadius: 10, scale: String(pop(f, tImgs + k * 4, 30, 240, 12)) }} />
+                  <div key={k} style={{ width: 118, height: 210, borderRadius: 10, background: ["linear-gradient(160deg,#FDE68A,#F59E0B)", "linear-gradient(160deg,#BFDBFE,#3B82F6)", "linear-gradient(160deg,#BBF7D0,#16A34A)", "linear-gradient(160deg,#FBCFE8,#DB2777)"][k], display: "grid", placeItems: "center", scale: String(pop(f, tImgs + k * 4, 30, 240, 12)) }}>
+                    <Ic n={["bulb", "film", "mic", "send"][k]} size={52} color="#fff" />
+                  </div>
                 ))}
               </div>
             )}
@@ -1099,7 +1112,7 @@ const SCENES: Record<string, React.FC<SP>> = {
   // tips from our experience
   T14: ({ f }) => {
     const tips: [number, string, string, string][] = [
-      [at("T14", "الباقات") - 6, "warn", "الباقات المجانية تخلص بسرعة", "لما تكثّف النشر… راقب رصيدك"],
+      [at("T14", "الباقات") - 6, "warn", "الباقات المجانية تخلص بسرعة", "إذا كثّرت نشر… خل عينك على رصيدك"],
       [at("T14", "نشر", 1) - 6, "eye", "شوف الفيديو بنفسك قبل النشر", "النشر بموافقتك، مو تلقائي"],
     ];
     return (
@@ -1275,7 +1288,7 @@ export const ClaudeGuide: React.FC = () => {
       <Sfx name="tick" at={start("T07") + 14} />
       <Sfx name="type" at={at("T07", "اعدادات")} />
       <Sfx name="check" at={at("T07", "الشبكه") + 10} />
-      <Sfx name="thud" at={at("T07", "المحادثه") - 4} gain={0.6} />
+      <Sfx name="thud" at={at("T07", "الشات") - 4} gain={0.6} />
       <Sfx name="check" at={at("T08", "ميتريكول") + 18} />
       <Sfx name="check" at={at("T08", "كيو") + 18} />
       <Sfx name="enter" at={at("T08", "سلاش") - 2} />
