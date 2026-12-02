@@ -1,6 +1,6 @@
 {
   "audioDir": "claudeguide2",
-  "totalFrames": 3930,
+  "totalFrames": 3300,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -15,8 +15,8 @@
       "speed": 1.0
     },
     "chosen": {
-      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
-      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman - Warm, Clear, Commercial"
     }
   },
   "scenes": [
@@ -25,35 +25,40 @@
       "nominalSeconds": 6,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "من تسع أيام… خليت كلود يدير قناتنا على تيك توك ويوتيوب."
+      "tts": "من تسع أيام… خليت كلود يدير قناتنا على تيك توك ويوتيوب.",
+      "minSeconds": 5.5
     },
     {
       "id": "H2",
       "nominalSeconds": 6,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "النتيجة: أربعة وعشرين فيديو… وولا مرة فتحنا برنامج مونتاج."
+      "tts": "النتيجة: أربعة وعشرين فيديو… وولا مرة فتحنا برنامج مونتاج.",
+      "minSeconds": 6.5
     },
     {
       "id": "H3",
       "nominalSeconds": 4,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "والتكلفة؟ ستة وعشرين دولار بالشهر."
+      "tts": "والتكلفة؟ ستة وعشرين دولار بالشهر.",
+      "minSeconds": 4.5
     },
     {
       "id": "H4",
       "nominalSeconds": 6,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "بوريك الطريقة كاملة… وفي الأخير، الشي الوحيد اللي ما قدر يسويه."
+      "tts": "بوريك الطريقة كاملة… وفي الأخير، الشي الوحيد اللي ما قدر يسويه.",
+      "minSeconds": 6
     },
     {
       "id": "S1",
       "nominalSeconds": 8,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "أي قناة تحتاج أربع أدوار: فكرة، وكتابة، وتصميم، ونشر. وكلود يمسكها كلها."
+      "tts": "أي قناة تحتاج أربع أدوار: فكرة، وكتابة، وتصميم، ونشر. وكلود يمسكها كلها.",
+      "minSeconds": 8.5
     },
     {
       "id": "S2",
@@ -95,7 +100,8 @@
       "nominalSeconds": 10,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "وكل يوم: «سلاش برودوس» وفكرتك. يكتب، وانت تعتمد. يولّد الصوت، ويرندر، ويجدول."
+      "tts": "وكل يوم: «سلاش برودوس» وفكرتك. يكتب، وانت تعتمد. يولّد الصوت، ويرندر، ويجدول.",
+      "minSeconds": 9.5
     },
     {
       "id": "S8",
@@ -116,7 +122,8 @@
       "nominalSeconds": 9,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "البرومت كامل في الوصف. وإذا تبغى نفصّل أي خطوة، اكتبها بالتعليقات… وتابع دبّرها."
+      "tts": "البرومت كامل في الوصف. وإذا تبغى نفصّل أي خطوة، اكتبها بالتعليقات… وتابع دبّرها.",
+      "minSeconds": 8.5
     }
   ],
   "sfx": [
