@@ -1,0 +1,125 @@
+{
+  "audioDir": "plugins5",
+  "totalFrames": 2160,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser AlJubaily - Authentic Saudi Pro"
+    }
+  },
+  "scenes": [
+    {
+      "id": "P0",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "أفضل خمس إضافات لكلود كود على قيت هب الحين… تخلي كلود أقوى بكثير، وكلها ببلاش."
+    },
+    {
+      "id": "P1",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الأولى: «بوني تيل». تخلي كلود يكتب كود أقل بكثير… باختبارهم، تقريباً نص الكود، بدون ما يقل الأمان."
+    },
+    {
+      "id": "P2",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثانية: «أنسلوب». تاخذ تطبيقك اللي شكله معمول بالذكاء الاصطناعي… وتخليه كأن مصمم حقيقي سواه."
+    },
+    {
+      "id": "P3",
+      "nominalSeconds": 11,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثالثة: «إليفانت قولدفش» من قيت هب قوقل نفسها. كلود يكتب الخطة أول، ومراجعين جدد يفحصونها قبل أي سطر كود… فالفكرة الضعيفة تنمسك قبل لا تصير أخطاء."
+    },
+    {
+      "id": "P4",
+      "nominalSeconds": 11,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الرابعة: «إيجنت ريتش». تخلي كلود يقرا ويدوّر في كل مكان تقريباً: ريديت، وإكس، وانستقرام، ولينكد إن… بدون رسوم. بس يستخدم حساباتك، فخله على حساب احتياطي."
+    },
+    {
+      "id": "P5",
+      "nominalSeconds": 10,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والأخيرة: «كلود كود سيت أب»، إضافة رسمية من أنثروبيك. تفحص مشروعك كامل، وتقترح لك أفضل الهوكس، والمهارات، والوكلاء، وسيرفرات إم سي بي."
+    },
+    {
+      "id": "P6",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "روابطهم كلها حطيتها في التعليق المثبّت… وتابع دبّرها."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
