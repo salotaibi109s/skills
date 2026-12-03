@@ -96,10 +96,11 @@ export type BlockKidProps = {
   lean?: number;
   glitch?: number;
   hat?: number; // Faisal's gold hat 0..1
+  back?: boolean; // seen from behind (chase camera)
 };
 
 /** Blocky kid seen in 3/4 view. Feet at (x,y). Unit height ≈ 300px × s × who.h. */
-export const BlockKid: React.FC<BlockKidProps> = ({ x, y, s = 1, who, face = "happy", flip, run, runK = 1, jump = 0, armUp = 0, point = 0, talk = 0, lean = 0, glitch = 0, hat = 0 }) => {
+export const BlockKid: React.FC<BlockKidProps> = ({ x, y, s = 1, who, face = "happy", flip, run, runK = 1, jump = 0, armUp = 0, point = 0, talk = 0, lean = 0, glitch = 0, hat = 0, back = false }) => {
   const c = COL[who];
   const k = s * c.h;
   const sw = run !== undefined ? Math.sin(run) * 55 * runK : 0;
@@ -181,6 +182,14 @@ export const BlockKid: React.FC<BlockKidProps> = ({ x, y, s = 1, who, face = "ha
             <rect x={-44} y={12} width={36} height={32} rx={6} />
             <rect x={8} y={12} width={36} height={32} rx={6} />
             <path d="M-8 26 h16" />
+          </g>
+        )}
+        {back && (
+          <g>
+            <rect x={-57} y={-12} width={114} height={108} rx={10} fill={c.hair} stroke="#1B1B2A" strokeWidth={5} />
+            {who === "joanna" && <rect x={-16} y={60} width={32} height={74} rx={10} fill={c.hair} stroke="#1B1B2A" strokeWidth={4} />}
+            {who === "joanna" && <rect x={-20} y={50} width={40} height={18} rx={5} fill="#FF6FA8" stroke="#1B1B2A" strokeWidth={3} />}
+            <rect x={-57} y={78} width={114} height={18} fill={c.skin} stroke="#1B1B2A" strokeWidth={4} />
           </g>
         )}
         {hat > 0 && (
