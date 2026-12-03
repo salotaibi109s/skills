@@ -4,3 +4,7 @@ episodes/**/*.mp4
 episodes/**/checks/
 episodes/**/preview/
 exports/
+references/
+pieces/*/renders/
+pieces/*/frames/
+pieces/*/index.html

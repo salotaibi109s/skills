@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أفضل ٥ إضافات لـ Claude Code</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a17; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  CLAUDE CODE: 5 PLUGINS — 9:16, 30fps, a catalogue: an intro wheel of five numbered badges, one station per plugin
+//  (badge + typewriter name + one animated proof), then the five again and the pinned-comment ending with the logo.
+//  The voice is the clock: every beat starts on its line (VOICE), big moments land on the words that name them.
+// =====================================================================
+const FPS = 30, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"IBM Plex Sans Arabic", sans-serif';
+const CX = 540;
+const onBeat = (t) => t;
+
+// ---- voice timing: VOICE (tools/voice.mjs) when the takes exist, else the estimated script times
+const EST = [['p0', 0.6, 7.4], ['p1', 7.8, 16.5], ['p2', 16.9, 24.8], ['p3', 25.2, 37.9], ['p4', 38.3, 51.6], ['p5', 52.0, 63.5], ['p6', 63.9, 70.0]];
+const SCRIPT_TEXT = {
+  p0: 'أفضل خمس إضافات لكلود كود على قيت هب الحين… تخلي كلود أقوى بكثير، وكلها ببلاش.',
+  p1: 'الأولى: «بوني تيل». تخلي كلود يكتب كود أقل بكثير… باختبارهم، تقريباً نص الكود، بدون ما يقل الأمان.',
+  p2: 'الثانية: «أنسلوب». تاخذ تطبيقك اللي شكله معمول بالذكاء الاصطناعي… وتخليه كأن مصمم حقيقي سواه.',
+  p3: 'الثالثة: «إليفانت قولدفش» من قيت هب قوقل نفسها. كلود يكتب الخطة أول، ومراجعين جدد يفحصونها قبل أي سطر كود… فالفكرة الضعيفة تنمسك قبل لا تصير أخطاء.',
+  p4: 'الرابعة: «إيجنت ريتش». تخلي كلود يقرا ويدوّر في كل مكان تقريباً: ريديت، وإكس، وانستقرام، ولينكد إن… بدون رسوم. بس يستخدم حساباتك، فخله على حساب احتياطي.',
+  p5: 'والأخيرة: «كلود كود سيت أب»، إضافة رسمية من أنثروبيك. تفحص مشروعك كامل، وتقترح لك أفضل الهوكس، والمهارات، والوكلاء، وسيرفرات إم سي بي.',
+  p6: 'روابطهم كلها حطيتها في التعليق المثبّت… وتابع دبّرها.',
+};
+const NORM = (s) => s.replace(/[ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^ء-يA-Za-z0-9]/g, '');
+const HAS_VOICE = typeof VOICE !== 'undefined';
+const LINES = HAS_VOICE
+  ? VOICE.lines.map((l) => ({ id: l.id, t0: l.t0, t1: l.t1, words: l.words.map((w) => ({ w: w.w.trim(), t0: w.t0, t1: w.t1 })) }))
+  : EST.map(([id, t0, t1]) => {
+      const ws = SCRIPT_TEXT[id].split(/\s+/).filter(Boolean), tot = ws.reduce((s, w) => s + w.length + 2, 0);
+      let t = t0; const words = ws.map((w) => { const d = (t1 - t0) * (w.length + 2) / tot; const o = { w, t0: t, t1: t + d * 0.9 }; t += d; return o; });
+      return { id, t0, t1, words };
+    });
+const LN = (id) => LINES.find((l) => l.id === id);
+// WD(id, word, n): when the n-th word of line id that contains `word` starts
+function WD(id, word, n = 0) {
+  const l = LN(id), m = NORM(word); let k = 0;
+  for (const w of l.words) if (NORM(w.w).includes(m)) { if (k === n) return w.t0; k++; }
+  throw new Error(`cue "${word}" not found in ${id}`);
+}
+const DURATION = HAS_VOICE ? VOICE.duration : 72.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const B0 = (i) => (i === 0 ? 0 : LINES[i].t0 - 0.25);          // a station starts just before its line
+const ERA_T = LINES.map((l, i) => [B0(i), i < LINES.length - 1 ? B0(i + 1) : DURATION]);
+const ERA_LIST = ERA_T.map(([a, b], i) => [a, b, () => SCENES[i]()]);
+const SHOTS = [
+  ['intro', 0, 'five numbered badges orbit the Claude burst; $0 free tag'],
+  ['ponytail', 1, 'a code card shrinks; their own benchmark bar: lines -54%; safety held'],
+  ['unslop', 2, 'a garish vibe-coded app is rolled over into a clean dashboard'],
+  ['egm', 3, 'the google repo; PLAN card, fresh fish reviewers circle lines, code waits locked, a net catches the weak idea'],
+  ['reach', 4, 'a robot arm reaches a search box, then Reddit, X, Instagram, LinkedIn; API fees: zero; spare account'],
+  ['setup', 5, 'official seal; a read-only scan of the project; four recommended cards tick'],
+  ['outro', 6, 'the five badges with links; pinned comment; Dabbirha logo'],
+].map(([key, era, title]) => [key, era, ERA_T[era][0], ERA_T[era][1], title]);
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, gridOffset: 0, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE, aspect: '9:16',
+  format: 'catalogue',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: ERA_T.slice(1).map(([a]) => a),
+  morphs: [],
+  cues: {},
+  acts: [
+    { name: '1 Hook', role: 'build', t0: 0, t1: ERA_T[1][0] },
+    { name: '2 The five', role: 'build', t0: ERA_T[1][0], t1: ERA_T[6][0] },
+    { name: '3 Ending', role: 'gift', t0: ERA_T[6][0], t1: DURATION },
+  ],
+  board: LINES.map((l, i) => ({ t: +(l.t0 + (l.t1 - l.t0) * 0.7).toFixed(2), title: SHOTS[i][0], sound: 'voice + soft pad', next: i < 6 ? SHOTS[i + 1][0] : 'end' })),
+  narration: LINES.map((l) => ({ id: l.id, t0: l.t0, t1: l.t1 })),
+};
+window.TIMELINE = TIMELINE;
