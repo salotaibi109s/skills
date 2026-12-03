@@ -1,0 +1,30 @@
+{
+  "voiceover": {
+    "provider": "ElevenLabs Text to Speech (with-timestamps)",
+    "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+    "voice_source": "explicit",
+    "model_id": "eleven_v4",
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1
+    },
+    "generated_at": "2026-12-03T06:23:01.450Z"
+  },
+  "sfx": [
+    {
+      "id": "rewind",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Quick tape rewind whoosh, cartoon flashback transition",
+      "seconds": 1.2
+    },
+    {
+      "id": "glitch",
+      "provider": "ElevenLabs Sound Effects",
+      "prompt": "Digital video game glitch distortion burst",
+      "seconds": 1.5
+    }
+  ]
+}

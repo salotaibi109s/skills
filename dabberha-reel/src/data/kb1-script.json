@@ -1,6 +1,6 @@
 {
   "audioDir": "kb1",
-  "totalFrames": 2100,
+  "totalFrames": 2190,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -277,6 +277,17 @@
       "tts": "فيـصـل!! ١٢٣٤؟!"
     }
   ],
-  "sfx": [],
+  "sfx": [
+    {
+      "id": "rewind",
+      "seconds": 1.2,
+      "prompt": "Quick tape rewind whoosh, cartoon flashback transition"
+    },
+    {
+      "id": "glitch",
+      "seconds": 1.5,
+      "prompt": "Digital video game glitch distortion burst"
+    }
+  ],
   "music": []
 }
