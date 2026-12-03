@@ -34,7 +34,7 @@ const SCENES = [
     ctx.restore();
     const tc = WD('p0', 'كود') - 0.3, kc = sp(tc);
     dcPill('Claude Code', 790, 300, 40, { dir: 'ltr', s: kc });
-    if (TT > tc) dcText('إضافات', 800, 410, 64, DC.ink, { alpha: clamp((TT - tc) / 0.2) });
+    if (TT > tc) dcText('إضافات', 800, 420, 84, DC.ink, { alpha: clamp((TT - tc) / 0.2) });
     const tg = WD('p0', 'هب') - 0.2;
     if (TT > tg) { const a = clamp((TT - tg) / 0.2); dcPill('▢  on GitHub', 800, 480, 30, { dir: 'ltr', bg: '#fff', fg: DC.ink, border: DC.line, s: a }); dcPill('● LIVE NOW', 800, 548, 22, { dir: 'ltr', bg: DC.tint, fg: DC.coral, shadow: false, s: a, font: DC_MONO }); }
     // the wheel
@@ -45,7 +45,7 @@ const SCENES = [
     dcIcon('claude', cx, cy, 200 * kb);
     KINDS.forEach((k, j) => { const a = -Math.PI / 2 + j / 5 * TAU + TT * 0.08; dcBadge(k, cx + Math.cos(a) * R, cy + Math.sin(a) * R, 78, { k: sp(tw + 0.1 + j * 0.1), n: j + 1 }); });
     const tb = WD('p0', 'اقوي') - 0.2;
-    if (TT > tb) dcPill('⬆ أقوى', 880, 640, 34, { bg: DC.coral, s: sp(tb) });
+    if (TT > tb) dcPill('⬆ أقوى', 880, 640, 42, { bg: DC.coral, s: sp(tb) });
     const tf = WD('p0', 'ببلاش') - 0.2, kf = sp(tf);
     if (kf > 0) { ctx.save(); ctx.translate(790, 1170); ctx.rotate(0.16); ctx.scale(kf, kf); ctx.shadowColor = 'rgba(217,119,87,0.35)'; ctx.shadowBlur = 30; dcRR(-90, -70, 180, 140, 26); ctx.fillStyle = DC.coral; ctx.fill(); ctx.shadowColor = 'transparent'; dcText('$0', 0, 10, 72, '#fff', { dir: 'ltr' }); dcText('FREE', 0, 52, 26, '#fff', { dir: 'ltr', font: DC_MONO }); ctx.restore(); }
     ctx.restore();
@@ -59,7 +59,7 @@ const SCENES = [
     const tb = WD('p1', 'باختبارهم') - 0.3, kb = sp(tb);
     if (kb > 0) {
       ctx.save(); ctx.translate(540, 1080); ctx.scale(kb, kb);
-      dcPill('⏱ باختبارهم', 0, -140, 32, {});
+      dcPill('⏱ باختبارهم', 0, -140, 40, {});
       dcText('LINES OF CODE', -300, -60, 26, DC.muted, { dir: 'ltr', align: 'left', font: DC_MONO, weight: 500 });
       const v = Math.round(lerp(100, 46, EZ.io(seg(TT, WD('p1', 'نص') - 0.2, WD('p1', 'نص') + 0.7))));
       ctx.fillStyle = DC.line; dcRR(-300, -30, 470, 56, 28); ctx.fill();
@@ -69,7 +69,7 @@ const SCENES = [
       ctx.restore();
     }
     const ts = WD('p1', 'الامان') - 0.2;
-    if (TT > ts) dcStamp('🛡 الأمان ثابت', 540, 1290, 44, -0.05, sp(ts), DC.ok);
+    if (TT > ts) dcStamp('🛡 الأمان ثابت', 540, 1290, 54, -0.05, sp(ts), DC.ok);
     ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
   },
   // 2 — Unslop: a garish app is rolled over into a clean dashboard
@@ -104,7 +104,7 @@ const SCENES = [
       ctx.restore();
     }
     const tp = WD('p2', 'مصمم') - 0.2;
-    if (TT > tp) dcText('كأن مصمم سوّاه ✦', 540, 1300, 56, DC.coral, { font: DC_SERIF, italic: true, weight: 600, alpha: clamp((TT - tp) / 0.25) });
+    if (TT > tp) dcText('كأن مصمم سوّاه ✦', 540, 1310, 70, DC.coral, { font: DC_SERIF, italic: true, weight: 600, alpha: clamp((TT - tp) / 0.25) });
     ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
   },
   // 3 — Elephant-Goldfish: the google repo, then PLAN; fresh fish reviewers mark lines; code waits; a net catches it
@@ -129,7 +129,7 @@ const SCENES = [
     // the goldfish: fresh reviewers who know nothing but the plan
     const tF = WD('p3', 'ومراجعين') - 0.3;
     [0, 1, 2].forEach((j) => { const k = sp(tF + j * 0.12); if (k <= 0) return; const fx = 900, fy = 560 + j * 200 + Math.sin(TT * 2 + j) * 8; ctx.save(); ctx.translate(fx, fy); ctx.scale(k, k); ctx.fillStyle = 'rgba(156,201,234,0.35)'; ctx.strokeStyle = '#9cc9ea'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 64, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.ellipse(Math.sin(TT * 3 + j) * 10, 0, 26, 15, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(22 + Math.sin(TT * 3 + j) * 10, 0); ctx.lineTo(42 + Math.sin(TT * 3 + j) * 10, -14); ctx.lineTo(42 + Math.sin(TT * 3 + j) * 10, 14); ctx.fill(); ctx.restore(); });
-    if (TT > tF) dcText('جُدد', 900, 470, 34, DC.coral, { font: DC_SERIF, italic: true, weight: 600, alpha: clamp((TT - tF) / 0.3) });
+    if (TT > tF) dcText('جُدد', 900, 470, 44, DC.coral, { font: DC_SERIF, italic: true, weight: 600, alpha: clamp((TT - tF) / 0.3) });
     const tL = WD('p3', 'سطر') - 0.3, kL = sp(tL);
     if (kL > 0) { ctx.save(); ctx.translate(640, 1180); ctx.scale(kL, kL); ctx.fillStyle = DC.ink; dcRR(-190, -48, 380, 96, 20); ctx.fill(); dcText('code: waiting', -40, 12, 30, '#edeae0', { dir: 'ltr', font: DC_MONO, weight: 500 }); dcIcon('lock', 130, 0, 70); ctx.restore(); }
     const tN = WD('p3', 'تنمسك') - 0.3, kN = sp(tN);
@@ -159,9 +159,9 @@ const SCENES = [
       ctx.save(); ctx.translate(px, py); ctx.scale(k, k); dcCard(-105, -52, 210, 104, { r: 22 }); dcText(n, 0, 12, n.length > 6 ? 30 : 38, DC.ink, { dir: 'ltr' }); ctx.restore();
     });
     const tF = WD('p4', 'رسوم') - 0.3, kF = sp(tF);
-    if (kF > 0) { ctx.save(); ctx.translate(780, 880); ctx.rotate(-0.06); ctx.scale(kF, kF); dcCard(-150, -110, 300, 220); ctx.setLineDash([10, 8]); ctx.strokeStyle = DC.line; ctx.lineWidth = 3; dcRR(-140, -100, 280, 200, 18); ctx.stroke(); ctx.setLineDash([]); dcText('RECEIPT', 0, -55, 22, DC.muted, { dir: 'ltr', font: DC_MONO, weight: 500 }); dcText('رسوم API', 0, -10, 34, DC.ink); dcStamp('صفر', 0, 55, 50, -0.15, sp(tF + 0.25)); ctx.restore(); }
+    if (kF > 0) { ctx.save(); ctx.translate(780, 880); ctx.rotate(-0.06); ctx.scale(kF, kF); dcCard(-150, -110, 300, 220); ctx.setLineDash([10, 8]); ctx.strokeStyle = DC.line; ctx.lineWidth = 3; dcRR(-140, -100, 280, 200, 18); ctx.stroke(); ctx.setLineDash([]); dcText('RECEIPT', 0, -55, 22, DC.muted, { dir: 'ltr', font: DC_MONO, weight: 500 }); dcText('رسوم API', 0, -10, 40, DC.ink); dcStamp('صفر', 0, 55, 50, -0.15, sp(tF + 0.25)); ctx.restore(); }
     const tA = WD('p4', 'احتياطي') - 0.4;
-    if (TT > tA) dcPill('👤 حساب احتياطي، مو حسابك الأساسي', 540, 1300, 36, { bg: DC.coral, s: sp(tA), rot: -0.02 });
+    if (TT > tA) dcPill('👤 حساب احتياطي، مو حسابك الأساسي', 540, 1300, 42, { bg: DC.coral, s: sp(tA), rot: -0.02 });
     ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
   },
   // 5 — claude-code-setup: official seal; a read-only scan; four recommended cards tick
@@ -209,11 +209,11 @@ const SCENES = [
       if (kc > 0) {
         ctx.save(); ctx.translate(540, 860); ctx.scale(kc, kc);
         dcCard(-400, -190, 800, 380);
-        dcText('التعليقات', 340, -120, 38, DC.ink, { align: 'right' });
+        dcText('التعليقات', 340, -120, 46, DC.ink, { align: 'right' });
         ctx.fillStyle = DC.tint; dcRR(-360, -70, 720, 170, 24); ctx.fill();
         ctx.save(); ctx.beginPath(); ctx.arc(290, 15, 46, 0, TAU); ctx.clip(); drawAsset('avatar.png', 244, -31, 92, 92, { fit: 'cover' }); ctx.restore();
-        dcText('dabbirha2 · 📌 مثبّت', 220, -5, 32, DC.ink, { align: 'right' });
-        dcText('روابط الإضافات الخمس 👇', 220, 50, 32, DC.ink2, { align: 'right', weight: 600 });
+        dcText('dabbirha2 · 📌 مثبّت', 220, -5, 36, DC.ink, { align: 'right' });
+        dcText('روابط الإضافات الخمس 👇', 220, 55, 38, DC.ink2, { align: 'right', weight: 600 });
         ctx.restore();
       }
       ctx.restore();

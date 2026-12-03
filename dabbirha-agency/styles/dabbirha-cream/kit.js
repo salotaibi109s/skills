@@ -10,8 +10,8 @@ const DC = {
   coral: '#d97757', coralD: '#c4664a', tint: '#f6ebe7', tint2: '#f5ece9', card: '#ffffff', line: '#ebe5dc',
   ok: '#3e9b6e', gold: '#e8b23a', grey: '#b9b3ab', grey2: '#d7cfc5',
 };
-const DC_SANS = '"IBM Plex Sans Arabic", "IBM Plex Sans", "Noto Naskh Arabic", "DejaVu Sans", sans-serif';
-const DC_SERIF = '"Noto Naskh Arabic", "DejaVu Serif", serif';
+const DC_SANS = '"Cairo", "IBM Plex Sans Arabic", "IBM Plex Sans", "DejaVu Sans", sans-serif';
+const DC_SERIF = DC_SANS;   // Arabic has no true italic: accents are weight + colour, not a slanted serif
 const DC_MONO = '"IBM Plex Mono", "DejaVu Sans Mono", monospace';
 
 // ---------------------------------------------------------------- ground
@@ -50,12 +50,12 @@ function dcBars(x, y, w, n, o = {}) {   // text lines on a card: ink, grey and o
 }
 function dcText(str, x, y, size, color, o = {}) {
   ctx.save();
-  ctx.font = `${o.italic ? 'italic ' : ''}${o.weight ?? 700} ${size}px ${o.font ?? DC_SANS}`;
+  ctx.font = `${o.italic && o.dir === 'ltr' ? 'italic ' : ''}${o.weight ?? 700} ${size}px ${o.font ?? DC_SANS}`;
   ctx.direction = o.dir ?? 'rtl'; ctx.textAlign = o.align ?? 'center'; ctx.textBaseline = o.base ?? 'alphabetic';
   ctx.fillStyle = color; if (o.alpha != null) ctx.globalAlpha = o.alpha;
   ctx.fillText(str, x, y); const w = ctx.measureText(str).width; ctx.restore(); return w;
 }
-function dcW(str, size, o = {}) { ctx.save(); ctx.font = `${o.italic ? 'italic ' : ''}${o.weight ?? 700} ${size}px ${o.font ?? DC_SANS}`; ctx.direction = o.dir ?? 'rtl'; const w = ctx.measureText(str).width; ctx.restore(); return w; }
+function dcW(str, size, o = {}) { ctx.save(); ctx.font = `${o.italic && o.dir === 'ltr' ? 'italic ' : ''}${o.weight ?? 700} ${size}px ${o.font ?? DC_SANS}`; ctx.direction = o.dir ?? 'rtl'; const w = ctx.measureText(str).width; ctx.restore(); return w; }
 function dcPill(str, x, y, size, o = {}) {   // centred pill
   const pad = size * 0.7, w = dcW(str, size, o) + pad * 2, h = size * 1.7;
   ctx.save(); ctx.translate(x, y); ctx.scale(o.s ?? 1, o.s ?? 1); if (o.rot) ctx.rotate(o.rot);
@@ -143,7 +143,7 @@ function dcBadge(kind, x, y, r, o = {}) {
 // a typewriter title (latin name, LTR) with a coral caret, and a small coral ordinal label above it
 function dcTitle(label, name, x, y, size, t0, o = {}) {
   const n = Math.floor(clamp((TT - t0) / (o.dur ?? Math.max(0.4, name.length * 0.045))) * name.length);
-  dcText(label, x, y - size * 1.05, size * 0.42, DC.coral, { dir: 'rtl', align: 'left', weight: 700 });
+  dcText(label, x, y - size * 1.0, size * 0.55, DC.coral, { dir: 'rtl', align: 'left', weight: 800 });
   const shown = name.slice(0, n);
   const w = dcText(shown, x, y, size, DC.ink, { dir: 'ltr', align: 'left', weight: 700 });
   if (Math.floor(TT * 2.5) % 2 === 0 || n < name.length) { ctx.fillStyle = DC.coral; ctx.fillRect(x + w + 6, y - size * 0.8, 5, size * 0.95); }
@@ -161,8 +161,8 @@ function dcCaptions(words, accent, y) {
     if (g.length) groups.push(g);
     const grp = groups.find((G) => G.includes(i)); const last = words[grp[grp.length - 1]];
     if (TT > last.t1 + 0.6) return;
-    const size = 70, gap = 18;
-    const parts = grp.map((k) => { const w = words[k], acc = accent(w.w); const o = acc ? { font: DC_SERIF, italic: true, weight: 600 } : { weight: 600 }; return { k, w, acc, o, width: dcW(w.w, size, o) }; });
+    const size = 86, gap = 20;
+    const parts = grp.map((k) => { const w = words[k], acc = accent(w.w); const o = acc ? { weight: 900 } : { weight: 800 }; return { k, w, acc, o, width: dcW(w.w, size, o) }; });
     const total = parts.reduce((s, p) => s + p.width, 0) + gap * (parts.length - 1);
     let x = CX + total / 2;   // RTL: start at the right
     parts.forEach((p) => {
