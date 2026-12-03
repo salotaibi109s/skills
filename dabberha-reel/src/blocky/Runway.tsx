@@ -29,19 +29,23 @@ const darken = (hex: string, k: number) => {
 export const keyAt = (row: number, col: number) => ({ x: (col - 2) * 1.12, y: row * 1.12 });
 
 /** The keyboard track from row r0 to r1 (5 keys wide). `pressed(row,col)` → 0..1. */
-export const Runway: React.FC<{ c: Camera; r0: number; r1: number; pressed?: (r: number, col: number) => number }> = ({ c, r0, r1, pressed = () => 0 }) => {
+export const Runway: React.FC<{ c: Camera; r0: number; r1: number; pressed?: (r: number, col: number) => number; hole?: (r: number, col: number) => boolean; fallen?: (r: number, col: number) => number; f?: number }> = ({ c, r0, r1, pressed = () => 0, hole = () => false, fallen = () => 0, f = 0 }) => {
   const out: React.ReactNode[] = [];
   const W = 0.47;
   // base slab
   const base = pp([proj(c, -3, Math.max(r0 - 1, c.y + 0.3), 0), proj(c, 3, Math.max(r0 - 1, c.y + 0.3), 0), proj(c, 3, r1 * 1.12 + 1, 0), proj(c, -3, r1 * 1.12 + 1, 0)]);
-  if (base) out.push(<polygon key="base" points={base} fill="#2E3350" />);
+  if (base) out.push(<polygon key="base" points={base} fill="#FF5A1F" />);
+  if (base) out.push(<polygon key="base2" points={base} fill="#FFC43D" opacity={0.25 + 0.15 * Math.sin(f / 4)} />);
   for (let r = r1; r >= r0; r--) {
     const order = [0, 4, 1, 3, 2];
     for (const col of order) {
       const { x, y } = keyAt(r, col);
       if (y - c.y < 0.6) continue;
+      if (hole(r, col)) continue;
+      const fl = fallen(r, col);
+      if (fl >= 1) continue;
       const pr = pressed(r, col);
-      const h = 0.42 - pr * 0.22;
+      const h = 0.42 - pr * 0.22 - fl * 3;
       const color = pr > 0 ? "#FFE14D" : COLS[col];
       const top = pp([proj(c, x - W, y - W, h), proj(c, x + W, y - W, h), proj(c, x + W, y + W, h), proj(c, x - W, y + W, h)]);
       const front = pp([proj(c, x - W, y - W, 0), proj(c, x + W, y - W, 0), proj(c, x + W, y - W, h), proj(c, x - W, y - W, h)]);

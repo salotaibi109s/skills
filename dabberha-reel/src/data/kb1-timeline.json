@@ -1,0 +1,712 @@
+{
+  "fps": 30,
+  "durationInFrames": 2100,
+  "estimated": true,
+  "audio": {
+    "vo": false,
+    "sfx": true,
+    "music": true
+  },
+  "scenes": [
+    {
+      "id": "W01-G",
+      "from": 0,
+      "durationInFrames": 152,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 137,
+      "words": [
+        {
+          "text": "يلا",
+          "raw": "يلا!",
+          "start": 18,
+          "end": 27
+        },
+        {
+          "text": "اكتب",
+          "raw": "اكتب",
+          "start": 39,
+          "end": 50
+        },
+        {
+          "text": "كلمة",
+          "raw": "كلمة",
+          "start": 51,
+          "end": 62
+        },
+        {
+          "text": "السر",
+          "raw": "السر",
+          "start": 64,
+          "end": 75
+        },
+        {
+          "text": "بالجري",
+          "raw": "بالجري…",
+          "start": 77,
+          "end": 92
+        },
+        {
+          "text": "وكل",
+          "raw": "وكل",
+          "start": 106,
+          "end": 115
+        },
+        {
+          "text": "الجواهر",
+          "raw": "الجواهر",
+          "start": 117,
+          "end": 134
+        },
+        {
+          "text": "لك",
+          "raw": "لك!",
+          "start": 136,
+          "end": 143
+        }
+      ]
+    },
+    {
+      "id": "W02-F",
+      "from": 152,
+      "durationInFrames": 84,
+      "transitionFrames": 0,
+      "voFrom": 9,
+      "voDurationInFrames": 50,
+      "words": [
+        {
+          "text": "ثلاث",
+          "raw": "ثلاث",
+          "start": 9,
+          "end": 20
+        },
+        {
+          "text": "حروف",
+          "raw": "حروف",
+          "start": 22,
+          "end": 33
+        },
+        {
+          "text": "وخلصت",
+          "raw": "وخلصت!",
+          "start": 35,
+          "end": 48
+        }
+      ]
+    },
+    {
+      "id": "W03-F",
+      "from": 236,
+      "durationInFrames": 114,
+      "transitionFrames": 0,
+      "voFrom": 42,
+      "voDurationInFrames": 75,
+      "words": [
+        {
+          "text": "وااو",
+          "raw": "وااو!",
+          "start": 42,
+          "end": 53
+        },
+        {
+          "text": "دخلت",
+          "raw": "دخلت",
+          "start": 64,
+          "end": 75
+        },
+        {
+          "text": "داخل",
+          "raw": "داخل",
+          "start": 77,
+          "end": 88
+        },
+        {
+          "text": "اللعبة",
+          "raw": "اللعبة؟!",
+          "start": 90,
+          "end": 105
+        }
+      ]
+    },
+    {
+      "id": "W04-J",
+      "from": 350,
+      "durationInFrames": 99,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 84,
+      "words": [
+        {
+          "text": "فيصل",
+          "raw": "فيصل؟!",
+          "start": 18,
+          "end": 29
+        },
+        {
+          "text": "استنى",
+          "raw": "استنى…",
+          "start": 40,
+          "end": 53
+        },
+        {
+          "text": "أنا",
+          "raw": "أنا",
+          "start": 68,
+          "end": 77
+        },
+        {
+          "text": "جاية",
+          "raw": "جاية!",
+          "start": 79,
+          "end": 90
+        }
+      ]
+    },
+    {
+      "id": "W05-J",
+      "from": 449,
+      "durationInFrames": 120,
+      "transitionFrames": 0,
+      "voFrom": 30,
+      "voDurationInFrames": 91,
+      "words": [
+        {
+          "text": "لازم",
+          "raw": "لازم",
+          "start": 30,
+          "end": 41
+        },
+        {
+          "text": "ألحقه",
+          "raw": "ألحقه",
+          "start": 43,
+          "end": 56
+        },
+        {
+          "text": "قبل",
+          "raw": "قبل",
+          "start": 58,
+          "end": 67
+        },
+        {
+          "text": "لا",
+          "raw": "لا",
+          "start": 69,
+          "end": 76
+        },
+        {
+          "text": "يسوي",
+          "raw": "يسوي",
+          "start": 78,
+          "end": 89
+        },
+        {
+          "text": "شي",
+          "raw": "شي",
+          "start": 90,
+          "end": 98
+        },
+        {
+          "text": "غلط",
+          "raw": "غلط!",
+          "start": 100,
+          "end": 109
+        }
+      ]
+    },
+    {
+      "id": "W06-G",
+      "from": 569,
+      "durationInFrames": 84,
+      "transitionFrames": 0,
+      "voFrom": 15,
+      "voDurationInFrames": 67,
+      "words": [
+        {
+          "text": "حرف",
+          "raw": "حرف",
+          "start": 15,
+          "end": 24
+        },
+        {
+          "text": "واحد",
+          "raw": "واحد",
+          "start": 26,
+          "end": 37
+        },
+        {
+          "text": "بس",
+          "raw": "بس…",
+          "start": 39,
+          "end": 46
+        },
+        {
+          "text": "يلا",
+          "raw": "يلا!",
+          "start": 61,
+          "end": 70
+        }
+      ]
+    },
+    {
+      "id": "W07-J",
+      "from": 653,
+      "durationInFrames": 90,
+      "transitionFrames": 0,
+      "voFrom": 30,
+      "voDurationInFrames": 23,
+      "words": [
+        {
+          "text": "وقّف",
+          "raw": "وقّف!!",
+          "start": 30,
+          "end": 41
+        }
+      ]
+    },
+    {
+      "id": "W08-J",
+      "from": 743,
+      "durationInFrames": 152,
+      "transitionFrames": 0,
+      "voFrom": 12,
+      "voDurationInFrames": 142,
+      "words": [
+        {
+          "text": "كلمة",
+          "raw": "كلمة",
+          "start": 12,
+          "end": 23
+        },
+        {
+          "text": "السر",
+          "raw": "السر",
+          "start": 25,
+          "end": 36
+        },
+        {
+          "text": "مثل",
+          "raw": "مثل",
+          "start": 38,
+          "end": 47
+        },
+        {
+          "text": "مفتاح",
+          "raw": "مفتاح",
+          "start": 49,
+          "end": 62
+        },
+        {
+          "text": "البيت",
+          "raw": "البيت…",
+          "start": 63,
+          "end": 76
+        },
+        {
+          "text": "ما",
+          "raw": "ما",
+          "start": 91,
+          "end": 98
+        },
+        {
+          "text": "نعطيها",
+          "raw": "نعطيها",
+          "start": 100,
+          "end": 115
+        },
+        {
+          "text": "لأحد",
+          "raw": "لأحد",
+          "start": 116,
+          "end": 127
+        },
+        {
+          "text": "أبداً",
+          "raw": "أبداً!",
+          "start": 129,
+          "end": 142
+        }
+      ]
+    },
+    {
+      "id": "W09-F",
+      "from": 895,
+      "durationInFrames": 92,
+      "transitionFrames": 0,
+      "voFrom": 36,
+      "voDurationInFrames": 58,
+      "words": [
+        {
+          "text": "قبعتي",
+          "raw": "قبعتي!!",
+          "start": 36,
+          "end": 49
+        },
+        {
+          "text": "وين",
+          "raw": "وين",
+          "start": 60,
+          "end": 69
+        },
+        {
+          "text": "راحت",
+          "raw": "راحت؟!",
+          "start": 71,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "id": "W10-J",
+      "from": 987,
+      "durationInFrames": 138,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 67,
+      "words": [
+        {
+          "text": "اركض",
+          "raw": "اركض!",
+          "start": 18,
+          "end": 29
+        },
+        {
+          "text": "لا",
+          "raw": "لا",
+          "start": 40,
+          "end": 48
+        },
+        {
+          "text": "تطالع",
+          "raw": "تطالع",
+          "start": 50,
+          "end": 62
+        },
+        {
+          "text": "ورا",
+          "raw": "ورا!",
+          "start": 64,
+          "end": 73
+        }
+      ]
+    },
+    {
+      "id": "W11-F",
+      "from": 1125,
+      "durationInFrames": 102,
+      "transitionFrames": 0,
+      "voFrom": 36,
+      "voDurationInFrames": 50,
+      "words": [
+        {
+          "text": "حظر",
+          "raw": "حظر…",
+          "start": 36,
+          "end": 45
+        },
+        {
+          "text": "وإبلاغ",
+          "raw": "وإبلاغ!",
+          "start": 60,
+          "end": 74
+        }
+      ]
+    },
+    {
+      "id": "W12-J",
+      "from": 1227,
+      "durationInFrames": 109,
+      "transitionFrames": 0,
+      "voFrom": 42,
+      "voDurationInFrames": 69,
+      "words": [
+        {
+          "text": "شفت",
+          "raw": "شفت؟",
+          "start": 42,
+          "end": 51
+        },
+        {
+          "text": "الحظر",
+          "raw": "الحظر",
+          "start": 63,
+          "end": 75
+        },
+        {
+          "text": "أقوى",
+          "raw": "أقوى",
+          "start": 77,
+          "end": 88
+        },
+        {
+          "text": "منه",
+          "raw": "منه!",
+          "start": 90,
+          "end": 99
+        }
+      ]
+    },
+    {
+      "id": "W13-D",
+      "from": 1336,
+      "durationInFrames": 124,
+      "transitionFrames": 0,
+      "voFrom": 30,
+      "voDurationInFrames": 97,
+      "words": [
+        {
+          "text": "أحسنت",
+          "raw": "أحسنت",
+          "start": 30,
+          "end": 43
+        },
+        {
+          "text": "إنك",
+          "raw": "إنك",
+          "start": 45,
+          "end": 54
+        },
+        {
+          "text": "قلت",
+          "raw": "قلت",
+          "start": 56,
+          "end": 65
+        },
+        {
+          "text": "لي",
+          "raw": "لي.",
+          "start": 67,
+          "end": 74
+        },
+        {
+          "text": "هذا",
+          "raw": "هذا",
+          "start": 85,
+          "end": 95
+        },
+        {
+          "text": "أهم",
+          "raw": "أهم",
+          "start": 96,
+          "end": 106
+        },
+        {
+          "text": "شي",
+          "raw": "شي.",
+          "start": 107,
+          "end": 115
+        }
+      ]
+    },
+    {
+      "id": "W14-J",
+      "from": 1460,
+      "durationInFrames": 201,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 186,
+      "words": [
+        {
+          "text": "لا",
+          "raw": "لا",
+          "start": 18,
+          "end": 25
+        },
+        {
+          "text": "تعطي",
+          "raw": "تعطي",
+          "start": 27,
+          "end": 38
+        },
+        {
+          "text": "كلمة",
+          "raw": "كلمة",
+          "start": 40,
+          "end": 51
+        },
+        {
+          "text": "السر",
+          "raw": "السر…",
+          "start": 53,
+          "end": 64
+        },
+        {
+          "text": "مجاني",
+          "raw": "مجاني",
+          "start": 78,
+          "end": 91
+        },
+        {
+          "text": "بزيادة",
+          "raw": "بزيادة",
+          "start": 93,
+          "end": 108
+        },
+        {
+          "text": "يعني",
+          "raw": "يعني",
+          "start": 110,
+          "end": 121
+        },
+        {
+          "text": "فخ",
+          "raw": "فخ…",
+          "start": 122,
+          "end": 130
+        },
+        {
+          "text": "اضغط",
+          "raw": "اضغط",
+          "start": 144,
+          "end": 155
+        },
+        {
+          "text": "حظر",
+          "raw": "حظر",
+          "start": 157,
+          "end": 166
+        },
+        {
+          "text": "وقل",
+          "raw": "وقل",
+          "start": 168,
+          "end": 177
+        },
+        {
+          "text": "لأهلك",
+          "raw": "لأهلك!",
+          "start": 179,
+          "end": 192
+        }
+      ]
+    },
+    {
+      "id": "W15-D",
+      "from": 1661,
+      "durationInFrames": 91,
+      "transitionFrames": 0,
+      "voFrom": 18,
+      "voDurationInFrames": 75,
+      "words": [
+        {
+          "text": "يلا",
+          "raw": "يلا،",
+          "start": 18,
+          "end": 27
+        },
+        {
+          "text": "اختر",
+          "raw": "اختر",
+          "start": 34,
+          "end": 45
+        },
+        {
+          "text": "كلمة",
+          "raw": "كلمة",
+          "start": 47,
+          "end": 58
+        },
+        {
+          "text": "سر",
+          "raw": "سر",
+          "start": 59,
+          "end": 67
+        },
+        {
+          "text": "جديدة",
+          "raw": "جديدة.",
+          "start": 69,
+          "end": 81
+        }
+      ]
+    },
+    {
+      "id": "W16-J",
+      "from": 1752,
+      "durationInFrames": 348,
+      "transitionFrames": 0,
+      "voFrom": 48,
+      "voDurationInFrames": 49,
+      "words": [
+        {
+          "text": "فيـصـل",
+          "raw": "فيـصـل!!",
+          "start": 48,
+          "end": 63
+        },
+        {
+          "text": "١٢٣٤",
+          "raw": "١٢٣٤؟!",
+          "start": 74,
+          "end": 85
+        }
+      ]
+    }
+  ],
+  "voiceWindows": [
+    [
+      18,
+      143
+    ],
+    [
+      161,
+      200
+    ],
+    [
+      278,
+      341
+    ],
+    [
+      368,
+      440
+    ],
+    [
+      479,
+      558
+    ],
+    [
+      584,
+      639
+    ],
+    [
+      683,
+      694
+    ],
+    [
+      755,
+      885
+    ],
+    [
+      931,
+      977
+    ],
+    [
+      1005,
+      1060
+    ],
+    [
+      1161,
+      1199
+    ],
+    [
+      1269,
+      1326
+    ],
+    [
+      1366,
+      1451
+    ],
+    [
+      1478,
+      1652
+    ],
+    [
+      1679,
+      1742
+    ],
+    [
+      1800,
+      1837
+    ]
+  ]
+}

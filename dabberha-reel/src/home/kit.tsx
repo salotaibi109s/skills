@@ -73,6 +73,8 @@ export const HOME_GAINS: Record<string, number> = {
   magic: db(-10),
   waterfall: db(-13),
   book: db(-8),
+  rewind: db(-10),
+  glitch: db(-10),
 };
 
 /** Per-episode helpers: timing, lip sync and the cast bound to this episode's voices. */
