@@ -49,7 +49,7 @@ const SCENES = [
     const tf = WD('p0', 'ببلاش') - 0.2, kf = sp(tf);
     if (kf > 0) { ctx.save(); ctx.translate(790, 1170); ctx.rotate(0.16); ctx.scale(kf, kf); ctx.shadowColor = 'rgba(217,119,87,0.35)'; ctx.shadowBlur = 30; dcRR(-90, -70, 180, 140, 26); ctx.fillStyle = DC.coral; ctx.fill(); ctx.shadowColor = 'transparent'; dcText('$0', 0, 10, 72, '#fff', { dir: 'ltr' }); dcText('FREE', 0, 52, 26, '#fff', { dir: 'ltr', font: DC_MONO }); ctx.restore(); }
     ctx.restore();
-    dcCaptions(CAP_WORDS, ACCENT, 1500);
+    dcCaptions(CAP_WORDS, ACCENT, 1445);
   },
   // 1 — Ponytail: a code card shrinks; "their own benchmark" bar to -54%; safety held
   () => {
@@ -70,7 +70,7 @@ const SCENES = [
     }
     const ts = WD('p1', 'الامان') - 0.2;
     if (TT > ts) dcStamp('🛡 الأمان ثابت', 540, 1290, 54, -0.05, sp(ts), DC.ok);
-    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
+    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1445);
   },
   // 2 — Unslop: a garish app is rolled over into a clean dashboard
   () => {
@@ -105,7 +105,7 @@ const SCENES = [
     }
     const tp = WD('p2', 'مصمم') - 0.2;
     if (TT > tp) dcText('كأن مصمم سوّاه ✦', 540, 1310, 70, DC.coral, { font: DC_SERIF, italic: true, weight: 600, alpha: clamp((TT - tp) / 0.25) });
-    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
+    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1445);
   },
   // 3 — Elephant-Goldfish: the google repo, then PLAN; fresh fish reviewers mark lines; code waits; a net catches it
   () => {
@@ -134,7 +134,7 @@ const SCENES = [
     if (kL > 0) { ctx.save(); ctx.translate(640, 1180); ctx.scale(kL, kL); ctx.fillStyle = DC.ink; dcRR(-190, -48, 380, 96, 20); ctx.fill(); dcText('code: waiting', -40, 12, 30, '#edeae0', { dir: 'ltr', font: DC_MONO, weight: 500 }); dcIcon('lock', 130, 0, 70); ctx.restore(); }
     const tN = WD('p3', 'تنمسك') - 0.3, kN = sp(tN);
     if (kN > 0) { ctx.save(); ctx.translate(700, 860); ctx.rotate(-0.4 + (1 - kN) * 0.8); ctx.scale(kN, kN); ctx.strokeStyle = DC.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 80, 0, TAU); ctx.stroke(); ctx.lineWidth = 2; for (let q = -3; q <= 3; q++) { ctx.beginPath(); ctx.moveTo(q * 22, -76); ctx.lineTo(q * 22, 76); ctx.moveTo(-76, q * 22); ctx.lineTo(76, q * 22); ctx.stroke(); } ctx.strokeStyle = '#8b5a2b'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(56, 56); ctx.lineTo(190, 190); ctx.stroke(); ctx.restore(); }
-    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
+    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1445);
   },
   // 4 — Agent Reach: a robot's arm reaches a search box, then the sites; API fees: zero; a spare account
   () => {
@@ -162,7 +162,7 @@ const SCENES = [
     if (kF > 0) { ctx.save(); ctx.translate(780, 880); ctx.rotate(-0.06); ctx.scale(kF, kF); dcCard(-150, -110, 300, 220); ctx.setLineDash([10, 8]); ctx.strokeStyle = DC.line; ctx.lineWidth = 3; dcRR(-140, -100, 280, 200, 18); ctx.stroke(); ctx.setLineDash([]); dcText('RECEIPT', 0, -55, 22, DC.muted, { dir: 'ltr', font: DC_MONO, weight: 500 }); dcText('رسوم API', 0, -10, 40, DC.ink); dcStamp('صفر', 0, 55, 50, -0.15, sp(tF + 0.25)); ctx.restore(); }
     const tA = WD('p4', 'احتياطي') - 0.4;
     if (TT > tA) dcPill('👤 حساب احتياطي، مو حسابك الأساسي', 540, 1300, 42, { bg: DC.coral, s: sp(tA), rot: -0.02 });
-    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
+    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1445);
   },
   // 5 — claude-code-setup: official seal; a read-only scan; four recommended cards tick
   () => {
@@ -195,7 +195,7 @@ const SCENES = [
       dcCheck(80, -80, 22, sp(t + 0.2));
       ctx.restore();
     });
-    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1500);
+    ctx.restore(); dcCaptions(CAP_WORDS, ACCENT, 1445);
   },
   // 6 — ending: the five with links, the pinned comment, then the Dabbirha logo (drawn: the brand mark, no image files)
   () => {
@@ -225,6 +225,6 @@ const SCENES = [
       drawAsset('logo.png', -260, -260, 520, 520, { fit: 'contain' }); ctx.restore();
       dcPill('+ تابع دبّرها', 540, 1110, 56, { bg: DC.coral, s: springMove(tEnd + 0.15, 0, 1, SPRING.playful) });
     }
-    dcCaptions(CAP_WORDS, ACCENT, 1500);
+    dcCaptions(CAP_WORDS, ACCENT, 1445);
   },
 ];

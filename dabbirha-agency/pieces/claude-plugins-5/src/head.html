@@ -81,6 +81,6 @@ const TIMELINE = {
     { name: '3 Ending', role: 'gift', t0: ERA_T[6][0], t1: DURATION },
   ],
   board: LINES.map((l, i) => ({ t: +(l.t0 + (l.t1 - l.t0) * 0.7).toFixed(2), title: SHOTS[i][0], sound: 'voice + soft pad', next: i < 6 ? SHOTS[i + 1][0] : 'end' })),
-  narration: LINES.map((l) => ({ id: l.id, t0: l.t0, t1: l.t1 })),
+  narration: LINES.map((l) => ({ id: l.id, text: SCRIPT_TEXT[l.id], t0: l.t0, t1: l.t1 })),
 };
 window.TIMELINE = TIMELINE;
