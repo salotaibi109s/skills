@@ -268,15 +268,43 @@ const Line2: React.FC<{ f: number; t: number; children: React.ReactNode; style?:
   const p = pop(f, t, 30, 220, 13);
   return f >= t - 1 ? <div dir="rtl" style={{ opacity: Math.min(1, p * 1.5), translate: `${(1 - p) * 30}px 0px`, fontFamily: SANS, fontSize: 34, lineHeight: 1.6, color: D.ink, ...style }}>{children}</div> : null;
 };
-const Bag: React.FC<{ size?: number }> = ({ size = 260 }) => (
-  <svg width={size} height={size * 1.2} viewBox="0 0 100 120">
-    <path d="M18 20 L82 20 L88 112 L12 112 Z" fill="#8B5A2B" stroke="#F5F3EE" strokeWidth="2" />
-    <path d="M18 20 L30 6 L70 6 L82 20" fill="#6E4520" stroke="#F5F3EE" strokeWidth="2" />
-    <rect x="26" y="46" width="48" height="40" rx="6" fill="#F5F3EE" />
-    <text x="50" y="64" textAnchor="middle" fontSize="11" fontWeight="700" fill="#141413" fontFamily="sans-serif">ETHIOPIA</text>
-    <text x="50" y="79" textAnchor="middle" fontSize="9" fill="#141413" fontFamily="sans-serif">250g</text>
-  </svg>
+/** The product: a real-looking photo of the bag, with a slow Ken Burns, a light sweep and a soft halo. */
+const Bag: React.FC<{ size?: number }> = ({ size = 260 }) => {
+  const f = useCurrentFrame();
+  const w = size, h = size * 1.24;
+  const sweep = ((f % 120) / 120) * 1.8 - 0.4;
+  return (
+    <div style={{ position: "relative", width: w, height: h, borderRadius: 26, overflow: "hidden", boxShadow: "0 40px 90px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.08)" }}>
+      <Img src={staticFile("sellers/bag-clean.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", scale: String(1.06 + 0.04 * Math.sin(f / 50)), translate: `${Math.sin(f / 70) * 6}px ${Math.cos(f / 60) * 5}px` }} />
+      <div style={{ position: "absolute", top: -40, bottom: -40, left: `${sweep * 100}%`, width: w * 0.25, background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.22), rgba(255,255,255,0))", rotate: "16deg" }} />
+    </div>
+  );
+};
+/** Roasted beans drifting through the frame. */
+const Beans: React.FC<{ f: number; n?: number }> = ({ f, n = 14 }) => (
+  <>
+    {Array.from({ length: n }).map((_, k) => {
+      const x = random(`bx${k}`) * 1080, sp = 0.6 + random(`bs${k}`) * 1.4;
+      const y = ((f * sp + random(`by${k}`) * 2100) % 2100) - 120;
+      const r = 16 + random(`br${k}`) * 16;
+      return (
+        <div key={k} style={{ position: "absolute", left: x, top: y, width: r * 1.4, height: r, borderRadius: "50%", background: "radial-gradient(circle at 35% 35%, #8a5a33, #3b2412)", rotate: `${f * (k % 2 ? 1 : -1) + k * 40}deg`, opacity: 0.55, boxShadow: "inset -3px 0 0 rgba(0,0,0,0.35)" }}>
+          <div style={{ position: "absolute", left: "48%", top: "12%", bottom: "12%", width: 2, background: "rgba(20,10,5,0.7)", borderRadius: 2 }} />
+        </div>
+      );
+    })}
+  </>
 );
+/** A big number or word that slams in and settles. */
+const Slam: React.FC<{ f: number; t: number; text: string; acc: string; top: number; size?: number }> = ({ f, t, text, acc, top, size = 120 }) => {
+  if (f < t) return null;
+  const p = spring({ frame: f - t, fps: 30, config: { damping: 11, stiffness: 180, mass: 0.7 } });
+  return (
+    <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: size, color: acc, scale: String(2.4 - 1.4 * p), opacity: Math.min(1, p * 1.6), textShadow: `0 0 80px ${acc}aa`, direction: "rtl" }}>{text}</div>
+    </div>
+  );
+};
 const Price: React.FC<{ v: string; acc: string; p: number; style?: React.CSSProperties }> = ({ v, acc, p, style }) => (
   <div style={{ padding: "10px 30px 16px", borderRadius: 20, background: acc, color: "#0A0A0B", fontFamily: SANS, fontWeight: 700, fontSize: 60, scale: String(p), boxShadow: `0 20px 60px ${acc}88`, direction: "rtl", whiteSpace: "nowrap", ...style }}>{v}</div>
 );
@@ -330,11 +358,12 @@ const SCENES: Record<string, React.FC<SP>> = {
         <div style={{ position: "absolute", top: 250, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
           <div style={{ padding: "6px 24px 10px", borderRadius: 999, border: `2px dashed ${D.ink2}`, fontFamily: SANS, fontSize: 30, color: D.ink2 }}>مثال افتراضي</div>
         </div>
-        <div style={{ position: "absolute", top: 360, left: 0, right: 0, display: "flex", justifyContent: "center", scale: String(p), rotate: `${Math.sin(f / 18) * 2}deg` }}>
-          <Bag size={300} />
+        <Beans f={f} />
+        <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", scale: String(p), rotate: `${(1 - p) * -8 + Math.sin(f / 30) * 1.5}deg`, transform: `perspective(1800px) rotateY(${(1 - p) * 40}deg)` }}>
+          <Bag size={320} />
         </div>
-        <Kinetic text="محمصة صغيرة" f={f} t={at("E0", "محمصه") - 4} size={70} top={760} />
-        <div style={{ position: "absolute", top: 900, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+        <Kinetic text="محمصة صغيرة" f={f} t={at("E0", "محمصه") - 4} size={70} top={790} />
+        <div style={{ position: "absolute", top: 920, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
           <Price v="٤٥ ريال" acc={acc} p={pop(f, at("E0", "ريال") - 6, 30, 240, 11)} />
         </div>
       </Cam>
@@ -487,13 +516,14 @@ const SCENES: Record<string, React.FC<SP>> = {
     const p = pop(f, at("S6", "كيسين") - 4, 30, 200, 12);
     return (
       <>
+        <Beans f={f} n={10} />
         <Kinetic text="٦ · حسبة العروض" f={f} t={start("S6") + 2} size={66} top={150} color={acc} />
         <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 30, alignItems: "center", scale: String(p) }}>
           <Bag size={150} />
           <Bag size={150} />
           <Price v="بـ ٨٠ ريال؟" acc={acc} p={1} />
         </div>
-        <div style={{ position: "absolute", top: 720, left: 0, right: 0, display: "flex", justifyContent: "center", fontFamily: SANS, fontWeight: 700, fontSize: 52, color: D.ink, opacity: pop(f, at("S6", "اساله") - 4, 30, 220, 12) }}>🧮 اسأله قبل</div>
+        <Slam f={f} t={at("S6", "اساله") - 4} text="🧮 اسأله قبل" acc={D.ink} top={700} size={64} />
       </>
     );
   },
@@ -514,7 +544,7 @@ const SCENES: Record<string, React.FC<SP>> = {
           </Glass>
         </div>
         <div style={{ position: "absolute", top: 760, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-          <Price v="تحتاج +٢٥٪ طلبات" acc={acc} p={c} />
+          <Price v="تحتاج +٢٥٪ طلبات" acc={acc} p={c} style={{ rotate: `${(1 - c) * -6}deg` }} />
         </div>
       </>
     );
@@ -570,8 +600,9 @@ const SCENES: Record<string, React.FC<SP>> = {
 const Cover: React.FC = () => (
   <AbsoluteFill>
     <Backdrop f={0} acc={D.amber} />
-    <div style={{ position: "absolute", top: 220, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-      <Bag size={320} />
+    <Beans f={40} n={10} />
+    <div style={{ position: "absolute", top: 180, left: 0, right: 0, display: "flex", justifyContent: "center", rotate: "-4deg" }}>
+      <Bag size={380} />
     </div>
     <div dir="rtl" style={{ position: "absolute", top: 720, left: 60, right: 60, textAlign: "center", fontFamily: SANS, fontWeight: 700, color: D.ink }}>
       <div style={{ fontSize: 96, lineHeight: 1.25 }}>عندك منتج؟</div>
@@ -604,7 +635,7 @@ export const ProductSellers: React.FC = () => {
           <Backdrop f={f} acc={acc} />
         </AbsoluteFill>
       )}
-      <AbsoluteFill style={{ opacity: interpolate(l, [0, 4], [0, 1], clamp), scale: String((["H1", "H2", "E0", "S8"].includes(sc.id) ? 1.04 : 1.16) + cut * 0.08), transformOrigin: "50% 12%", translate: `0px ${["H1", "H2", "E0", "S8"].includes(sc.id) ? 90 : 120}px`, filter: cut > 0.03 ? `blur(${cut * 10}px)` : undefined }}>
+      <AbsoluteFill style={{ opacity: interpolate(l, [0, 4], [0, 1], clamp), scale: String((["H1", "H2", "E0", "S8"].includes(sc.id) ? 1.04 : 1.16) * (1 + 0.035 * Math.min(1, l / Math.max(1, d))) + cut * 0.08), transformOrigin: "50% 12%", translate: `${(idx % 2 ? 1 : -1) * cut * 260 + Math.sin(f / 45) * 6}px ${(["H1", "H2", "E0", "S8"].includes(sc.id) ? 90 : 120) + Math.cos(f / 55) * 5}px`, filter: cut > 0.03 ? `blur(${cut * 10}px)` : undefined }}>
         <C f={f} l={l} d={d} acc={acc} idx={idx} />
       </AbsoluteFill>
       {flash > 0 && <AbsoluteFill style={{ background: `rgba(255,255,255,${flash})` }} />}
