@@ -87,6 +87,7 @@ import { ClaudeGuide2, ClaudeGuide2Thumb, claudeGuide2Timeline } from "./scratch
 import { Plugins5, Plugins5Thumb, plugins5Timeline } from "./scratch/Plugins5";
 import { ProductSellers, ProductSellersThumb, sellersTimeline } from "./scratch/ProductSellers";
 import { AdBoard, AD_BOARD_COUNT } from "./scratch/AdBoard";
+import { DabbirhaAd, DabbirhaAdThumb, dabadTimeline } from "./scratch/DabbirhaAd";
 import { AbuHisham, AbuHishamThumb, farmTimeline } from "./scratch/AbuHisham";
 import { AbuHisham2, AbuHisham2Thumb, farm2Timeline } from "./scratch/AbuHisham2";
 import { OilStory, OilStoryThumb, oilTimeline } from "./scratch/OilStory";
@@ -392,6 +393,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ProductSellers" component={ProductSellers} durationInFrames={sellersTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="ProductSellersThumb" component={ProductSellersThumb} width={1080} height={1920} />
       <Composition id="AdBoard" component={AdBoard} durationInFrames={AD_BOARD_COUNT} fps={30} width={1080} height={1920} />
+      <Composition id="DabbirhaAd" component={DabbirhaAd} durationInFrames={dabadTimeline.durationInFrames} fps={30} width={1080} height={1920} />
+      <Still id="DabbirhaAdThumb" component={DabbirhaAdThumb} width={1080} height={1920} />
       <Composition id="AbuHisham" component={AbuHisham} durationInFrames={farmTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="AbuHishamThumb" component={AbuHishamThumb} width={1080} height={1920} />
       <Composition id="AbuHisham2" component={AbuHisham2} durationInFrames={farm2Timeline.durationInFrames + 60} fps={30} width={1080} height={1920} />

@@ -1,0 +1,526 @@
+{
+  "fps": 30,
+  "durationInFrames": 1350,
+  "estimated": true,
+  "audio": {
+    "vo": false,
+    "sfx": true,
+    "music": true
+  },
+  "scenes": [
+    {
+      "id": "A1",
+      "from": 0,
+      "durationInFrames": 124,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 123,
+      "words": [
+        {
+          "text": "عندك",
+          "raw": "عندك",
+          "start": 3,
+          "end": 14
+        },
+        {
+          "text": "معاملة",
+          "raw": "معاملة؟",
+          "start": 16,
+          "end": 31
+        },
+        {
+          "text": "مشروع",
+          "raw": "مشروع؟",
+          "start": 42,
+          "end": 55
+        },
+        {
+          "text": "أو",
+          "raw": "أو",
+          "start": 66,
+          "end": 74
+        },
+        {
+          "text": "فكرة",
+          "raw": "فكرة",
+          "start": 75,
+          "end": 86
+        },
+        {
+          "text": "ودك",
+          "raw": "ودك",
+          "start": 88,
+          "end": 97
+        },
+        {
+          "text": "تحققها",
+          "raw": "تحققها؟",
+          "start": 99,
+          "end": 114
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "from": 124,
+      "durationInFrames": 120,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 90,
+      "words": [
+        {
+          "text": "طيب",
+          "raw": "طيب…",
+          "start": 3,
+          "end": 12
+        },
+        {
+          "text": "ليش",
+          "raw": "ليش",
+          "start": 27,
+          "end": 36
+        },
+        {
+          "text": "تدوّر",
+          "raw": "تدوّر",
+          "start": 38,
+          "end": 50
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 52,
+          "end": 60
+        },
+        {
+          "text": "كل",
+          "raw": "كل",
+          "start": 61,
+          "end": 69
+        },
+        {
+          "text": "مكان",
+          "raw": "مكان؟",
+          "start": 71,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "from": 244,
+      "durationInFrames": 102,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 60,
+      "words": [
+        {
+          "text": "هنا",
+          "raw": "هنا",
+          "start": 3,
+          "end": 12
+        },
+        {
+          "text": "يجي",
+          "raw": "يجي",
+          "start": 14,
+          "end": 23
+        },
+        {
+          "text": "دور",
+          "raw": "دور",
+          "start": 25,
+          "end": 34
+        },
+        {
+          "text": "دبّرها",
+          "raw": "دبّرها.",
+          "start": 36,
+          "end": 51
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "from": 346,
+      "durationInFrames": 145,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 114,
+      "words": [
+        {
+          "text": "تبي",
+          "raw": "تبي",
+          "start": 3,
+          "end": 12
+        },
+        {
+          "text": "تنجز",
+          "raw": "تنجز",
+          "start": 14,
+          "end": 25
+        },
+        {
+          "text": "معاملة",
+          "raw": "معاملة…",
+          "start": 27,
+          "end": 42
+        },
+        {
+          "text": "أو",
+          "raw": "أو",
+          "start": 56,
+          "end": 63
+        },
+        {
+          "text": "تجدد",
+          "raw": "تجدد،",
+          "start": 65,
+          "end": 76
+        },
+        {
+          "text": "أو",
+          "raw": "أو",
+          "start": 83,
+          "end": 90
+        },
+        {
+          "text": "توثّق",
+          "raw": "توثّق؟",
+          "start": 92,
+          "end": 105
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "from": 491,
+      "durationInFrames": 129,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 92,
+      "words": [
+        {
+          "text": "تبي",
+          "raw": "تبي",
+          "start": 3,
+          "end": 12
+        },
+        {
+          "text": "تبدأ",
+          "raw": "تبدأ",
+          "start": 14,
+          "end": 25
+        },
+        {
+          "text": "مشروعك",
+          "raw": "مشروعك،",
+          "start": 27,
+          "end": 42
+        },
+        {
+          "text": "أو",
+          "raw": "أو",
+          "start": 48,
+          "end": 56
+        },
+        {
+          "text": "تفتح",
+          "raw": "تفتح",
+          "start": 57,
+          "end": 68
+        },
+        {
+          "text": "متجرك",
+          "raw": "متجرك؟",
+          "start": 70,
+          "end": 83
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "from": 620,
+      "durationInFrames": 119,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 78,
+      "words": [
+        {
+          "text": "عندك",
+          "raw": "عندك",
+          "start": 3,
+          "end": 14
+        },
+        {
+          "text": "قناة",
+          "raw": "قناة…",
+          "start": 16,
+          "end": 27
+        },
+        {
+          "text": "وتبي",
+          "raw": "وتبي",
+          "start": 41,
+          "end": 52
+        },
+        {
+          "text": "تطورها",
+          "raw": "تطورها؟",
+          "start": 54,
+          "end": 69
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "from": 739,
+      "durationInFrames": 122,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 117,
+      "words": [
+        {
+          "text": "أو",
+          "raw": "أو",
+          "start": 3,
+          "end": 10
+        },
+        {
+          "text": "ودك",
+          "raw": "ودك",
+          "start": 12,
+          "end": 21
+        },
+        {
+          "text": "تستفيد",
+          "raw": "تستفيد",
+          "start": 23,
+          "end": 38
+        },
+        {
+          "text": "من",
+          "raw": "من",
+          "start": 40,
+          "end": 47
+        },
+        {
+          "text": "الذكاء",
+          "raw": "الذكاء",
+          "start": 49,
+          "end": 64
+        },
+        {
+          "text": "الاصطناعي",
+          "raw": "الاصطناعي",
+          "start": 65,
+          "end": 86
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 87,
+          "end": 95
+        },
+        {
+          "text": "شغلك",
+          "raw": "شغلك؟",
+          "start": 97,
+          "end": 108
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "from": 861,
+      "durationInFrames": 171,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 170,
+      "words": [
+        {
+          "text": "تصميم",
+          "raw": "تصميم،",
+          "start": 3,
+          "end": 16
+        },
+        {
+          "text": "إعلان",
+          "raw": "إعلان…",
+          "start": 23,
+          "end": 35
+        },
+        {
+          "text": "وحتى",
+          "raw": "وحتى",
+          "start": 50,
+          "end": 61
+        },
+        {
+          "text": "برامج",
+          "raw": "برامج",
+          "start": 63,
+          "end": 76
+        },
+        {
+          "text": "الدعم",
+          "raw": "الدعم",
+          "start": 77,
+          "end": 90
+        },
+        {
+          "text": "والتمويل",
+          "raw": "والتمويل،",
+          "start": 92,
+          "end": 111
+        },
+        {
+          "text": "نساعدك",
+          "raw": "نساعدك",
+          "start": 117,
+          "end": 132
+        },
+        {
+          "text": "تقدّم",
+          "raw": "تقدّم",
+          "start": 134,
+          "end": 147
+        },
+        {
+          "text": "عليها",
+          "raw": "عليها.",
+          "start": 148,
+          "end": 161
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "from": 1032,
+      "durationInFrames": 150,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 130,
+      "words": [
+        {
+          "text": "ادخل",
+          "raw": "ادخل،",
+          "start": 3,
+          "end": 14
+        },
+        {
+          "text": "اختر",
+          "raw": "اختر",
+          "start": 21,
+          "end": 32
+        },
+        {
+          "text": "خدمتك",
+          "raw": "خدمتك،",
+          "start": 33,
+          "end": 46
+        },
+        {
+          "text": "وأضفها",
+          "raw": "وأضفها",
+          "start": 53,
+          "end": 68
+        },
+        {
+          "text": "للسلة",
+          "raw": "للسلة…",
+          "start": 70,
+          "end": 82
+        },
+        {
+          "text": "بكل",
+          "raw": "بكل",
+          "start": 97,
+          "end": 106
+        },
+        {
+          "text": "سهولة",
+          "raw": "سهولة.",
+          "start": 108,
+          "end": 121
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "from": 1182,
+      "durationInFrames": 168,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 91,
+      "words": [
+        {
+          "text": "دبّرها",
+          "raw": "دبّرها…",
+          "start": 3,
+          "end": 18
+        },
+        {
+          "text": "عندك",
+          "raw": "عندك",
+          "start": 32,
+          "end": 43
+        },
+        {
+          "text": "شغلة",
+          "raw": "شغلة؟",
+          "start": 45,
+          "end": 56
+        },
+        {
+          "text": "دبّرها",
+          "raw": "دبّرها!",
+          "start": 67,
+          "end": 82
+        }
+      ]
+    }
+  ],
+  "voiceWindows": [
+    [
+      3,
+      114
+    ],
+    [
+      127,
+      206
+    ],
+    [
+      247,
+      295
+    ],
+    [
+      349,
+      451
+    ],
+    [
+      494,
+      574
+    ],
+    [
+      623,
+      689
+    ],
+    [
+      742,
+      847
+    ],
+    [
+      864,
+      1022
+    ],
+    [
+      1035,
+      1153
+    ],
+    [
+      1185,
+      1264
+    ]
+  ]
+}

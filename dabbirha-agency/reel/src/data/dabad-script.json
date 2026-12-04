@@ -1,0 +1,149 @@
+{
+  "audioDir": "dabad",
+  "totalFrames": 1350,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman - Warm, Clear, Commercial"
+    }
+  },
+  "scenes": [
+    {
+      "id": "A1",
+      "nominalSeconds": 3.8,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "عندك معاملة؟ مشروع؟ أو فكرة ودك تحققها؟"
+    },
+    {
+      "id": "A2",
+      "nominalSeconds": 3.6,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "طيب… ليش تدوّر في كل مكان؟"
+    },
+    {
+      "id": "A3",
+      "nominalSeconds": 3.4,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "هنا يجي دور دبّرها.",
+      "minSeconds": 3.4
+    },
+    {
+      "id": "A4",
+      "nominalSeconds": 4.4,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "تبي تنجز معاملة… أو تجدد، أو توثّق؟"
+    },
+    {
+      "id": "A5",
+      "nominalSeconds": 3.8,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "تبي تبدأ مشروعك، أو تفتح متجرك؟"
+    },
+    {
+      "id": "A6",
+      "nominalSeconds": 3.4,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "عندك قناة… وتبي تطورها؟"
+    },
+    {
+      "id": "A7",
+      "nominalSeconds": 4.0,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "أو ودك تستفيد من الذكاء الاصطناعي في شغلك؟"
+    },
+    {
+      "id": "A8",
+      "nominalSeconds": 5.4,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "تصميم، إعلان… وحتى برامج الدعم والتمويل، نساعدك تقدّم عليها."
+    },
+    {
+      "id": "A9",
+      "nominalSeconds": 5.0,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "ادخل، اختر خدمتك، وأضفها للسلة… بكل سهولة.",
+      "minSeconds": 5.0
+    },
+    {
+      "id": "A10",
+      "nominalSeconds": 5.6,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "دبّرها… عندك شغلة؟ دبّرها!",
+      "minSeconds": 5.6
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
