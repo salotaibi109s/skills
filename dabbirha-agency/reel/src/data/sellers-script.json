@@ -1,0 +1,171 @@
+{
+  "audioDir": "sellers",
+  "totalFrames": 3300,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman - Warm, Clear, Commercial"
+    }
+  },
+  "scenes": [
+    {
+      "id": "H1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "عندك منتج… وتسوّقه بنفسك؟ هذي ست أشياء يسويها لك كلود اليوم… وكل وحدة بمثال حقيقي تقدر تنسخه.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "H2",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والأخيرة… هي اللي تفرّق بين اللي يربح، واللي يبيع كثير ويخسر.",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "E0",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "مثالنا: محمصة صغيرة، تبيع كيس قهوة إثيوبية بخمسة وأربعين ريال."
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الأولى: زوايا البيع. تعطيه تقييمات منتج منافس، وتسأله: وش يمدحون، ووش يشتكون؟"
+    },
+    {
+      "id": "S1b",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يرد عليك: يحبون النكهة، ويشتكون إن التحميص غامق والتوصيل يتأخر. وهنا زاويتك: تحميص فاتح… يوصلك خلال يوم."
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثانية: عشر هوكات لإعلانك. مثل: «إذا قهوتك مُرّة… المشكلة مو في البن.»"
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الثالثة: سكربت إعلان خمسطعش ثانية. مشكلة، ثم منتجك، ثم دعوة للشراء… جاهز تصوّره بجوالك."
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الرابعة: صفحة المنتج. بدل «قهوة إثيوبي ٢٥٠ جرام»… يكتب لك عنوان يطلع في البحث، ووصف يبيع."
+    },
+    {
+      "id": "S5",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الخامسة: ردود الواتساب. «كم يوصل الرياض؟» «فيه استرجاع؟» … ردود جاهزة بأسلوبك، تنسخها وترسل."
+    },
+    {
+      "id": "S6",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والسادسة، الأهم: حسبة العروض. تبغى تسوي «كيسين بثمانين»؟ اسأله قبل."
+    },
+    {
+      "id": "S6b",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يحسبها لك: ربحك من كيسين ينزل من خمسين… لأربعين. يعني العرض يمشي بس إذا زادت طلباتك خمسة وعشرين بالمية على الأقل.",
+      "minSeconds": 8
+    },
+    {
+      "id": "S7",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "بس انتبه: كلود ما يعرف منتجك أحسن منك. الأرقام لازم تكون أرقامك… وكل شي يكتبه، راجعه قبل تنشره."
+    },
+    {
+      "id": "S8",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "احفظ الفيديو، وجرّبها على منتجك اليوم… وتابع دبّرها.",
+      "minSeconds": 6.5
+    }
+  ],
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ]
+}
