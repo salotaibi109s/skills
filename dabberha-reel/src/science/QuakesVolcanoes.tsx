@@ -714,13 +714,27 @@ export const QuakesVolcanoes: React.FC = () => {
           const press = l > 60 && l < 70;
           return (
             <AbsoluteFill style={{ background: "radial-gradient(80% 60% at 50% 40%, #FFF3FA 0%, #F6D8EA 100%)" }}>
-              <div style={{ position: "absolute", top: 330, left: 60, right: 60, borderRadius: 50, overflow: "hidden", border: "10px solid #fff", boxShadow: "0 24px 60px rgba(160,60,120,0.3)", transform: `scale(${0.6 + 0.4 * k}) rotate(${(1 - k) * -6}deg)`, opacity: Math.min(1, k * 1.3) }}>
+              <div style={{ position: "absolute", top: 260, left: 220, right: 220, borderRadius: 40, overflow: "hidden", border: "10px solid #fff", boxShadow: "0 24px 60px rgba(160,60,120,0.3)", transform: `scale(${0.6 + 0.4 * k}) rotate(${(1 - k) * -6}deg)`, opacity: Math.min(1, k * 1.3) }}>
                 <Img src={staticFile("channel/logo.png")} style={{ width: "100%", display: "block", transform: `scale(${1 + 0.06 * smooth(l, 0, 200)})` }} />
               </div>
-              <div dir="rtl" style={{ position: "absolute", top: 860, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 64, color: "#3A2440", opacity: Math.min(1, k * 1.3) }}>
-                تابعوني على يوتيوب 💡
+              {(() => {
+                const yk = spring({ frame: l - 16, fps: 30, config: { damping: 11 } });
+                return (
+                  <div style={{ position: "absolute", top: 610, left: 0, right: 0, display: "flex", justifyContent: "center", transform: `scale(${0.4 + 0.6 * yk})`, opacity: Math.min(1, yk * 1.4) }}>
+                    <div dir="ltr" style={{ display: "flex", alignItems: "center", gap: 22, padding: "18px 40px", borderRadius: 30, background: "#fff", boxShadow: "0 12px 30px rgba(0,0,0,0.15)" }}>
+                      <svg width={150} height={106} viewBox="0 0 150 106">
+                        <rect x={0} y={0} width={150} height={106} rx={30} fill="#FF0000" />
+                        <path d="M58 30 L104 53 L58 76Z" fill="#fff" />
+                      </svg>
+                      <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 70, color: "#212121" }}>يوتيوب</span>
+                    </div>
+                  </div>
+                );
+              })()}
+              <div dir="rtl" style={{ position: "absolute", top: 800, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 60, color: "#3A2440", opacity: Math.min(1, k * 1.3) }}>
+                تابعوني على قناة «ابنِ ذكاءك» 💡
               </div>
-              <div dir="rtl" style={{ position: "absolute", top: 990, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 24, transform: `scale(${(0.5 + 0.5 * btn) * (press ? 0.92 : 1)})`, opacity: Math.min(1, btn * 1.4) }}>
+              <div dir="rtl" style={{ position: "absolute", top: 920, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 24, transform: `scale(${(0.5 + 0.5 * btn) * (press ? 0.92 : 1)})`, opacity: Math.min(1, btn * 1.4) }}>
                 <span style={{ padding: "18px 60px", borderRadius: 60, background: l > 66 ? "#9AA6B2" : "#E62117", color: "#fff", fontFamily: FONT, fontWeight: 800, fontSize: 62 }}>{l > 66 ? "تم الاشتراك ✓" : "اشترك"}</span>
                 <span style={{ width: 110, height: 110, borderRadius: 55, background: "#fff", display: "grid", placeItems: "center", fontSize: 60, border: "5px solid #E62117", transform: `rotate(${l > 72 ? Math.sin(l / 2) * 15 * Math.max(0, 1 - (l - 72) / 30) : 0}deg)` }}>🔔</span>
               </div>
