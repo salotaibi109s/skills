@@ -303,6 +303,54 @@ kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border
 .info-grid .card p{font-size:14.5px}
 .info-grid .tips{font-size:14px}
 @media (prefers-reduced-motion:reduce){.course.vib .str,.glow{animation:none}.deg{transition:none}}
+/* lessons */
+.ls-pickrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.ls-pickrow .chips{margin:0}
+.ls-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px 28px;align-items:start}
+@media (max-width:860px){.ls-top{grid-template-columns:1fr}}
+.ls-now{background:var(--stage-2);border:1px solid var(--stage-line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ls-pos{font-size:13px;color:var(--stage-muted)}
+.ls-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ls-big span{font-family:var(--f-body);font-size:clamp(40px,7vw,58px);font-weight:700;line-height:1.1;color:var(--stage-ink)}
+.ls-big small{font-size:18px;color:#E1BC62;font-weight:600}
+.ls-how{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--stage-muted)}
+.ls-how b{color:var(--stage-ink);font-weight:600}
+.ls-next{font-size:13.5px;color:var(--stage-muted)}
+.ls-next b{color:var(--stage-ink);font-weight:500}
+.ls-status{min-height:1.7em;font-weight:600;color:var(--stage-ink)}
+.ls-status.ok{color:#7FD08A}
+.ls-status.no{color:#F2958C}
+.ls-ctl{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ls-ctl .seg{align-self:flex-start}
+.ls-mode-desc{font-size:13.5px;color:var(--stage-muted);min-height:2.6em}
+.ls-scope{display:flex;flex-wrap:wrap;gap:5px}
+.ls-scope button{border:1px solid var(--stage-line);background:var(--stage-2);color:var(--stage-muted);border-radius:8px;padding:4px 11px;font-size:13.5px}
+.ls-scope button[aria-pressed="true"]{border-color:#C9A24E;color:var(--stage-ink);background:#3A3027}
+.stage .btn{background:var(--stage-2);border-color:var(--stage-line);color:var(--stage-ink)}
+.stage .btn.primary{background:#E1BC62;border-color:#E1BC62;color:#1E1915}
+#lsNeck{display:block;width:100%;min-width:760px;height:auto;touch-action:pan-x;user-select:none;-webkit-user-select:none;cursor:pointer}
+.ls-phrases{display:flex;flex-direction:column;gap:10px}
+.lph{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+@media (max-width:760px){.lph{grid-template-columns:auto minmax(0,1fr)}.lph-act{grid-column:1 / -1}}
+.lph.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.lph-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:19px;font-weight:700;background:var(--accent-soft)}
+.lph.done .lph-num{background:var(--good);color:var(--surface)}
+.lph-notes{display:flex;flex-wrap:wrap;gap:5px}
+.lsn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 9px;display:flex;flex-direction:column;align-items:center;line-height:1.3;min-width:54px;touch-action:manipulation}
+.lsn .a{font-weight:600;font-size:15px;white-space:nowrap}
+.lsn .s{font-size:11px;color:var(--muted);white-space:nowrap}
+.lsn.open{border-style:dashed}
+.lsn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.lsn.on .s{color:var(--accent-ink)}
+.lsn.ok{border-color:var(--good)}
+.lph-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lph-act .btn{padding:4px 10px;font-size:13px}
+.dots{display:inline-flex;gap:4px;margin-inline-start:4px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--good)}
+.dots i.f{background:var(--good)}
+.ls-input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 12px;font-family:var(--f-body);font-size:16px;line-height:1.8}
+textarea.ls-input{resize:vertical;min-height:110px}
+.ls-input:focus{outline:2px solid var(--accent);outline-offset:1px}
 </style>
 
 <div class="app" lang="ar" dir="rtl">
@@ -320,6 +368,7 @@ kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border
     <div class="inner">
       <button class="tab" id="tabPlay" type="button" aria-current="page">العزف والمقامات</button>
       <button class="tab" id="tabStrings" type="button" aria-current="false">أوتار العود</button>
+      <button class="tab" id="tabLesson" type="button" aria-current="false">دروس الألحان</button>
     </div>
   </nav>
 
@@ -572,6 +621,86 @@ kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border
               <li>دوزن صعوداً إلى النغمة لا نزولاً إليها، فيثبت الوتر أكثر.</li>
               <li>امسح الأوتار بعد العزف، وأرخِها قليلاً إذا سافرت أو تركت العود طويلاً في جو جاف أو حار.</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="viewLesson" hidden>
+    <section class="str-intro">
+      <div class="inner">
+        <div class="eyebrow">دروس الألحان</div>
+        <h2 class="str-title" id="lsTitle"></h2>
+        <p class="lead" id="lsSub"></p>
+        <div class="ls-pickrow">
+          <div class="chips" id="lsPick" role="group" aria-label="اختر اللحن"></div>
+          <button class="btn" id="lsDel" hidden>احذف هذا اللحن</button>
+        </div>
+        <p class="hint" id="lsTuneNote"></p>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="التدريب على اللحن">
+      <div class="inner">
+        <div class="ls-top">
+          <div class="ls-now" aria-live="polite">
+            <div class="ls-pos" id="lsPos"></div>
+            <div class="ls-big"><span id="lsNote">—</span><small id="lsAr"></small></div>
+            <div class="ls-how">
+              <span>الوتر: <b id="lsStr">—</b></span>
+              <span>الإصبع: <b id="lsFing">—</b></span>
+            </div>
+            <div class="ls-next">التالية: <b id="lsNext">—</b></div>
+            <div class="ls-status" id="lsStatus">اختر طريقة التدريب ثم اضغط «ابدأ».</div>
+          </div>
+          <div class="ls-ctl">
+            <div class="seg" id="lsMode" role="group" aria-label="طريقة التدريب">
+              <button data-m="listen" aria-pressed="true">استمع</button>
+              <button data-m="step" aria-pressed="false">خطوة بخطوة</button>
+              <button data-m="mic" aria-pressed="false">على عودك</button>
+            </div>
+            <p class="ls-mode-desc" id="lsModeDesc"></p>
+            <div class="ls-scope" id="lsScope" role="group" aria-label="ماذا تتدرب عليه"></div>
+            <div class="toggles">
+              <button class="btn primary" id="lsGo">ابدأ</button>
+              <button class="btn" id="lsStopBtn" disabled>إيقاف</button>
+              <button class="btn" id="lsHintBtn">أسمعني النغمة</button>
+            </div>
+            <div class="toggles">
+              <button class="tog" id="lsLoop" aria-pressed="false">تكرار</button>
+              <button class="tog" id="lsPre" aria-pressed="false">أسمعني كل نغمة قبل عزفها</button>
+              <label class="range" for="lsTempo">السرعة <input type="range" id="lsTempo" min="40" max="140" value="72"> <output id="lsTempoOut">72</output></label>
+            </div>
+          </div>
+        </div>
+        <div class="neck-scroll">
+          <svg id="lsNeck" viewBox="0 0 1000 300" role="img" aria-label="زند التدريب: الدائرة الذهبية مكان الإصبع للنغمة الحالية، والحلقة للنغمة التالية"></svg>
+        </div>
+        <div class="stage-foot"><span>الدائرة الذهبية مكان إصبعك الآن، ورقمها رقم الإصبع. الحلقة للنغمة التالية. في «خطوة بخطوة» انقر على الزند في المكان الصحيح.</span></div>
+      </div>
+    </section>
+
+    <section class="str-body">
+      <div class="inner">
+        <div class="lib-head">
+          <div class="sec-head">
+            <h3>جمل اللحن</h3>
+            <p class="sub">تدرّب على كل جملة وحدها أولاً. كل جملة تعزفها ثلاث مرات بلا خطأ تُحسب مُتقَنة. انقر أي نغمة لتسمعها.</p>
+          </div>
+          <div class="prog"><span id="lsProg"></span><div class="bar"><i id="lsBar"></i></div></div>
+        </div>
+        <div class="ls-phrases" id="lsPhrases"></div>
+
+        <div class="card">
+          <h3>أضف لحناً بنفس الطريقة</h3>
+          <p class="sub">اكتب كل جملة في سطر، وكل نغمة بهذا الشكل: <code>سي♭ (صول·3)</code> للنغمة والوتر ورقم الإصبع، أو <code>ري (مفتوح)</code> للوتر المطلق. ويُحفظ اللحن في جهازك.</p>
+          <label class="hint" for="lsNewTitle">اسم اللحن</label>
+          <input id="lsNewTitle" class="ls-input" type="text" placeholder="مثال: تمرين البياتي الثاني">
+          <label class="hint" for="lsNewText">النوتة</label>
+          <textarea id="lsNewText" class="ls-input" rows="5" spellcheck="false" placeholder="١) ري (مفتوح) · مي𝄳 (ري·1) · فا (ري·3) · صول (مفتوح)"></textarea>
+          <div class="ear-row">
+            <button class="btn primary" id="lsSave">احفظ اللحن</button>
+            <span class="hint" id="lsSaveMsg"></span>
           </div>
         </div>
       </div>
@@ -1629,15 +1758,21 @@ function setTuning(id){
 /* ---------- views ---------- */
 var view="play";
 function showView(v){
-  view=v==="strings"?"strings":"play";
-  $("viewPlay").hidden=view!=="play"; $("viewStrings").hidden=view!=="strings";
+  var prev=view;
+  view=(v==="strings"||v==="lesson")?v:"play";
+  $("viewPlay").hidden=view!=="play"; $("viewStrings").hidden=view!=="strings"; $("viewLesson").hidden=view!=="lesson";
   $("tabPlay").setAttribute("aria-current",view==="play"?"page":"false");
   $("tabStrings").setAttribute("aria-current",view==="strings"?"page":"false");
-  if(view==="strings"){ stopScale(); renderStrings(); } else { stopDrone(); stopTuner(); }
+  $("tabLesson").setAttribute("aria-current",view==="lesson"?"page":"false");
+  if(view!=="strings"){ stopDrone(); stopTuner(); }
+  if(view!=="lesson") lsStop();
+  if(view!=="play") stopScale();
+  if(view==="strings") renderStrings();
+  if(view==="lesson"&&prev!=="lesson") enterLesson();
 }
 function routeHash(){
   var h=(location.hash||"").replace("#","");
-  if(h==="strings"){ showView("strings"); return; }
+  if(h==="strings"||h==="lesson"){ showView(h); return; }
   showView("play");
   MAQAMAT.forEach(function(m,i){ if(m.id===h&&i!==cur) selectMaqam(i,false); });
 }
@@ -1897,12 +2032,394 @@ function initStrings(){
   $("tabStrings").addEventListener("click",function(){ location.hash="strings"; });
 }
 
+/* ---------- lessons: melodies written as «note (string·finger)» ---------- */
+var LESSONS_BUILTIN=[
+  {id:"user-bayati-7", title:"لحنك: سبع جمل", builtin:true,
+   sub:"لحنك المحفوظ: سبع جمل تتحرك في نغمات البياتي على الدوكاه، وتستقر كثيراً على النوا. مكتوب بالوتر ورقم الإصبع كما كتبته.",
+   text:"١) سي♭ (صول·3) · دو (دو مفتوح) · لا (صول·2) · صول (مفتوح) · ري (مفتوح) · فا (ري·3) · صول (مفتوح) · لا (صول·2)\n"+
+        "٢) صول (مفتوح) · ري (مفتوح) · لا (صول·2) · سي♭ (صول·3) · صول (مفتوح) · فا (ري·3) · مي𝄳 (ري·1) · فا (ري·3)\n"+
+        "٣) مي𝄳 (ري·1) · فا (ري·3) · صول (مفتوح) · فا (ري·3) · مي𝄳 (ري·1) · ري (مفتوح) · صول (مفتوح)\n"+
+        "٤) لا (صول·2) · سي♭ (صول·3) · فا (ري·3) · صول (مفتوح) · لا (صول·2) · مي𝄳 (ري·1) · فا (ري·3) · صول (مفتوح)\n"+
+        "٥) ري (مفتوح) · مي𝄳 (ري·1) · ري (مفتوح) · دو (لا·3) · سي𝄳 (لا·1) · لا (مفتوح) · سي𝄳 (لا·1) · صول (مفتوح)\n"+
+        "٦) لا (صول·2) · سي♭ (صول·3) · مي♭ (دو·3) · ري (دو·2) · فا (ري·3) · صول (مفتوح) · لا (صول·2) · دو (دو مفتوح)\n"+
+        "٧) سي♭ (صول·3) · مي𝄳 (ري·1) · فا (ري·3) · صول (مفتوح)"}
+];
+var FING=["بلا إصبع (مطلق)","السبابة","الوسطى","البنصر","الخنصر"];
+function lsPc(tok){
+  var t=normAr(tok).replace(/𝄳/g,"½♭").replace(/𝄲/g,"½♯").replace(/\s/g,"");
+  var m=t.match(new RegExp("^(دو|ري|مي|فا|صول|سول|لا|سي)"+ACC_RE+"?$"));
+  return m ? ((SOLF[m[1]]+accVal(m[2]))%24+24)%24 : null;
+}
+function lsParse(text,opens){
+  var phrases=[], errors=[], missing=[], leap=0;
+  toAscii(text).split(/\r?\n/).forEach(function(line){
+    if(line.indexOf("(")<0) return;
+    var re=/([^\s()·•,،]+)\s*\(([^)]*)\)(?:\s*[:×](\d+(?:\.\d+)?|½))?/g, m, items=[];
+    while((m=re.exec(line))){
+      var tok=m[1], inside=m[2].trim(), pc=lsPc(tok);
+      if(pc==null){ errors.push(tok); continue; }
+      var open=/مفتوح|مطلق/.test(inside), strTok, f=0;
+      if(open){ strTok=inside.replace(/مفتوح|مطلق/g,"").trim()||tok; }
+      else { var mm=inside.match(/^(\S+?)\s*[·.\-]\s*(\d)$/); if(!mm){ errors.push(tok+" ("+inside+")"); continue; } strTok=mm[1]; f=+mm[2]; }
+      var spc=lsPc(strTok); if(spc==null){ errors.push(tok+" ("+inside+")"); continue; }
+      var off=open?0:((pc-spc)%24+24)%24, cands=[];
+      opens.forEach(function(o,ci){ if(pcOf(o)===spc) cands.push({ci:ci,p:o+off,pen:o<-6?3:0}); });
+      if(!cands.length){ missing.push(tok+" ("+inside+")"); continue; }
+      var beats=m[3]?(m[3]==="½"?0.5:+m[3]):1;
+      items.push({tok:tok, inside:inside, f:open?0:f, open:open, off:off, beats:beats, strName:strTok, cands:cands});
+    }
+    if(!items.length) return;
+    // choose a course for every note so the whole phrase moves smoothly, keeping off the bass courses unless needed
+    var cost=items[0].cands.map(function(c){ return 0.3*Math.abs(c.p-14)+c.pen; }), back=[];
+    for(var i=1;i<items.length;i++){
+      var prev=items[i-1].cands, nc=[], bk=[];
+      items[i].cands.forEach(function(c){
+        var bj=0, bv=1e9; prev.forEach(function(q,j){ var v=cost[j]+Math.abs(c.p-q.p); if(v<bv){ bv=v; bj=j; } });
+        nc.push(bv+c.pen); bk.push(bj);
+      });
+      cost=nc; back.push(bk);
+    }
+    var k=0; cost.forEach(function(v,j){ if(v<cost[k]) k=j; }); leap+=cost[k];
+    for(var t=items.length-1;t>=0;t--){ var c=items[t].cands[k]; items[t].ci=c.ci; items[t].p=c.p; delete items[t].cands; if(t>0) k=back[t-1][k]; }
+    if(!/[:×]/.test(line)) items[items.length-1].beats=2;
+    phrases.push(items);
+  });
+  return {phrases:phrases, errors:errors, missing:missing, leap:leap};
+}
+// pick the tuning whose open strings carry every named string with the smoothest melody
+function lsChooseTuning(text){
+  var best=null;
+  Object.keys(TUNINGS).forEach(function(id){
+    var r=lsParse(text,TUNINGS[id].opens);
+    if(r.missing.length||!r.phrases.length) return; // a string this tuning lacks
+    var score=r.leap+(id===tuningId?-0.5:0);
+    if(!best||score<best.score) best={id:id,score:score};
+  });
+  return best?best.id:null;
+}
+
+var lsUser=[], lsProgress={}, LS={cur:null, phrases:[], flat:[], mode:"listen", scope:-1, run:null, idx:0, a:0, b:0, miss:{}, loop:false, pre:false, tempo:72, waiting:false};
+try{ lsUser=JSON.parse(localStorage.getItem("oud-lessons")||"[]")||[]; }catch(e){ lsUser=[]; }
+try{ lsProgress=JSON.parse(localStorage.getItem("oud-lesson-progress")||"{}")||{}; }catch(e){ lsProgress={}; }
+function lsAll(){ return LESSONS_BUILTIN.concat(lsUser); }
+function lsSaveUser(){ try{ localStorage.setItem("oud-lessons",JSON.stringify(lsUser)); }catch(e){} }
+function lsSaveProg(){ try{ localStorage.setItem("oud-lesson-progress",JSON.stringify(lsProgress)); }catch(e){} }
+function lsLesson(){ var all=lsAll(); for(var i=0;i<all.length;i++) if(all[i].id===LS.cur) return all[i]; return all[0]; }
+function lsProg(){ var id=lsLesson().id; return lsProgress[id]||(lsProgress[id]={}); }
+
+function enterLesson(){
+  if(!LS.cur) LS.cur=LESSONS_BUILTIN[0].id;
+  loadLesson(LS.cur);
+}
+function loadLesson(id){
+  lsStop(); LS.cur=id; var L=lsLesson();
+  var want=lsChooseTuning(L.text), note="";
+  if(want&&want!==tuningId){ setTuning(want); note="حوّلت الدوزان إلى «"+TUNINGS[want].name+"» لأن أوتار هذا اللحن المطلقة فيه. تقدر تغيّره من قسم الأوتار."; }
+  else note="الدوزان: "+TUNINGS[tuningId].name+" ("+COURSES.slice().reverse().map(function(c){ return c.sol; }).join(" ")+" من الأرفع إلى الأغلظ).";
+  var r=lsParse(L.text,TUNINGS[tuningId].opens);
+  LS.phrases=r.phrases; LS.flat=[];
+  r.phrases.forEach(function(ph,pi){ ph.forEach(function(n,ni){ LS.flat.push({pi:pi,ni:ni,n:n}); }); });
+  if(LS.scope>=LS.phrases.length) LS.scope=-1;
+  $("lsTitle").textContent=L.title;
+  $("lsSub").textContent=L.sub||("لحن محفوظ في جهازك: "+toArabicDigits(r.phrases.length)+" جمل.");
+  $("lsTuneNote").textContent=note;
+  $("lsDel").hidden=!!L.builtin; $("lsDel").textContent="احذف هذا اللحن"; $("lsDel").dataset.armed="";
+  var pick=$("lsPick"); pick.innerHTML="";
+  lsAll().forEach(function(x){ var b=document.createElement("button"); b.type="button"; b.className="chip sm"; b.textContent=x.title; b.setAttribute("aria-pressed",String(x.id===LS.cur)); b.addEventListener("click",function(){ loadLesson(x.id); }); pick.appendChild(b); });
+  pick.parentNode.hidden=lsAll().length<2&&!!L.builtin;
+  buildLsNeck(); renderScope(); renderPhrases(); lsShow(LS.scope>=0?lsFirstOf(LS.scope):0);
+}
+function lsFirstOf(pi){ for(var i=0;i<LS.flat.length;i++) if(LS.flat[i].pi===pi) return i; return 0; }
+function lsRange(){
+  if(LS.scope<0) return [0,LS.flat.length];
+  var a=lsFirstOf(LS.scope), b=a; while(b<LS.flat.length&&LS.flat[b].pi===LS.scope) b++; return [a,b];
+}
+function strLabel(n){ var co=COURSES[n.ci]; return co ? co.sol+" ("+co.name+")" : n.strName; }
+function noteLabel(n){ return n.tok+" ("+(n.open?"مطلق":n.strName+"·"+toArabicDigits(n.f))+")"; }
+
+/* lesson neck */
+var lsSvg=null, lsMk=null, lsCG=[], lsHead=[];
+function buildLsNeck(){
+  lsSvg=$("lsNeck"); lsSvg.innerHTML=""; lsCG=[]; lsHead=[];
+  var tf="IBM Plex Sans Arabic, Tahoma, sans-serif";
+  el("rect",{x:0,y:0,width:1000,height:300,fill:"#17120F"},lsSvg);
+  el("rect",{x:0,y:20,width:JOINT+6,height:260,rx:18,fill:"#CFA06A"},lsSvg);
+  var hwN=2.5*27+16, hwE=2.5*37+20;
+  el("path",{d:"M"+NUT+","+(CY-hwN)+" L120,"+(CY-hwE*.9).toFixed(1)+" L120,"+(CY+hwE*.9).toFixed(1)+" L"+NUT+","+(CY+hwN)+"Z",fill:"#1C1612"},lsSvg);
+  el("path",{d:"M"+(NUT+4)+","+(CY-hwN-4)+" L1000,"+(CY-hwN-18)+" L1000,"+(CY+hwN+18)+" L"+(NUT+4)+","+(CY+hwN+4)+"Z",fill:"#4A301C"},lsSvg);
+  el("rect",{x:NUT-4,y:CY-hwN-2,width:8,height:2*hwN+4,rx:2,fill:"#EDE4CF"},lsSvg);
+  // finger guide in this lesson's numbering
+  var zy=CY+hwN+18;
+  [[2,3,"١ السبابة"],[4,4.6,"٢ الوسطى"],[6,7,"٣ البنصر"],[8,10,"٤ الخنصر"]].forEach(function(z){
+    var x1=xOf(z[1]+.4), x2=xOf(z[0]-.4);
+    el("line",{x1:x1,y1:zy,x2:x2,y2:zy,stroke:"#E1BC62","stroke-opacity":.55,"stroke-width":2,"stroke-linecap":"round"},lsSvg);
+    var t=el("text",{x:(x1+x2)/2,y:zy+16,"text-anchor":"middle","font-size":11.5,fill:"#D9C9AE","font-family":tf,direction:"rtl"},lsSvg); t.textContent=z[2];
+  });
+  COURSES.forEach(function(co,i){
+    var g=el("g",{class:"course"},lsSvg), col=co.wound?"#B68C52":"#EDE2CB", w=co.wound?1.7:1.2;
+    [-1.7,1.7].forEach(function(dy){ el("line",{class:"str",x1:NUT,y1:yNut(i)+dy,x2:0,y2:yEnd(i)+dy*1.15,stroke:col,"stroke-width":w},g); });
+    lsCG.push(g);
+    var hg=el("g",{},lsSvg), y=yNut(i);
+    var r=el("rect",{x:NUT+10,y:y-11,width:84,height:22,rx:6,fill:"#2E2119",stroke:"#6E5237","stroke-width":1},hg);
+    var t=el("text",{x:NUT+52,y:y+4,"text-anchor":"middle","font-size":11,fill:"#F0E7D7","font-family":tf,direction:"rtl"},hg);
+    t.textContent=co.sol+" · "+shortName(co.open);
+    lsHead.push(r);
+  });
+  lsMk=el("g",{},lsSvg);
+  if(!lsSvg.__bound){ lsSvg.addEventListener("pointerdown",lsNeckDown); lsSvg.__bound=true; }
+}
+function lsMarkers(i){
+  if(!lsMk) return; lsMk.innerHTML="";
+  lsHead.forEach(function(r){ r.setAttribute("fill","#2E2119"); r.setAttribute("stroke","#6E5237"); r.setAttribute("stroke-width",1); });
+  var cur=LS.flat[i]; if(!cur) return;
+  var nxt=LS.flat[i+1]&&LS.flat[i+1].pi===cur.pi ? LS.flat[i+1] : null;
+  var tf="IBM Plex Sans Arabic, Tahoma, sans-serif";
+  LS.phrases[cur.pi].forEach(function(n){ if(n.off>0&&n.ci>=0){ var x=xOf(n.off); el("circle",{cx:x,cy:yAt(n.ci,x),r:6,fill:"#F3EEE2","fill-opacity":.35},lsMk); } });
+  var draw=function(f,isCur){
+    var n=f.n; if(n.ci<0) return;
+    if(n.off<0.05){ var r=lsHead[n.ci]; if(isCur){ r.setAttribute("fill","#8A6A2C"); r.setAttribute("stroke","#E1BC62"); } else { r.setAttribute("stroke","#E1BC62"); r.setAttribute("stroke-width",2); } return; }
+    var x=xOf(n.off), y=yAt(n.ci,x);
+    el("circle",{cx:x,cy:y,r:isCur?15:12,fill:isCur?"#E1BC62":"none",stroke:"#E1BC62","stroke-width":isCur?0:2.5},lsMk);
+    var t=el("text",{x:x,y:y+5,"text-anchor":"middle","font-size":isCur?15:12,"font-weight":700,fill:isCur?"#1E1915":"#E1BC62","font-family":tf},lsMk);
+    t.textContent=toArabicDigits(n.f);
+  };
+  if(nxt) draw(nxt,false);
+  draw(cur,true);
+}
+function lsVib(c){ var g=lsCG[c]; if(!g) return; g.classList.remove("vib"); void g.getBoundingClientRect(); g.classList.add("vib"); }
+function lsNeckDown(e){
+  if(e.button>0) return;
+  var pt=lsSvg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; pt=pt.matrixTransform(lsSvg.getScreenCTM().inverse());
+  var ci=0, bd=1e9, off=0;
+  if(pt.x>=NUT-2){ COURSES.forEach(function(c,i){ var d=Math.abs(pt.y-yNut(i)); if(d<bd){ bd=d; ci=i; } }); }
+  else { COURSES.forEach(function(c,i){ var d=Math.abs(pt.y-yAt(i,pt.x)); if(d<bd){ bd=d; ci=i; } }); if(bd>34) return; off=Math.max(0,Math.round(offOf(pt.x))); }
+  var p=COURSES[ci].open+off;
+  if(LS.mode!=="mic"||!LS.run){ pluck(p,ci,.86); lsVib(ci); }
+  if(LS.run&&LS.mode==="step"&&LS.waiting) lsCheck(p,ci);
+  else if(!LS.run){ var s=$("lsStatus"); s.className="ls-status"; s.textContent="هذه "+nameOf(p)+" ("+SOL[pcOf(p)]+") على وتر "+COURSES[ci].sol+"."; }
+}
+
+/* display */
+function lsShow(i){
+  var f=LS.flat[i]; if(!f) return;
+  var n=f.n, ph=LS.phrases[f.pi];
+  $("lsPos").textContent="الجملة "+toArabicDigits(f.pi+1)+" · النغمة "+toArabicDigits(f.ni+1)+" من "+toArabicDigits(ph.length);
+  $("lsNote").textContent=n.tok; $("lsAr").textContent=nameOf(n.p);
+  $("lsStr").textContent=strLabel(n)+(n.open?" مطلقاً":"");
+  $("lsFing").textContent=n.open?FING[0]:toArabicDigits(n.f)+" · "+(FING[n.f]||"");
+  var nx=LS.flat[i+1];
+  $("lsNext").textContent=nx ? (nx.pi!==f.pi?"بداية الجملة "+toArabicDigits(nx.pi+1)+": ":"")+noteLabel(nx.n) : "نهاية اللحن";
+  document.querySelectorAll(".lsn.on").forEach(function(x){ x.classList.remove("on"); });
+  var chip=document.querySelector('.lsn[data-i="'+i+'"]'); if(chip) chip.classList.add("on");
+  document.querySelectorAll(".lph").forEach(function(r){ r.classList.toggle("cur",+r.dataset.pi===f.pi); });
+  lsMarkers(i);
+}
+function lsPlayNote(n,vel){ var c=n.ci>=0?n.ci:bestCourse(n.p).c; pluck(n.p,c,vel||.86); lsVib(c); }
+function lsStatus(t,cls){ var s=$("lsStatus"); s.className="ls-status"+(cls?" "+cls:""); s.textContent=t; }
+
+/* phrases list */
+function renderPhrases(){
+  var box=$("lsPhrases"); box.innerHTML=""; var pr=lsProg(), done=0;
+  LS.phrases.forEach(function(ph,pi){
+    var cnt=pr[pi]||0; if(cnt>=3) done++;
+    var row=document.createElement("div"); row.className="lph"+(cnt>=3?" done":""); row.dataset.pi=pi;
+    var num=document.createElement("div"); num.className="lph-num"; num.textContent=cnt>=3?"✓":toArabicDigits(pi+1); row.appendChild(num);
+    var notes=document.createElement("div"); notes.className="lph-notes";
+    ph.forEach(function(n,ni){
+      var gi=lsFirstOf(pi)+ni, b=document.createElement("button"); b.type="button"; b.className="lsn"+(n.open?" open":""); b.dataset.i=gi;
+      b.innerHTML='<span class="a"></span><span class="s"></span>';
+      b.querySelector(".a").textContent=n.tok;
+      b.querySelector(".s").textContent=n.open?"مطلق":n.strName+"·"+toArabicDigits(n.f);
+      b.title=nameOf(n.p)+" · "+strLabel(n);
+      var go=function(){ if(LS.run) return; lsPlayNote(n); lsShow(gi); };
+      b.addEventListener("pointerdown",function(e){ if(e.button>0) return; go(); });
+      b.addEventListener("click",function(e){ if(e.detail===0) go(); });
+      notes.appendChild(b);
+    });
+    row.appendChild(notes);
+    var act=document.createElement("div"); act.className="lph-act";
+    var l=document.createElement("button"); l.type="button"; l.className="btn"; l.textContent="استمع";
+    l.addEventListener("click",function(){ lsSetScope(pi); lsStart("listen"); });
+    var r=document.createElement("button"); r.type="button"; r.className="btn primary"; r.textContent="استمع ثم كرّر";
+    r.addEventListener("click",function(){ lsSetScope(pi); lsStart("listen",function(){ lsStart("step"); }); });
+    var dots=document.createElement("span"); dots.className="dots"; dots.title="عزفات بلا خطأ: "+Math.min(cnt,3)+" من ٣";
+    for(var k=0;k<3;k++){ var d=document.createElement("i"); if(k<cnt) d.className="f"; dots.appendChild(d); }
+    act.appendChild(l); act.appendChild(r); act.appendChild(dots);
+    row.appendChild(act); box.appendChild(row);
+  });
+  $("lsProg").textContent="أتقنت "+toArabicDigits(done)+" من "+toArabicDigits(LS.phrases.length)+" جمل";
+  $("lsBar").style.width=(LS.phrases.length?100*done/LS.phrases.length:0).toFixed(1)+"%";
+}
+function renderScope(){
+  var box=$("lsScope"); box.innerHTML="";
+  var mk=function(label,v){ var b=document.createElement("button"); b.type="button"; b.textContent=label; b.setAttribute("aria-pressed",String(LS.scope===v)); b.addEventListener("click",function(){ lsSetScope(v); }); box.appendChild(b); };
+  mk("اللحن كاملاً",-1);
+  LS.phrases.forEach(function(ph,pi){ mk("الجملة "+toArabicDigits(pi+1),pi); });
+}
+function lsSetScope(v){ if(LS.run) lsStop(); LS.scope=v; renderScope(); lsShow(lsRange()[0]); }
+var MODE_DESC={
+  listen:"تعزف الصفحة اللحن ببطء، وتريك الوتر والإصبع لكل نغمة على الزند.",
+  step:"تريك الصفحة النغمة، وتنتظر حتى تنقرها على الزند في المكان الصحيح ثم تنتقل للتالية.",
+  mic:"اعزف على عودك الحقيقي، فتسمعك الصفحة بالميكروفون وتنتقل حين تصيب النغمة. يعمل في نسخة GitHub على الآيفون."
+};
+function lsSetMode(m){
+  if(LS.run) lsStop(); LS.mode=m;
+  Array.prototype.forEach.call($("lsMode").children,function(b){ b.setAttribute("aria-pressed",String(b.dataset.m===m)); });
+  $("lsModeDesc").textContent=MODE_DESC[m];
+}
+
+/* running */
+function lsStart(mode,after){
+  initAudio(); lsStop(); stopScale(); stopDrone();
+  if(mode) lsSetMode(mode);
+  var rg=lsRange(); LS.a=rg[0]; LS.b=rg[1]; LS.idx=LS.a; LS.miss={};
+  var tok={stop:false, after:after}; LS.run=tok;
+  $("lsGo").disabled=true; $("lsStopBtn").disabled=false;
+  document.querySelectorAll(".lsn.ok").forEach(function(x){ x.classList.remove("ok"); });
+  if(LS.mode==="listen") lsListenStep(tok);
+  else if(LS.mode==="step"){ lsShow(LS.idx); lsWait(); }
+  else lsMicStart(tok);
+}
+function lsListenStep(tok){
+  if(tok.stop) return;
+  if(LS.idx>=LS.b){
+    if(LS.loop){ LS.idx=LS.a; } else { var aft=tok.after; lsFinish("انتهى الاستماع. "+(aft?"دورك الآن.":"جرّب «خطوة بخطوة».")); if(aft) setTimeout(aft,700); return; }
+  }
+  var f=LS.flat[LS.idx]; lsShow(LS.idx); lsPlayNote(f.n);
+  lsStatus("استمع وراقب الإصبع على الزند","");
+  var beat=60000/LS.tempo, wait=beat*f.n.beats, nx=LS.flat[LS.idx+1];
+  if(nx&&nx.pi!==f.pi) wait+=beat; // breath between phrases
+  LS.idx++;
+  tok.t=setTimeout(function(){ lsListenStep(tok); },wait);
+}
+function lsWait(){
+  LS.waiting=true; var n=LS.flat[LS.idx].n;
+  lsStatus(LS.mode==="mic"?"اعزف على عودك: "+n.tok:"انقر على الزند: "+n.tok+(n.open?" (وتر "+n.strName+" مطلقاً)":" (وتر "+n.strName+"، الإصبع "+toArabicDigits(n.f)+")"),"");
+  if(LS.pre) setTimeout(function(){ if(LS.run) lsPlayNote(n,.8); },150);
+}
+function lsCheck(p,ci){
+  var f=LS.flat[LS.idx], n=f.n;
+  if(Math.round(p)===n.p){
+    var msg="صحيح ✓";
+    if(n.ci>=0&&ci!==n.ci&&ci!=null) msg+=" — وفي اللحن تُعزف على وتر "+strLabel(n);
+    lsStatus(msg,"ok"); lsAdvance(); return;
+  }
+  LS.miss[f.pi]=(LS.miss[f.pi]||0)+1;
+  var hint=pcOf(p)===pcOf(n.p)?" (النغمة نفسها لكن بديوان آخر)":"";
+  lsStatus("هذه "+nameOf(p)+hint+". المطلوب "+n.tok+" على وتر "+strLabel(n)+(n.open?" مطلقاً":" بالإصبع "+toArabicDigits(n.f))+".","no");
+}
+function lsAdvance(){
+  LS.waiting=false;
+  var f=LS.flat[LS.idx], chip=document.querySelector('.lsn[data-i="'+LS.idx+'"]'); if(chip) chip.classList.add("ok");
+  var nx=LS.flat[LS.idx+1], endPhrase=!nx||nx.pi!==f.pi||LS.idx+1>=LS.b;
+  if(endPhrase) lsPhraseDone(f.pi);
+  LS.idx++;
+  if(LS.idx>=LS.b){
+    if(LS.loop){ LS.idx=LS.a; LS.miss={}; document.querySelectorAll(".lsn.ok").forEach(function(x){ x.classList.remove("ok"); }); setTimeout(function(){ if(LS.run){ lsShow(LS.idx); lsWait(); } },900); return; }
+    lsFinish("أحسنت! أنهيت "+(LS.scope<0?"اللحن كاملاً":"الجملة "+toArabicDigits(LS.scope+1))+"."); return;
+  }
+  setTimeout(function(){ if(LS.run){ lsShow(LS.idx); lsWait(); } },endPhrase?700:260);
+}
+function lsPhraseDone(pi){
+  var miss=LS.miss[pi]||0, pr=lsProg();
+  if(miss===0){ pr[pi]=Math.min(3,(pr[pi]||0)+1); lsSaveProg(); }
+  var cnt=pr[pi]||0;
+  renderPhrases();
+  lsShowAfterRender();
+  lsStatus(miss===0 ? "الجملة "+toArabicDigits(pi+1)+" بلا أخطاء ✓"+(cnt>=3?" — أتقنتها!":" ("+toArabicDigits(cnt)+" من ٣)") : "أنهيت الجملة "+toArabicDigits(pi+1)+" بـ"+toArabicDigits(miss)+" أخطاء. أعدها حتى تخلو منها.", miss===0?"ok":"no");
+}
+function lsShowAfterRender(){ var i=Math.min(LS.idx,LS.flat.length-1); document.querySelectorAll(".lph").forEach(function(r){ r.classList.toggle("cur",+r.dataset.pi===LS.flat[i].pi); }); }
+function lsFinish(msg){
+  lsStop(true);
+  lsStatus(msg,"ok");
+}
+function lsStop(quiet){
+  if(LS.run){ LS.run.stop=true; clearTimeout(LS.run.t); }
+  LS.run=null; LS.waiting=false; lsMicStop();
+  if($("lsGo")){ $("lsGo").disabled=false; $("lsStopBtn").disabled=true; }
+}
+
+/* microphone: listen to the real oud */
+var lsMic={stream:null,an:null,buf:null,timer:null,hits:0,needGap:false,hist:[]};
+function lsMicStart(tok){
+  lsShow(LS.idx);
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ lsStatus("الميكروفون غير متاح في هذا المتصفح. استعمل «خطوة بخطوة».","no"); lsStop(); return; }
+  lsStatus("جارٍ طلب إذن الميكروفون…","");
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(stream){
+    if(tok.stop||LS.run!==tok){ stream.getTracks().forEach(function(t){ t.stop(); }); return; }
+    lsMic.stream=stream; var src=ctx.createMediaStreamSource(stream);
+    lsMic.an=ctx.createAnalyser(); lsMic.an.fftSize=4096; src.connect(lsMic.an);
+    lsMic.buf=new Float32Array(lsMic.an.fftSize); lsMic.hits=0; lsMic.needGap=false; lsMic.hist=[];
+    lsMic.timer=setInterval(lsMicTick,70);
+    lsWait();
+  }).catch(function(){
+    lsStatus("لم يُسمح بالميكروفون هنا. في معاينة Claude لا يعمل؛ افتح نسخة GitHub على الآيفون، أو استعمل «خطوة بخطوة».","no");
+    lsStop();
+  });
+}
+function lsMicTick(){
+  if(!LS.run||!LS.waiting) return;
+  lsMic.an.getFloatTimeDomainData(lsMic.buf);
+  var f=detectPitch(lsMic.buf,ctx.sampleRate);
+  if(!f){ lsMic.hits=0; lsMic.needGap=false; lsMic.hist=[]; return; }
+  lsMic.hist.push(f); if(lsMic.hist.length>3) lsMic.hist.shift();
+  var s=lsMic.hist.slice().sort(function(a,b){ return a-b; }); f=s[s.length>>1];
+  var p=24*Math.log(f/BASE)/Math.LN2, n=LS.flat[LS.idx].n, d=p-n.p, oct=((d%24)+24+12)%24-12;
+  if(lsMic.needGap){ if(Math.abs(d)>1.2) lsMic.needGap=false; else return; }
+  if(Math.abs(d)<=0.8||Math.abs(oct)<=0.8){
+    if(++lsMic.hits>=2){
+      lsMic.hits=0; lsMic.needGap=!!(LS.flat[LS.idx+1]&&LS.flat[LS.idx+1].n.p===n.p);
+      lsStatus(Math.abs(d)<=0.8?"صحيح ✓":"صحيح ✓ (بديوان آخر)","ok"); lsAdvance();
+    }
+  } else { lsMic.hits=0; $("lsStatus").className="ls-status"; $("lsStatus").textContent="أسمع: "+nameOf(Math.round(p))+" — المطلوب "+n.tok; }
+}
+function lsMicStop(){
+  clearInterval(lsMic.timer); lsMic.timer=null;
+  if(lsMic.stream) lsMic.stream.getTracks().forEach(function(t){ t.stop(); });
+  lsMic.stream=null;
+}
+
+/* saving a new melody */
+function lsSaveNew(){
+  var title=$("lsNewTitle").value.trim(), text=$("lsNewText").value, msg=$("lsSaveMsg");
+  if(!text.trim()){ msg.textContent="اكتب النوتة أولاً."; return; }
+  var tid=lsChooseTuning(text);
+  if(!tid){ msg.textContent="لم أجد دوزاناً فيه كل الأوتار المذكورة. تأكد من أسماء الأوتار (دو، ري، مي، فا، صول، لا، سي)."; return; }
+  var r=lsParse(text,TUNINGS[tid].opens);
+  if(!r.phrases.length){ msg.textContent="لم أتعرّف على أي نغمة. اكتبها مثل: صول (مفتوح) · لا (صول·2)"; return; }
+  if(r.errors.length){ msg.textContent="لم أفهم: "+r.errors.map(function(x){ return "«"+x+"»"; }).join("، "); return; }
+  var L={id:"u"+Date.now(), title:title||("لحني "+toArabicDigits(lsUser.length+1)), text:text};
+  lsUser.push(L); lsSaveUser();
+  $("lsNewTitle").value=""; $("lsNewText").value="";
+  msg.textContent="حُفظ «"+L.title+"»: "+toArabicDigits(r.phrases.length)+" جمل.";
+  loadLesson(L.id); window.scrollTo({top:0,behavior:"smooth"});
+}
+function initLessons(){
+  Array.prototype.forEach.call($("lsMode").children,function(b){ b.type="button"; b.addEventListener("click",function(){ lsSetMode(b.dataset.m); }); });
+  lsSetMode("listen");
+  $("lsGo").addEventListener("click",function(){ lsStart(); });
+  $("lsStopBtn").addEventListener("click",function(){ lsStop(); lsStatus("توقف التدريب.",""); });
+  $("lsHintBtn").addEventListener("click",function(){ initAudio(); var f=LS.flat[LS.idx]||LS.flat[0]; if(f) lsPlayNote(f.n); });
+  $("lsLoop").addEventListener("click",function(){ LS.loop=!LS.loop; this.setAttribute("aria-pressed",String(LS.loop)); });
+  $("lsPre").addEventListener("click",function(){ LS.pre=!LS.pre; this.setAttribute("aria-pressed",String(LS.pre)); });
+  $("lsTempo").addEventListener("input",function(e){ LS.tempo=+e.target.value; $("lsTempoOut").textContent=e.target.value; });
+  $("lsSave").addEventListener("click",lsSaveNew);
+  $("lsDel").addEventListener("click",function(){
+    var b=this;
+    if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="اضغط مرة أخرى لتأكيد الحذف"; return; }
+    lsUser=lsUser.filter(function(x){ return x.id!==LS.cur; }); lsSaveUser();
+    delete lsProgress[LS.cur]; lsSaveProg();
+    loadLesson(LESSONS_BUILTIN[0].id);
+  });
+  $("tabLesson").addEventListener("click",function(){ location.hash="lesson"; });
+}
+
 /* ---------- controls ---------- */
 function bindToggle(id,key,after){
   var b=$(id); b.addEventListener("click",function(){ settings[key]=!settings[key]; b.setAttribute("aria-pressed",String(settings[key])); if(after) after(); });
 }
 function init(){
-  buildChips(); buildTones(); buildNeck(); buildNoteChips(); buildTuning(); initComposer(); initLib(); initStrings();
+  buildChips(); buildTones(); buildNeck(); buildNoteChips(); buildTuning(); initComposer(); initLib(); initStrings(); initLessons();
   var h=(location.hash||"").replace("#",""), idx=0;
   MAQAMAT.forEach(function(m,i){ if(m.id===h) idx=i; });
   selectMaqam(idx,false);
