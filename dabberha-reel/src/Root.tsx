@@ -386,7 +386,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BlockSheet" component={BlockSheet} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="RunwaySheet" component={RunwaySheet} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="KeyboardA" component={KeyboardA} durationInFrames={2190} fps={30} width={1080} height={1920} />
-      <Composition id="QuakesVolcanoes" component={QuakesVolcanoes} durationInFrames={5800} fps={30} width={1080} height={1920} />
+      <Composition id="QuakesVolcanoes" component={QuakesVolcanoes} durationInFrames={6290} fps={30} width={1080} height={1920} />
       <Composition id="NotebookA" component={NotebookA} durationInFrames={1740} fps={30} width={1080} height={1920} />
       <Composition id="NotebookB" component={NotebookB} durationInFrames={1715} fps={30} width={1080} height={1920} />
       <Composition id="NotebookC" component={NotebookC} durationInFrames={1730} fps={30} width={1080} height={1920} />
