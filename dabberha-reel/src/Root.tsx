@@ -101,6 +101,7 @@ import { BlockSheet } from "./blocky/Sheet";
 import { RunwaySheet } from "./blocky/RunwaySheet";
 import { KeyboardA } from "./blocky/KeyboardA";
 import { QuakesVolcanoes } from "./science/QuakesVolcanoes";
+import { LessonThumbA, LessonThumbB } from "./science/LessonThumb";
 import { yTimeline as y2Timeline } from "./yt2/base";
 import { yTimeline } from "./yt/base";
 import { pTimeline } from "./prompts/base";
@@ -387,6 +388,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="RunwaySheet" component={RunwaySheet} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="KeyboardA" component={KeyboardA} durationInFrames={2190} fps={30} width={1080} height={1920} />
       <Composition id="QuakesVolcanoes" component={QuakesVolcanoes} durationInFrames={6290} fps={30} width={1080} height={1920} />
+      <Composition id="LessonThumbA" component={LessonThumbA} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="LessonThumbB" component={LessonThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="NotebookA" component={NotebookA} durationInFrames={1740} fps={30} width={1080} height={1920} />
       <Composition id="NotebookB" component={NotebookB} durationInFrames={1715} fps={30} width={1080} height={1920} />
       <Composition id="NotebookC" component={NotebookC} durationInFrames={1730} fps={30} width={1080} height={1920} />
