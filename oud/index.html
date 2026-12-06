@@ -690,7 +690,7 @@ textarea.ls-input{resize:vertical;min-height:110px}
             <div class="toggles">
               <button class="tog" id="lsLoop" aria-pressed="false">تكرار</button>
               <button class="tog" id="lsPre" aria-pressed="false">أسمعني كل نغمة قبل عزفها</button>
-              <label class="range" for="lsTempo">السرعة <input type="range" id="lsTempo" min="40" max="140" value="72"> <output id="lsTempoOut">72</output></label>
+              <label class="range" for="lsTempo">السرعة <input type="range" id="lsTempo" min="60" max="240" step="5" value="130"> <output id="lsTempoOut">130</output></label>
             </div>
           </div>
         </div>
@@ -2102,7 +2102,6 @@ function lsParse(text,opens){
     }
     var k=0; cost.forEach(function(v,j){ if(v<cost[k]) k=j; }); leap+=cost[k];
     for(var t=items.length-1;t>=0;t--){ var c=items[t].cands[k]; items[t].ci=c.ci; items[t].p=c.p; delete items[t].cands; if(t>0) k=back[t-1][k]; }
-    if(!/[:×]/.test(line)) items[items.length-1].beats=2;
     phrases.push(items);
   });
   return {phrases:phrases, errors:errors, missing:missing, leap:leap};
@@ -2119,7 +2118,7 @@ function lsChooseTuning(text){
   return best?best.id:null;
 }
 
-var lsUser=[], lsProgress={}, LS={cur:null, phrases:[], flat:[], mode:"listen", scope:-1, run:null, idx:0, a:0, b:0, miss:{}, loop:false, pre:false, tempo:72, waiting:false};
+var lsUser=[], lsProgress={}, LS={cur:null, phrases:[], flat:[], mode:"listen", scope:-1, run:null, idx:0, a:0, b:0, miss:{}, loop:false, pre:false, tempo:130, waiting:false};
 try{ lsUser=JSON.parse(localStorage.getItem("oud-lessons")||"[]")||[]; }catch(e){ lsUser=[]; }
 try{ lsProgress=JSON.parse(localStorage.getItem("oud-lesson-progress")||"{}")||{}; }catch(e){ lsProgress={}; }
 function lsAll(){ return LESSONS_BUILTIN.concat(lsUser); }
@@ -2304,12 +2303,11 @@ function lsStart(mode,after){
 function lsListenStep(tok){
   if(tok.stop) return;
   if(LS.idx>=LS.b){
-    if(LS.loop){ LS.idx=LS.a; } else { var aft=tok.after; lsFinish("انتهى الاستماع. "+(aft?"دورك الآن.":"جرّب «خطوة بخطوة».")); if(aft) setTimeout(aft,700); return; }
+    if(LS.loop){ LS.idx=LS.a; } else { var aft=tok.after; lsFinish("انتهى الاستماع. "+(aft?"دورك الآن.":"جرّب «خطوة بخطوة».")); if(aft) setTimeout(aft,400); return; }
   }
   var f=LS.flat[LS.idx]; lsShow(LS.idx); lsPlayNote(f.n);
   lsStatus("استمع وراقب الإصبع على الزند","");
-  var beat=60000/LS.tempo, wait=beat*f.n.beats, nx=LS.flat[LS.idx+1];
-  if(nx&&nx.pi!==f.pi) wait+=beat; // breath between phrases
+  var wait=60000/LS.tempo*f.n.beats;
   LS.idx++;
   tok.t=setTimeout(function(){ lsListenStep(tok); },wait);
 }
@@ -2339,7 +2337,7 @@ function lsAdvance(){
     if(LS.loop){ LS.idx=LS.a; LS.miss={}; document.querySelectorAll(".lsn.ok").forEach(function(x){ x.classList.remove("ok"); }); setTimeout(function(){ if(LS.run){ lsShow(LS.idx); lsWait(); } },900); return; }
     lsFinish("أحسنت! أنهيت "+(LS.scope<0?"اللحن كاملاً":"الجملة "+toArabicDigits(LS.scope+1))+"."); return;
   }
-  setTimeout(function(){ if(LS.run){ lsShow(LS.idx); lsWait(); } },endPhrase?700:260);
+  setTimeout(function(){ if(LS.run){ lsShow(LS.idx); lsWait(); } },endPhrase?350:120);
 }
 function lsPhraseDone(pi){
   var miss=LS.miss[pi]||0, pr=lsProg();
