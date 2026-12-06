@@ -1,0 +1,426 @@
+{
+  "audioDir": "sci1",
+  "totalFrames": 5800,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.55,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "VcSFj5ljnKA0aQcxeHpl",
+      "name": "Abir (Joanna)"
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01-J",
+      "shot": "intro",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.35,
+        "style": 0.7,
+        "speed": 1.0
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "أهلاً! أنا جوانا. واليوم بنتعلم: وش اللي يسبب الزلزال؟ وليش يغيّر معالم سطح الأرض في لحظات؟"
+    },
+    {
+      "id": "S02-J",
+      "shot": "crust",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "القشرة هي الطبقة الخارجية من الأرض، وتتكون من صفائح صخرية ضخمة."
+    },
+    {
+      "id": "S03-J",
+      "shot": "slide",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "يبدو لنا أن هذه الصفائح غير متحركة، لكنها في الحقيقة تتحرك، وينزلق بعضها فوق بعض."
+    },
+    {
+      "id": "S04-J",
+      "shot": "press",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "وفي أثناء انزلاقها يضغط بعضها على بعض، فتتكسر أطراف الصخور، تماماً كتكسّر العصا الرقيقة."
+    },
+    {
+      "id": "S05-J",
+      "shot": "cracks",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "ويسبب هذا الاهتزاز تشققات في القشرة، تؤدي إلى حدوث الزلزال."
+    },
+    {
+      "id": "S06-J",
+      "shot": "quake",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "tts": "الزلزال: حركة فجائية لصخور القشرة الأرضية. وعندما يحدث الزلزال تهتز الأرض، وتنتقل هذه الاهتزازات إلى سطح الأرض."
+    },
+    {
+      "id": "S07-J",
+      "shot": "strength",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "وتختلف الزلازل في قوتها: فبعضها ضعيف لا نشعر به، وبعضها الآخر قوي يؤدي إلى تشققات في الطرق، أو انهيار الأبنية والجسور."
+    },
+    {
+      "id": "S08-J",
+      "shot": "quran",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.6,
+      "tts": "وقد أشار القرآن الكريم إلى حركات الأرض واهتزازاتها، في سورة الزلزلة."
+    },
+    {
+      "id": "S09-J",
+      "shot": "layers",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "tts": "تتكون الأرض من ثلاث طبقات، هي: القشرة، والستار، واللب."
+    },
+    {
+      "id": "S10-J",
+      "shot": "magma",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "وتتكون أجزاء من الستار والقشرة من صخر مصهور يسمى الصهارة."
+    },
+    {
+      "id": "S11-J",
+      "shot": "rise",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "وفي بعض الأحيان تندفع الصهارة من باطن الأرض نحو السطح، وتكسّر صخور القشرة وتصهرها، إلى أن تتكون فتحة تتدفق منها الصهارة. وبذلك يحدث البركان."
+    },
+    {
+      "id": "S12-J",
+      "shot": "volcano",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "tts": "البركان: فتحة في القشرة الأرضية تندفع منها الصهارة. وتسمى الصهارة التي تصل إلى سطح الأرض: اللابة."
+    },
+    {
+      "id": "S13-J",
+      "shot": "ash",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "ويصاحب تدفق اللابة على سطح الأرض خروج قطع من الصخور، والغازات، والرماد."
+    },
+    {
+      "id": "S14-J",
+      "shot": "slow",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "tts": "أحياناً تتدفق اللابة ببطء من البركان، ثم تتصلب، لتكوّن جبلاً بركانياً يكبر حجمه شيئاً فشيئاً."
+    },
+    {
+      "id": "S15-J",
+      "shot": "blast",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "وأحياناً تندفع الصخور المنصهرة من فوهة البركان على شكل انفجار، يؤدي إلى تطاير جزء كبير من الجبل البركاني."
+    },
+    {
+      "id": "S16-J",
+      "shot": "damage",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "وقد تُحدث المواد الناتجة عن ثوران البراكين تدميراً كبيراً في البنايات، وإضراراً شديداً بالمخلوقات الحية أيضاً."
+    },
+    {
+      "id": "S17-J",
+      "shot": "saudi",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.5,
+      "tts": "وهناك أكثر من أربعمئة بركان غير نشط في المملكة العربية السعودية، منها: بركان جبل مار في حرة رهط، وبركان حرة الشاقة، وبركان جبل القدر."
+    },
+    {
+      "id": "S18-J",
+      "shot": "v1",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.35,
+        "style": 0.7,
+        "speed": 1.0
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 1.0,
+      "tts": "والحين نراجع المفردات. الزلزال: حركة مفاجئة للصخور المكونة للقشرة الأرضية."
+    },
+    {
+      "id": "S19-J",
+      "shot": "v2",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "الصهارة: صخور منصهرة يتكون منها أجزاء من الستار والقشرة الأرضية."
+    },
+    {
+      "id": "S20-J",
+      "shot": "v3",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "البركان: فتحة في القشرة الأرضية تندفع منها الصهارة."
+    },
+    {
+      "id": "S21-J",
+      "shot": "v4",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "التجوية: تفتت الصخور إلى أجزاء أصغر."
+    },
+    {
+      "id": "S22-J",
+      "shot": "v5",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "التعرية: نقل الفتات الصخري الناتج عن عملية التجوية."
+    },
+    {
+      "id": "S23-J",
+      "shot": "v6",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.45,
+        "style": 0.5,
+        "speed": 0.98
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.4,
+      "tts": "الترسيب: عملية تجمع الفتات الصخري في أماكن مختلفة."
+    },
+    {
+      "id": "S24-J",
+      "shot": "bye",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.35,
+        "style": 0.7,
+        "speed": 1.0
+      },
+      "nominalSeconds": 0,
+      "leadSeconds": 0.8,
+      "tts": "وهذا ملخص درس الزلازل والبراكين. راجعوا المفردات، وبالتوفيق!"
+    },
+    {
+      "id": "S25-J",
+      "shot": "follow",
+      "speaker": "J",
+      "voiceId": "VcSFj5ljnKA0aQcxeHpl",
+      "settings": {
+        "similarity_boost": 0.8,
+        "use_speaker_boost": true,
+        "stability": 0.35,
+        "style": 0.7,
+        "speed": 1.0
+      },
+      "nominalSeconds": 9,
+      "leadSeconds": 0.4,
+      "tts": "تابعوني على قناة ابنِ ذكاءك على اليوتيوب!"
+    }
+  ],
+  "sfx": [],
+  "music": []
+}
