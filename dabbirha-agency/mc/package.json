@@ -1,0 +1,25 @@
+{
+  "name": "dabbirha-mc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "serve": "vite --host 127.0.0.1 --port 9000"
+  },
+  "dependencies": {
+    "@mojs/core": "^1.7.1",
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/core": "^3.17.2",
+    "@motion-canvas/ffmpeg": "^1.1.0",
+    "animejs": "^3.2.2",
+    "gsap": "^3.15.1",
+    "roughjs": "^4.6.6",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@motion-canvas/ui": "^3.17.2",
+    "@motion-canvas/vite-plugin": "^3.17.2",
+    "typescript": "^5.2.2",
+    "vite": "^4.0.0"
+  }
+}

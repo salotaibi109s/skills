@@ -1,0 +1,9 @@
+{
+ "music": {
+  "provider": "ElevenLabs Music",
+  "prompt": "Original light upbeat motion-graphics track for a product showcase, 118 BPM, plucky synths, soft claps and shakers, airy pads, warm bass, modern optimistic tech mood, steady groove with small lifts every 8 bars, ends cleanly at 58 seconds. No vocals.",
+  "length_ms": 58000,
+  "instrumental": true,
+  "generated_at": "2026-12-06"
+ }
+}

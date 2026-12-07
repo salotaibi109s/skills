@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;font-weight:300;src:url(/fonts/cairo-arabic-300-normal.ttf)}
+@font-face{font-family:Cairo;font-weight:900;src:url(/fonts/cairo-arabic-900-normal.ttf)}
+@font-face{font-family:GMono;src:url(/fonts/GeistMono-Regular.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0A1521;font-family:Cairo;color:#E9EEF0}
+#bg{position:absolute;inset:0;background-image:radial-gradient(circle, rgba(60,194,187,0.22) 2.2px, transparent 2.6px);background-size:96px 96px;background-position:12px 0}
+#halo{position:absolute;left:540px;top:760px;width:1100px;height:1100px;margin:-550px;border-radius:50%;background:radial-gradient(circle, rgba(60,194,187,0.16), rgba(60,194,187,0) 65%)}
+#logo{position:absolute;left:540px;top:740px;width:440px;height:440px;margin:-220px;filter:drop-shadow(0 0 50px rgba(60,194,187,.45))}
+#burst{position:absolute;left:540px;top:740px;width:0;height:0}
+#head{position:absolute;top:1070px;left:0;right:0;text-align:center;direction:rtl;font-weight:900;font-size:104px}
+#head span{color:#3CC2BB}
+#chips{position:absolute;top:1260px;left:0;right:0;display:flex;justify-content:center;gap:22px;direction:rtl}
+.chip{padding:10px 34px 16px;border-radius:999px;border:2px solid;font-weight:300;font-size:40px}
+#url{position:absolute;top:1480px;left:0;right:0;text-align:center;font-family:GMono;font-size:64px;letter-spacing:4px}
+#rough{position:absolute;left:140px;top:1410px;width:800px;height:220px;overflow:visible}
+#fade{position:absolute;inset:0;background:#0A1521}
+</style></head><body>
+<div id="bg"></div><div id="halo"></div><div id="burst"></div>
+<img id="logo" src="/brand/logo-badge-round.png">
+<div id="head">عندك شغلة؟ <span>دبّرها!</span></div>
+<div id="chips">
+  <div class="chip" style="border-color:#3CC2BB;color:#3CC2BB">ذكاء اصطناعي</div>
+  <div class="chip" style="border-color:#E6B65C;color:#E6B65C">متاجر</div>
+  <div class="chip" style="border-color:#FF6B5E;color:#FF6B5E">يوتيوب</div>
+</div>
+<div id="url">dabbirha.online</div>
+<svg id="rough"></svg>
+<div id="fade"></div>
+<script type="module">
+import {gsap} from 'gsap';
+import mojs from '@mojs/core';
+import rough from 'roughjs';
+await document.fonts.ready;
+// Rough.js: hand-drawn ellipse around the URL
+const svg = document.getElementById('rough');
+const rc = rough.svg(svg);
+const el = rc.ellipse(400, 110, 760, 190, {stroke: '#E6B65C', strokeWidth: 4, roughness: 1.6, bowing: 2, seed: 4});
+svg.appendChild(el);
+const paths = [...svg.querySelectorAll('path')];
+paths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.dataset.len = L; });
+// mo.js burst behind the logo
+const burst = new mojs.Burst({parent: '#burst', left: 0, top: 0, radius: {210: 560}, count: 20, angle: {0: 40},
+  children: {shape: ['circle', 'line'], fill: ['#3CC2BB', '#E6B65C', '#FF6B5E'], stroke: ['#3CC2BB', '#E6B65C', '#FF6B5E'],
+    strokeWidth: {10: 0}, radius: {26: 4}, scale: {1: 0}, duration: 1100, easing: 'cubic.out'}, isShowEnd: false});
+const ring = new mojs.Shape({parent: '#burst', left: 0, top: 0, shape: 'circle', fill: 'none', stroke: '#3CC2BB', strokeWidth: {14: 0}, radius: {230: 560}, opacity: {0.8: 0}, duration: 900, easing: 'expo.out', isShowEnd: false});
+// GSAP master timeline (paused, seeked per frame)
+const tl = gsap.timeline({paused: true});
+tl.to('#fade', {opacity: 0, duration: 0.4, ease: 'none'}, 0)
+  .from('#bg', {opacity: 0, duration: 0.8}, 0)
+  .from('#logo', {scale: 0.3, opacity: 0, duration: 0.9, ease: 'back.out(1.8)'}, 0.15)
+  .from('#halo', {scale: 0.4, opacity: 0, duration: 1.2, ease: 'expo.out'}, 0.15)
+  .from('#head', {y: 60, opacity: 0, duration: 0.8, ease: 'expo.out'}, 0.7)
+  .from('.chip', {y: 40, opacity: 0, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.12}, 1.0)
+  .from('#url', {opacity: 0, letterSpacing: '24px', duration: 0.9, ease: 'expo.out'}, 1.4)
+  .to(paths, {strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', stagger: 0.15}, 2.0)
+  .to('#logo', {scale: 1.04, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 1}, 2.6)
+  .set({}, {}, 5.5);
+window.renderAt = (t) => {
+  tl.seek(t, false);
+  const bp = Math.max(0, Math.min(1, (t - 0.35) / 1.1)); burst.setProgress(bp);
+  const rp = Math.max(0, Math.min(1, (t - 0.35) / 0.9)); ring.setProgress(rp);
+};
+window.ready = true;
+</script></body></html>

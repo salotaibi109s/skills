@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0A1521;overflow:hidden}canvas{display:block}</style></head>
+<body><script type="module">
+import * as THREE from 'three';
+import {gsap} from 'gsap';
+const W = 1080, H = 1920;
+const E = (n) => gsap.parseEase(n);
+const expoInOut = E('expo.inOut'), expoOut = E('expo.out'), p2in = E('power2.in'), backOut = E('back.out(1.4)');
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setSize(W, H); renderer.setPixelRatio(1); renderer.setClearColor(0x0A1521);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0A1521, 1400, 3600);
+const cam = new THREE.PerspectiveCamera(40, W / H, 10, 8000);
+
+// particles: instanced rings in the three section colours
+const N = 240, COLS = ['#3CC2BB', '#E6B65C', '#FF6B5E'];
+const geo = new THREE.RingGeometry(7, 10, 24);
+const mat = new THREE.MeshBasicMaterial({transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending});
+const mesh = new THREE.InstancedMesh(geo, mat, N);
+const group = new THREE.Group(); group.add(mesh); scene.add(group);
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const P = [];
+for (let i = 0; i < N; i++) {
+  const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = 700 + rnd() * 900;
+  const start = new THREE.Vector3(Math.sqrt(1 - u * u) * Math.cos(th) * r, u * r * 1.4, Math.sqrt(1 - u * u) * Math.sin(th) * r);
+  const a = (i / N) * Math.PI * 2, band = (i % 3) * 26;
+  const target = new THREE.Vector3(Math.cos(a) * (330 + band), Math.sin(a) * (330 + band), (rnd() - 0.5) * 40);
+  P.push({start, target, delay: rnd() * 0.35, col: new THREE.Color(COLS[i % 3]), spin: rnd() * 6});
+  mesh.setColorAt(i, P[i].col);
+}
+// logo + caption planes
+const tl = new THREE.TextureLoader();
+const logoTex = await tl.loadAsync('/brand/logo-badge-round.png'); logoTex.colorSpace = THREE.SRGBColorSpace;
+const logo = new THREE.Mesh(new THREE.PlaneGeometry(440, 440), new THREE.MeshBasicMaterial({map: logoTex, transparent: true, depthWrite: false}));
+scene.add(logo);
+for (const w of [300, 900]) { const f = new FontFace('Cairo', `url(/fonts/cairo-arabic-${w}-normal.ttf)`, {weight: String(w)}); await f.load(); document.fonts.add(f); }
+function textPlane(txt, weight, px, color, w = 1000, h = 200) {
+  const c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2;
+  const g = c.getContext('2d'); g.scale(2, 2); g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = `${weight} ${px}px Cairo`; g.fillStyle = color; g.fillText(txt, w / 2, h / 2);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map: t, transparent: true, depthWrite: false}));
+}
+const head = textPlane('خدمات دبّرها', 900, 104, '#E9EEF0'); head.position.y = -420; scene.add(head);
+const sub = textPlane('ذكاء اصطناعي  ·  متاجر  ·  يوتيوب', 300, 50, '#3CC2BB'); sub.position.y = -540; scene.add(sub);
+const glow = new THREE.Mesh(new THREE.CircleGeometry(520, 64), new THREE.MeshBasicMaterial({color: 0x3CC2BB, transparent: true, opacity: 0, depthWrite: false}));
+glow.position.z = -40; scene.add(glow);
+const fade = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshBasicMaterial({color: 0x0A1521, transparent: true, opacity: 0, depthTest: false}));
+fade.renderOrder = 99; scene.add(fade);
+
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+window.renderAt = (t) => {
+  const k = expoInOut(seg(t, 0, 1.7));
+  cam.position.set(0, lerp(-120, 0, k), lerp(2600, 1900, k)); cam.lookAt(0, -40, 0);
+  group.rotation.set(lerp(0.9, 0, k), lerp(-1.4, 0, k), lerp(0.6, 0, k) + t * 0.15);
+  const burst = expoOut(seg(t, 2.6, 3.4));
+  for (let i = 0; i < N; i++) {
+    const p = P[i], ki = expoInOut(seg(t, p.delay, 1.7 + p.delay * 0.4));
+    v.lerpVectors(p.start, p.target, ki).multiplyScalar(1 + burst * 2.6);
+    q.setFromEuler(new THREE.Euler(0, 0, p.spin + t));
+    const s0 = lerp(1.6, 1, ki) * (1 - burst * 0.6);
+    m4.compose(v, q, sc.set(s0, s0, s0)); mesh.setMatrixAt(i, m4);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  mat.opacity = Math.min(1, t * 3) * (1 - burst);
+  const lk = backOut(seg(t, 1.0, 1.8)); logo.scale.setScalar(lerp(0.55, 1, lk)); logo.material.opacity = seg(t, 1.0, 1.4);
+  glow.material.opacity = 0.10 * seg(t, 1.0, 1.8);
+  const hk = expoOut(seg(t, 1.5, 2.3)); head.position.y = lerp(-470, -420, hk); head.material.opacity = hk;
+  const sk = expoOut(seg(t, 1.8, 2.6)); sub.position.y = lerp(-590, -540, sk); sub.material.opacity = sk;
+  fade.material.opacity = p2in(seg(t, 3.1, 3.5));
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL('image/jpeg', 0.95);
+};
+window.ready = true;
+</script></body></html>

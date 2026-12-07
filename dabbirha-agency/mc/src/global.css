@@ -1,0 +1,9 @@
+@font-face{font-family:Cairo;font-weight:300;src:url(/fonts/cairo-arabic-300-normal.ttf);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:500;src:url(/fonts/cairo-arabic-500-normal.ttf);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:800;src:url(/fonts/cairo-arabic-800-normal.ttf);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:900;src:url(/fonts/cairo-arabic-900-normal.ttf);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:300;src:url(/fonts/cairo-latin-300-normal.ttf);unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:500;src:url(/fonts/cairo-latin-800-normal.ttf);unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:800;src:url(/fonts/cairo-latin-800-normal.ttf);unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:900;src:url(/fonts/cairo-latin-900-normal.ttf);unicode-range:U+0000-00FF}
+@font-face{font-family:GMono;src:url(/fonts/GeistMono-Regular.ttf)}
