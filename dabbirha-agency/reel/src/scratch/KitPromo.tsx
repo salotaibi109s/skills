@@ -185,7 +185,7 @@ const Captions: React.FC<{ f: number; acc: string }> = ({ f, acc }) => {
 
 // ------------------------------------------------------------ scenes (sales arc: proof → long road → shortcut → value stack → who → honesty → offer)
 type SP = { f: number; l: number; d: number; acc: string };
-const THUMBS = ["v0", "v1", "v2", "v3", "v6", "v4"];
+const THUMBS = ["v0", "v1", "v2", "v3", "v5", "v4"];
 const AGENTS: [string, string][] = [["bulb", "مسوّق"], ["pen", "كاتب"], ["film", "مصمم"], ["send", "ناشر"]];
 const Strike: React.FC<{ p: number; size: number }> = ({ p, size }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{ position: "absolute", inset: 0 }}>
