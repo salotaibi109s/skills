@@ -1,0 +1,156 @@
+{
+  "audioDir": "kitpromo",
+  "totalFrames": 2010,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser Al-Jubaili"
+    }
+  },
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H1",
+      "nominalSeconds": 3.5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "ألفين وخمسمية متابع… في أقل من شهر.",
+      "minSeconds": 3.0
+    },
+    {
+      "id": "H2",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وما صوّرت ولا فيديو. كل اللي سويته… كتبت كلمة وحدة.",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "H3",
+      "nominalSeconds": 4.5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والحين… هذي الكلمة، مع الفريق كامل، صارت في ملف واحد.",
+      "minSeconds": 4.0
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 8,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "هذي فيديوهات من الحساب، كلها سواها الفريق. عشرة آلاف لايك… وواحد منها جاب أكثر من ثمانين ألف مشاهدة.",
+      "minSeconds": 7.5
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "داخل الملف أربع وكلاء: مسوّق يجيب الأفكار، وكاتب سكربت، ومصمم موشن، ومسؤول نشر.",
+      "minSeconds": 6.5
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والكلمة؟ بروديوس. تكتبها مع فكرتك… والوكلاء يسلّمون بعض لين يطلع الفيديو. ومعها أمر للأسبوع، وأمر للتقرير.",
+      "minSeconds": 8.5
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "واثنين وعشرين مهارة: هوكات، وسكربتات تيك توك ويوتيوب، وموشن، وكابشن.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "S5",
+      "nominalSeconds": 7.5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وأربعتعش دليل بالعربي، من فتح الحسابات لين تحليل الأرقام، وقالب فيديو جاهز بصوره المصغرة.",
+      "minSeconds": 7.0
+    },
+    {
+      "id": "S6",
+      "nominalSeconds": 5.5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "للأمانة: تحتاج اشتراك كلود وإلفن لابز، والأرقام تختلف من حساب لحساب.",
+      "minSeconds": 5.0
+    },
+    {
+      "id": "S7",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "العرض لفترة محدودة. الرابط في البايو… من متجر دبّرها.",
+      "minSeconds": 4.5
+    }
+  ]
+}
