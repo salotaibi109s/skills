@@ -1,0 +1,172 @@
+{
+  "audioDir": "viralwhy",
+  "totalFrames": 2280,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman - Warm, Clear, Commercial"
+    }
+  },
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H1",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الفيديو اللي سوّاه كلود عن قناتنا… جاب ثلاثة وثمانين ألف مشاهدة.",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "H2",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "بس تدري كم واحد كمّله للآخر؟ أربعة بالمية بس.",
+      "minSeconds": 3.5
+    },
+    {
+      "id": "H3",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "فسألته: كيف فيديو ما أحد كمّله… يجيب ألف وأربعمية متابع؟",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "قال: شوف. متوسط المشاهدة أربعة وعشرين ثانية… والهوك خلص عند ثلاثة وعشرين.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يعني الهوك سوّى شغله… وأول ما بدأ الشرح، الناس طلعت.",
+      "minSeconds": 3.5
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "بس فيه رقم غريب: الحفظ أربعة آلاف وتسعمية… أكثر من اللايكات بألف وأربعمية.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الناس ما كانت تتفرج… كانت تحفظه، ترجع له وقت تحتاجه.",
+      "minSeconds": 3.5
+    },
+    {
+      "id": "S5",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وألف وثلاثمية شاركوه… يعني كل ثلاثة وستين مشاهد، واحد أرسله لأحد.",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "S6",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يعني نجح لأنه مفيد لدرجة إنك ما تبي تضيّعه… مو لأنه ممتع.",
+      "minSeconds": 3.5
+    },
+    {
+      "id": "S7",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وكان فيه غلطة: الوعد اللي في البداية، جوابه جا بعد دقيقة كاملة… وما وصله إلا قلّة.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "S8",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "عشان كذا هالفيديو أقصر بنص دقيقة… والجواب جاكم قبل الثانية ثلاثين.",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "S9",
+      "nominalSeconds": 8,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "احفظه لفيديوك الجاي… واكتب بالتعليقات وش الفيديو اللي تبغى كلود يحلله المرة الجاية… وتابع دبّرها.",
+      "minSeconds": 7.5
+    }
+  ]
+}
