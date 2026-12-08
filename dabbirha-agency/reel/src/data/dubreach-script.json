@@ -1,0 +1,180 @@
+{
+  "audioDir": "dubreach",
+  "totalFrames": 2452,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman - Warm, Clear, Commercial"
+    }
+  },
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الطبّاخ جيمي أوليفر… أضاف لفيديوهاته صوت بثلاث لغات ثانية.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "H2",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والمشاهدات على النسخ الجديدة… صارت ثلاث أضعاف.",
+      "minSeconds": 3.5
+    },
+    {
+      "id": "H3",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والحين نفس الشي تسويه ببلاش… بالذكاء الاصطناعي، من داخل يوتيوب.",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الذكاء الاصطناعي يساعدك في ثلاث أماكن: الفكرة، والإنتاج… والانتشار.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وأغلب الناس تستخدمه في أول ثنتين… وتنسى الثالثة، وهي اللي تجيب ناس جدد.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "يوتيوب يقول: القنوات اللي أضافت لغات… أكثر من ربع وقت المشاهدة جاها من اللغات المضافة.",
+      "minSeconds": 6.5
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 8,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "والدبلجة التلقائية فيها سبعة وعشرين لغة… والعربي منها. يترجم كلامك للإنجليزي، ويحاول يحافظ على نبرة صوتك.",
+      "minSeconds": 7.5
+    },
+    {
+      "id": "S5",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "الطريقة: افتح يوتيوب ستوديو، الإعدادات، المحتوى… الدبلجة التلقائية.",
+      "minSeconds": 5.5
+    },
+    {
+      "id": "S6",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "واختر النشر يدوياً… عشان تسمعها قبل ما تنزل.",
+      "minSeconds": 3.5
+    },
+    {
+      "id": "S7",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "لأن الدبلجة ما تنعدّل. إذا فيها غلط، ترفضها… أو تخلي أحد يعرف اللغة يسمعها.",
+      "minSeconds": 6.5
+    },
+    {
+      "id": "S8",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وابدأ بفيديو يشرح شي عام… مو نكتة محلية ما تنفهم برّا.",
+      "minSeconds": 4.5
+    },
+    {
+      "id": "S9",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "وبعد أسبوعين، قارن مشاهداته بفيديوهاتك الثانية.",
+      "minSeconds": 3.5
+    },
+    {
+      "id": "S10",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "احفظ الفيديو… والخطوات كاملة في الوصف. وتابع دبّرها.",
+      "minSeconds": 5.5
+    }
+  ]
+}

@@ -86,6 +86,7 @@ import { ClaudeGuide, ClaudeGuideThumb, claudeGuideTimeline } from "./scratch/Cl
 import { ClaudeGuide2, ClaudeGuide2Thumb, claudeGuide2Timeline } from "./scratch/ClaudeGuide2";
 import { Plugins5, Plugins5Thumb, plugins5Timeline } from "./scratch/Plugins5";
 import { ViralWhy, ViralWhyThumb, viralWhyTimeline } from "./scratch/ViralWhy";
+import { DubReach, DubThumbA, DubThumbB, DubThumbC, dubTimeline } from "./scratch/DubReach";
 import { ProductSellers, ProductSellersThumb, sellersTimeline } from "./scratch/ProductSellers";
 import { AdBoard, AD_BOARD_COUNT } from "./scratch/AdBoard";
 import { DabbirhaAd, DabbirhaAdThumb, dabadTimeline } from "./scratch/DabbirhaAd";
@@ -393,6 +394,10 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Plugins5Thumb" component={Plugins5Thumb} width={1080} height={1920} />
       <Composition id="ViralWhy" component={ViralWhy} durationInFrames={viralWhyTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="ViralWhyThumb" component={ViralWhyThumb} width={1080} height={1920} />
+      <Composition id="DubReach" component={DubReach} durationInFrames={dubTimeline.durationInFrames} fps={30} width={1080} height={1920} />
+      <Still id="DubThumbA" component={DubThumbA} width={1080} height={1920} />
+      <Still id="DubThumbB" component={DubThumbB} width={1080} height={1920} />
+      <Still id="DubThumbC" component={DubThumbC} width={1080} height={1920} />
       <Composition id="ProductSellers" component={ProductSellers} durationInFrames={sellersTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="ProductSellersThumb" component={ProductSellersThumb} width={1080} height={1920} />
       <Composition id="AdBoard" component={AdBoard} durationInFrames={AD_BOARD_COUNT} fps={30} width={1080} height={1920} />
