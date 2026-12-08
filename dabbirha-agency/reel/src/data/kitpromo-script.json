@@ -1,6 +1,6 @@
 {
   "audioDir": "kitpromo",
-  "totalFrames": 2010,
+  "totalFrames": 1860,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -82,59 +82,59 @@
     },
     {
       "id": "H2",
-      "nominalSeconds": 5,
+      "nominalSeconds": 4.5,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "وما صوّرت ولا فيديو. كل اللي سويته… كتبت كلمة وحدة.",
-      "minSeconds": 4.5
+      "tts": "بدون ما أصوّر ولا فيديو… ولا أمونتج، ولا أكتب سكربت.",
+      "minSeconds": 4.0
     },
     {
       "id": "H3",
       "nominalSeconds": 4.5,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "والحين… هذي الكلمة، مع الفريق كامل، صارت في ملف واحد.",
+      "tts": "فريق ذكاء اصطناعي يسوي كل شي… والحين أعطيك الفريق نفسه.",
       "minSeconds": 4.0
     },
     {
       "id": "S1",
-      "nominalSeconds": 8,
-      "leadSeconds": 0.12,
-      "transitionFrames": 0,
-      "tts": "هذي فيديوهات من الحساب، كلها سواها الفريق. عشرة آلاف لايك… وواحد منها جاب أكثر من ثمانين ألف مشاهدة.",
-      "minSeconds": 7.5
-    },
-    {
-      "id": "S2",
-      "nominalSeconds": 7,
-      "leadSeconds": 0.12,
-      "transitionFrames": 0,
-      "tts": "داخل الملف أربع وكلاء: مسوّق يجيب الأفكار، وكاتب سكربت، ومصمم موشن، ومسؤول نشر.",
-      "minSeconds": 6.5
-    },
-    {
-      "id": "S3",
-      "nominalSeconds": 9,
-      "leadSeconds": 0.12,
-      "transitionFrames": 0,
-      "tts": "والكلمة؟ بروديوس. تكتبها مع فكرتك… والوكلاء يسلّمون بعض لين يطلع الفيديو. ومعها أمر للأسبوع، وأمر للتقرير.",
-      "minSeconds": 8.5
-    },
-    {
-      "id": "S4",
       "nominalSeconds": 6,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "واثنين وعشرين مهارة: هوكات، وسكربتات تيك توك ويوتيوب، وموشن، وكابشن.",
+      "tts": "هذي فيديوهات الحساب: عشرة آلاف لايك… وواحد منها فوق الثمانين ألف مشاهدة.",
       "minSeconds": 5.5
     },
     {
-      "id": "S5",
+      "id": "P1",
+      "nominalSeconds": 5.5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "أنا بنيته في ثمنتعش يوم، ومية وثمانية وستين تعديل… وأخطاء كثير.",
+      "minSeconds": 5.0
+    },
+    {
+      "id": "P2",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "أنت تبدأ من حيث وقفت: تجهّزه مرة وحدة، وبعدها تكتب فكرتك… ويطلع لك فيديو جاهز.",
+      "minSeconds": 6.5
+    },
+    {
+      "id": "V1",
       "nominalSeconds": 7.5,
       "leadSeconds": 0.12,
       "transitionFrames": 0,
-      "tts": "وأربعتعش دليل بالعربي، من فتح الحسابات لين تحليل الأرقام، وقالب فيديو جاهز بصوره المصغرة.",
+      "tts": "داخل الملف: أربع وكلاء، وثلاث أوامر، واثنين وعشرين مهارة، وأربعتعش دليل بالعربي، وقالب فيديو جاهز.",
       "minSeconds": 7.0
+    },
+    {
+      "id": "W1",
+      "nominalSeconds": 5.5,
+      "leadSeconds": 0.12,
+      "transitionFrames": 0,
+      "tts": "إذا عندك فكرة قناة… وما تبي تطلع بوجهك، ولا عندك فريق… هذا الملف لك.",
+      "minSeconds": 5.0
     },
     {
       "id": "S6",

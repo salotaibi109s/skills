@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "durationInFrames": 2010,
+  "durationInFrames": 1860,
   "estimated": true,
   "audio": {
     "vo": false,
@@ -63,150 +63,150 @@
     {
       "id": "H2",
       "from": 115,
+      "durationInFrames": 160,
+      "transitionFrames": 0,
+      "voFrom": 4,
+      "voDurationInFrames": 156,
+      "words": [
+        {
+          "text": "بدون",
+          "raw": "بدون",
+          "start": 4,
+          "end": 15
+        },
+        {
+          "text": "ما",
+          "raw": "ما",
+          "start": 17,
+          "end": 24
+        },
+        {
+          "text": "أصوّر",
+          "raw": "أصوّر",
+          "start": 26,
+          "end": 39
+        },
+        {
+          "text": "ولا",
+          "raw": "ولا",
+          "start": 41,
+          "end": 50
+        },
+        {
+          "text": "فيديو",
+          "raw": "فيديو…",
+          "start": 52,
+          "end": 65
+        },
+        {
+          "text": "ولا",
+          "raw": "ولا",
+          "start": 79,
+          "end": 88
+        },
+        {
+          "text": "أمونتج",
+          "raw": "أمونتج،",
+          "start": 90,
+          "end": 105
+        },
+        {
+          "text": "ولا",
+          "raw": "ولا",
+          "start": 111,
+          "end": 120
+        },
+        {
+          "text": "أكتب",
+          "raw": "أكتب",
+          "start": 122,
+          "end": 133
+        },
+        {
+          "text": "سكربت",
+          "raw": "سكربت.",
+          "start": 135,
+          "end": 148
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "from": 275,
       "durationInFrames": 163,
       "transitionFrames": 0,
       "voFrom": 4,
       "voDurationInFrames": 159,
       "words": [
         {
-          "text": "وما",
-          "raw": "وما",
+          "text": "فريق",
+          "raw": "فريق",
           "start": 4,
-          "end": 13
+          "end": 15
         },
         {
-          "text": "صوّرت",
-          "raw": "صوّرت",
-          "start": 15,
+          "text": "ذكاء",
+          "raw": "ذكاء",
+          "start": 17,
           "end": 28
         },
         {
-          "text": "ولا",
-          "raw": "ولا",
+          "text": "اصطناعي",
+          "raw": "اصطناعي",
           "start": 30,
-          "end": 39
+          "end": 46
         },
         {
-          "text": "فيديو",
-          "raw": "فيديو.",
-          "start": 41,
-          "end": 54
+          "text": "يسوي",
+          "raw": "يسوي",
+          "start": 48,
+          "end": 59
         },
         {
           "text": "كل",
           "raw": "كل",
-          "start": 65,
-          "end": 72
+          "start": 61,
+          "end": 68
         },
         {
-          "text": "اللي",
-          "raw": "اللي",
-          "start": 74,
-          "end": 85
+          "text": "شي",
+          "raw": "شي…",
+          "start": 70,
+          "end": 77
         },
         {
-          "text": "سويته",
-          "raw": "سويته…",
-          "start": 87,
-          "end": 100
+          "text": "والحين",
+          "raw": "والحين",
+          "start": 92,
+          "end": 107
         },
         {
-          "text": "كتبت",
-          "raw": "كتبت",
-          "start": 114,
-          "end": 125
+          "text": "أعطيك",
+          "raw": "أعطيك",
+          "start": 108,
+          "end": 121
         },
         {
-          "text": "كلمة",
-          "raw": "كلمة",
-          "start": 127,
+          "text": "الفريق",
+          "raw": "الفريق",
+          "start": 123,
           "end": 138
         },
         {
-          "text": "وحدة",
-          "raw": "وحدة.",
+          "text": "نفسه",
+          "raw": "نفسه.",
           "start": 140,
           "end": 151
         }
       ]
     },
     {
-      "id": "H3",
-      "from": 278,
-      "durationInFrames": 165,
-      "transitionFrames": 0,
-      "voFrom": 4,
-      "voDurationInFrames": 161,
-      "words": [
-        {
-          "text": "والحين",
-          "raw": "والحين…",
-          "start": 4,
-          "end": 19
-        },
-        {
-          "text": "هذي",
-          "raw": "هذي",
-          "start": 33,
-          "end": 42
-        },
-        {
-          "text": "الكلمة",
-          "raw": "الكلمة،",
-          "start": 44,
-          "end": 59
-        },
-        {
-          "text": "مع",
-          "raw": "مع",
-          "start": 65,
-          "end": 73
-        },
-        {
-          "text": "الفريق",
-          "raw": "الفريق",
-          "start": 75,
-          "end": 89
-        },
-        {
-          "text": "كامل",
-          "raw": "كامل،",
-          "start": 91,
-          "end": 102
-        },
-        {
-          "text": "صارت",
-          "raw": "صارت",
-          "start": 109,
-          "end": 120
-        },
-        {
-          "text": "في",
-          "raw": "في",
-          "start": 122,
-          "end": 129
-        },
-        {
-          "text": "ملف",
-          "raw": "ملف",
-          "start": 131,
-          "end": 140
-        },
-        {
-          "text": "واحد",
-          "raw": "واحد.",
-          "start": 142,
-          "end": 153
-        }
-      ]
-    },
-    {
       "id": "S1",
-      "from": 443,
-      "durationInFrames": 286,
+      "from": 438,
+      "durationInFrames": 200,
       "transitionFrames": 0,
       "voFrom": 4,
-      "voDurationInFrames": 281,
+      "voDurationInFrames": 195,
       "words": [
         {
           "text": "هذي",
@@ -221,110 +221,250 @@
           "end": 33
         },
         {
-          "text": "من",
-          "raw": "من",
-          "start": 35,
-          "end": 43
-        },
-        {
           "text": "الحساب",
-          "raw": "الحساب،",
-          "start": 44,
-          "end": 59
-        },
-        {
-          "text": "كلها",
-          "raw": "كلها",
-          "start": 66,
-          "end": 77
-        },
-        {
-          "text": "سواها",
-          "raw": "سواها",
-          "start": 79,
-          "end": 91
-        },
-        {
-          "text": "الفريق",
-          "raw": "الفريق.",
-          "start": 93,
-          "end": 108
+          "raw": "الحساب:",
+          "start": 35,
+          "end": 50
         },
         {
           "text": "عشرة",
           "raw": "عشرة",
-          "start": 119,
-          "end": 130
+          "start": 52,
+          "end": 63
         },
         {
           "text": "آلاف",
           "raw": "آلاف",
-          "start": 132,
-          "end": 143
+          "start": 65,
+          "end": 76
         },
         {
           "text": "لايك",
           "raw": "لايك…",
-          "start": 145,
-          "end": 156
+          "start": 78,
+          "end": 89
         },
         {
           "text": "وواحد",
           "raw": "وواحد",
-          "start": 171,
-          "end": 183
+          "start": 103,
+          "end": 116
         },
         {
           "text": "منها",
           "raw": "منها",
-          "start": 185,
-          "end": 196
+          "start": 118,
+          "end": 129
         },
         {
-          "text": "جاب",
-          "raw": "جاب",
-          "start": 198,
-          "end": 207
+          "text": "فوق",
+          "raw": "فوق",
+          "start": 130,
+          "end": 140
         },
         {
-          "text": "أكثر",
-          "raw": "أكثر",
-          "start": 209,
-          "end": 220
-        },
-        {
-          "text": "من",
-          "raw": "من",
-          "start": 222,
-          "end": 229
-        },
-        {
-          "text": "ثمانين",
-          "raw": "ثمانين",
-          "start": 231,
-          "end": 246
+          "text": "الثمانين",
+          "raw": "الثمانين",
+          "start": 141,
+          "end": 160
         },
         {
           "text": "ألف",
           "raw": "ألف",
-          "start": 248,
-          "end": 257
+          "start": 162,
+          "end": 171
         },
         {
           "text": "مشاهدة",
           "raw": "مشاهدة.",
-          "start": 259,
-          "end": 273
+          "start": 173,
+          "end": 187
         }
       ]
     },
     {
-      "id": "S2",
-      "from": 729,
-      "durationInFrames": 214,
+      "id": "P1",
+      "from": 638,
+      "durationInFrames": 184,
       "transitionFrames": 0,
       "voFrom": 4,
-      "voDurationInFrames": 210,
+      "voDurationInFrames": 180,
+      "words": [
+        {
+          "text": "أنا",
+          "raw": "أنا",
+          "start": 4,
+          "end": 13
+        },
+        {
+          "text": "بنيته",
+          "raw": "بنيته",
+          "start": 15,
+          "end": 28
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 30,
+          "end": 37
+        },
+        {
+          "text": "ثمنتعش",
+          "raw": "ثمنتعش",
+          "start": 39,
+          "end": 54
+        },
+        {
+          "text": "يوم",
+          "raw": "يوم،",
+          "start": 55,
+          "end": 65
+        },
+        {
+          "text": "ومية",
+          "raw": "ومية",
+          "start": 71,
+          "end": 82
+        },
+        {
+          "text": "وثمانية",
+          "raw": "وثمانية",
+          "start": 84,
+          "end": 101
+        },
+        {
+          "text": "وستين",
+          "raw": "وستين",
+          "start": 102,
+          "end": 115
+        },
+        {
+          "text": "تعديل",
+          "raw": "تعديل…",
+          "start": 117,
+          "end": 130
+        },
+        {
+          "text": "وأخطاء",
+          "raw": "وأخطاء",
+          "start": 144,
+          "end": 159
+        },
+        {
+          "text": "كثير",
+          "raw": "كثير.",
+          "start": 161,
+          "end": 172
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "from": 822,
+      "durationInFrames": 223,
+      "transitionFrames": 0,
+      "voFrom": 4,
+      "voDurationInFrames": 220,
+      "words": [
+        {
+          "text": "أنت",
+          "raw": "أنت",
+          "start": 4,
+          "end": 13
+        },
+        {
+          "text": "تبدأ",
+          "raw": "تبدأ",
+          "start": 15,
+          "end": 26
+        },
+        {
+          "text": "من",
+          "raw": "من",
+          "start": 28,
+          "end": 35
+        },
+        {
+          "text": "حيث",
+          "raw": "حيث",
+          "start": 37,
+          "end": 46
+        },
+        {
+          "text": "وقفت",
+          "raw": "وقفت:",
+          "start": 48,
+          "end": 59
+        },
+        {
+          "text": "تجهّزه",
+          "raw": "تجهّزه",
+          "start": 61,
+          "end": 76
+        },
+        {
+          "text": "مرة",
+          "raw": "مرة",
+          "start": 77,
+          "end": 87
+        },
+        {
+          "text": "وحدة",
+          "raw": "وحدة،",
+          "start": 88,
+          "end": 99
+        },
+        {
+          "text": "وبعدها",
+          "raw": "وبعدها",
+          "start": 106,
+          "end": 121
+        },
+        {
+          "text": "تكتب",
+          "raw": "تكتب",
+          "start": 123,
+          "end": 134
+        },
+        {
+          "text": "فكرتك",
+          "raw": "فكرتك…",
+          "start": 135,
+          "end": 148
+        },
+        {
+          "text": "ويطلع",
+          "raw": "ويطلع",
+          "start": 163,
+          "end": 176
+        },
+        {
+          "text": "لك",
+          "raw": "لك",
+          "start": 177,
+          "end": 185
+        },
+        {
+          "text": "فيديو",
+          "raw": "فيديو",
+          "start": 186,
+          "end": 199
+        },
+        {
+          "text": "جاهز",
+          "raw": "جاهز.",
+          "start": 201,
+          "end": 212
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "from": 1045,
+      "durationInFrames": 259,
+      "transitionFrames": 0,
+      "voFrom": 4,
+      "voDurationInFrames": 255,
       "words": [
         {
           "text": "داخل",
@@ -334,7 +474,7 @@
         },
         {
           "text": "الملف",
-          "raw": "الملف",
+          "raw": "الملف:",
           "start": 17,
           "end": 30
         },
@@ -346,340 +486,176 @@
         },
         {
           "text": "وكلاء",
-          "raw": "وكلاء:",
+          "raw": "وكلاء،",
           "start": 44,
           "end": 57
         },
         {
-          "text": "مسوّق",
-          "raw": "مسوّق",
-          "start": 59,
-          "end": 72
+          "text": "وثلاث",
+          "raw": "وثلاث",
+          "start": 64,
+          "end": 77
         },
         {
-          "text": "يجيب",
-          "raw": "يجيب",
-          "start": 74,
-          "end": 85
+          "text": "أوامر",
+          "raw": "أوامر،",
+          "start": 79,
+          "end": 91
         },
-        {
-          "text": "الأفكار",
-          "raw": "الأفكار،",
-          "start": 87,
-          "end": 103
-        },
-        {
-          "text": "وكاتب",
-          "raw": "وكاتب",
-          "start": 110,
-          "end": 123
-        },
-        {
-          "text": "سكربت",
-          "raw": "سكربت،",
-          "start": 125,
-          "end": 137
-        },
-        {
-          "text": "ومصمم",
-          "raw": "ومصمم",
-          "start": 144,
-          "end": 157
-        },
-        {
-          "text": "موشن",
-          "raw": "موشن،",
-          "start": 159,
-          "end": 170
-        },
-        {
-          "text": "ومسؤول",
-          "raw": "ومسؤول",
-          "start": 176,
-          "end": 191
-        },
-        {
-          "text": "نشر",
-          "raw": "نشر.",
-          "start": 193,
-          "end": 202
-        }
-      ]
-    },
-    {
-      "id": "S3",
-      "from": 943,
-      "durationInFrames": 305,
-      "transitionFrames": 0,
-      "voFrom": 4,
-      "voDurationInFrames": 301,
-      "words": [
-        {
-          "text": "والكلمة",
-          "raw": "والكلمة؟",
-          "start": 4,
-          "end": 21
-        },
-        {
-          "text": "بروديوس",
-          "raw": "بروديوس.",
-          "start": 32,
-          "end": 49
-        },
-        {
-          "text": "تكتبها",
-          "raw": "تكتبها",
-          "start": 60,
-          "end": 75
-        },
-        {
-          "text": "مع",
-          "raw": "مع",
-          "start": 77,
-          "end": 84
-        },
-        {
-          "text": "فكرتك",
-          "raw": "فكرتك…",
-          "start": 86,
-          "end": 99
-        },
-        {
-          "text": "والوكلاء",
-          "raw": "والوكلاء",
-          "start": 113,
-          "end": 132
-        },
-        {
-          "text": "يسلّمون",
-          "raw": "يسلّمون",
-          "start": 133,
-          "end": 150
-        },
-        {
-          "text": "بعض",
-          "raw": "بعض",
-          "start": 152,
-          "end": 161
-        },
-        {
-          "text": "لين",
-          "raw": "لين",
-          "start": 163,
-          "end": 172
-        },
-        {
-          "text": "يطلع",
-          "raw": "يطلع",
-          "start": 174,
-          "end": 185
-        },
-        {
-          "text": "الفيديو",
-          "raw": "الفيديو.",
-          "start": 187,
-          "end": 203
-        },
-        {
-          "text": "ومعها",
-          "raw": "ومعها",
-          "start": 215,
-          "end": 227
-        },
-        {
-          "text": "أمر",
-          "raw": "أمر",
-          "start": 229,
-          "end": 238
-        },
-        {
-          "text": "للأسبوع",
-          "raw": "للأسبوع،",
-          "start": 240,
-          "end": 257
-        },
-        {
-          "text": "وأمر",
-          "raw": "وأمر",
-          "start": 263,
-          "end": 274
-        },
-        {
-          "text": "للتقرير",
-          "raw": "للتقرير.",
-          "start": 276,
-          "end": 293
-        }
-      ]
-    },
-    {
-      "id": "S4",
-      "from": 1248,
-      "durationInFrames": 183,
-      "transitionFrames": 0,
-      "voFrom": 4,
-      "voDurationInFrames": 179,
-      "words": [
         {
           "text": "واثنين",
           "raw": "واثنين",
-          "start": 4,
-          "end": 19
+          "start": 98,
+          "end": 113
         },
         {
           "text": "وعشرين",
           "raw": "وعشرين",
-          "start": 21,
-          "end": 35
+          "start": 115,
+          "end": 129
         },
         {
           "text": "مهارة",
-          "raw": "مهارة:",
-          "start": 37,
-          "end": 50
+          "raw": "مهارة،",
+          "start": 131,
+          "end": 144
         },
-        {
-          "text": "هوكات",
-          "raw": "هوكات،",
-          "start": 52,
-          "end": 65
-        },
-        {
-          "text": "وسكربتات",
-          "raw": "وسكربتات",
-          "start": 71,
-          "end": 90
-        },
-        {
-          "text": "تيك",
-          "raw": "تيك",
-          "start": 92,
-          "end": 101
-        },
-        {
-          "text": "توك",
-          "raw": "توك",
-          "start": 103,
-          "end": 112
-        },
-        {
-          "text": "ويوتيوب",
-          "raw": "ويوتيوب،",
-          "start": 114,
-          "end": 130
-        },
-        {
-          "text": "وموشن",
-          "raw": "وموشن،",
-          "start": 137,
-          "end": 150
-        },
-        {
-          "text": "وكابشن",
-          "raw": "وكابشن.",
-          "start": 156,
-          "end": 171
-        }
-      ]
-    },
-    {
-      "id": "S5",
-      "from": 1431,
-      "durationInFrames": 235,
-      "transitionFrames": 0,
-      "voFrom": 4,
-      "voDurationInFrames": 231,
-      "words": [
         {
           "text": "وأربعتعش",
           "raw": "وأربعتعش",
-          "start": 4,
-          "end": 22
+          "start": 151,
+          "end": 169
         },
         {
           "text": "دليل",
           "raw": "دليل",
-          "start": 24,
-          "end": 35
+          "start": 171,
+          "end": 182
         },
         {
           "text": "بالعربي",
           "raw": "بالعربي،",
-          "start": 37,
-          "end": 54
-        },
-        {
-          "text": "من",
-          "raw": "من",
-          "start": 60,
-          "end": 68
-        },
-        {
-          "text": "فتح",
-          "raw": "فتح",
-          "start": 69,
-          "end": 79
-        },
-        {
-          "text": "الحسابات",
-          "raw": "الحسابات",
-          "start": 80,
-          "end": 99
-        },
-        {
-          "text": "لين",
-          "raw": "لين",
-          "start": 101,
-          "end": 110
-        },
-        {
-          "text": "تحليل",
-          "raw": "تحليل",
-          "start": 112,
-          "end": 125
-        },
-        {
-          "text": "الأرقام",
-          "raw": "الأرقام،",
-          "start": 126,
-          "end": 143
+          "start": 184,
+          "end": 200
         },
         {
           "text": "وقالب",
           "raw": "وقالب",
-          "start": 150,
-          "end": 163
+          "start": 207,
+          "end": 220
         },
         {
           "text": "فيديو",
           "raw": "فيديو",
-          "start": 164,
-          "end": 177
+          "start": 222,
+          "end": 235
         },
         {
           "text": "جاهز",
-          "raw": "جاهز",
-          "start": 179,
-          "end": 190
+          "raw": "جاهز.",
+          "start": 236,
+          "end": 247
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "from": 1304,
+      "durationInFrames": 214,
+      "transitionFrames": 0,
+      "voFrom": 4,
+      "voDurationInFrames": 211,
+      "words": [
+        {
+          "text": "إذا",
+          "raw": "إذا",
+          "start": 4,
+          "end": 13
         },
         {
-          "text": "بصوره",
-          "raw": "بصوره",
-          "start": 192,
-          "end": 205
+          "text": "عندك",
+          "raw": "عندك",
+          "start": 15,
+          "end": 26
         },
         {
-          "text": "المصغرة",
-          "raw": "المصغرة.",
-          "start": 207,
-          "end": 223
+          "text": "فكرة",
+          "raw": "فكرة",
+          "start": 28,
+          "end": 39
+        },
+        {
+          "text": "قناة",
+          "raw": "قناة…",
+          "start": 41,
+          "end": 52
+        },
+        {
+          "text": "وما",
+          "raw": "وما",
+          "start": 66,
+          "end": 75
+        },
+        {
+          "text": "تبي",
+          "raw": "تبي",
+          "start": 77,
+          "end": 86
+        },
+        {
+          "text": "تطلع",
+          "raw": "تطلع",
+          "start": 88,
+          "end": 99
+        },
+        {
+          "text": "بوجهك",
+          "raw": "بوجهك،",
+          "start": 101,
+          "end": 114
+        },
+        {
+          "text": "ولا",
+          "raw": "ولا",
+          "start": 120,
+          "end": 130
+        },
+        {
+          "text": "عندك",
+          "raw": "عندك",
+          "start": 131,
+          "end": 142
+        },
+        {
+          "text": "فريق",
+          "raw": "فريق…",
+          "start": 144,
+          "end": 155
+        },
+        {
+          "text": "هذا",
+          "raw": "هذا",
+          "start": 170,
+          "end": 179
+        },
+        {
+          "text": "الملف",
+          "raw": "الملف",
+          "start": 181,
+          "end": 194
+        },
+        {
+          "text": "لك",
+          "raw": "لك.",
+          "start": 195,
+          "end": 203
         }
       ]
     },
     {
       "id": "S6",
-      "from": 1666,
-      "durationInFrames": 181,
+      "from": 1518,
+      "durationInFrames": 180,
       "transitionFrames": 0,
       "voFrom": 4,
       "voDurationInFrames": 177,
@@ -754,8 +730,8 @@
     },
     {
       "id": "S7",
-      "from": 1847,
-      "durationInFrames": 163,
+      "from": 1698,
+      "durationInFrames": 162,
       "transitionFrames": 0,
       "voFrom": 4,
       "voDurationInFrames": 159,
@@ -824,39 +800,39 @@
     ],
     [
       119,
-      266
+      263
     ],
     [
-      282,
-      431
+      279,
+      426
     ],
     [
-      447,
-      716
+      442,
+      625
     ],
     [
-      733,
-      931
+      642,
+      810
     ],
     [
-      947,
-      1236
+      826,
+      1034
     ],
     [
-      1252,
-      1419
+      1049,
+      1292
     ],
     [
-      1435,
-      1654
+      1308,
+      1507
     ],
     [
-      1670,
-      1835
+      1522,
+      1687
     ],
     [
-      1851,
-      1998
+      1702,
+      1849
     ]
   ]
 }
