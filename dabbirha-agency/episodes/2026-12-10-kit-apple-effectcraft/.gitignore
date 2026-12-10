@@ -1,8 +1,8 @@
-silent*.mp4
-audio*.wav
-steps*.json
 *.ecproj
-run*.log
-pv/
-video-v2.mp4
+audio*.wav
 music*.wav
+pv/
+run*.log
+silent*.mp4
+steps*.json
+video-v2.mp4

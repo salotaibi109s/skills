@@ -22,6 +22,8 @@ SR = 44100
 cues = json.load(open(HERE / "cues3.json"))
 TL = json.load(open(REEL / "src/data/kitapple-timeline3.json"))
 N = int(SR * cues["duration"])
+import sys
+MUSIC = sys.argv[1] if len(sys.argv) > 1 else "music2.wav"
 
 
 def load(path, trim=None):
@@ -68,7 +70,7 @@ for i, v in enumerate(act):
     env[i] = acc
 
 # ---- music bed ------------------------------------------------------------
-mus = load(HERE / "music2.wav")[:N]
+mus = load(HERE / MUSIC)[:N]
 mus = np.pad(mus, (0, N - len(mus)))
 mus *= V / rms(mus)
 mus_gain = db(-10) + (db(-16) - db(-10)) * env
