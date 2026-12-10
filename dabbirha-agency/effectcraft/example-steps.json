@@ -1,0 +1,9 @@
+[
+ {"command":"comp.new","params":{"name":"Test","width":1080,"height":1920,"frameRate":30,"duration":3,"background":"#07070C","open":true}},
+ {"command":"layer.newText","params":{"text":"دبّرها","position":[540,960],"size":220,"fill":"#FF7A59","justify":"center","direction":"rtl"}},
+ {"command":"prop.addKey","params":{"path":"transform/scale","time":0,"timeBase":"comp","value":[0,0]}},
+ {"command":"prop.addKey","params":{"path":"transform/scale","time":0.6,"timeBase":"comp","value":[100,100]}},
+ {"command":"prop.addKey","params":{"path":"transform/opacity","time":0,"timeBase":"comp","value":0}},
+ {"command":"prop.addKey","params":{"path":"transform/opacity","time":0.6,"timeBase":"comp","value":100}},
+ {"command":"file.saveAs","params":{"path":"test.ecproj"}}
+]
