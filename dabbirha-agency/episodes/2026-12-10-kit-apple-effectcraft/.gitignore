@@ -5,3 +5,4 @@ steps*.json
 run*.log
 pv/
 video-v2.mp4
+music*.wav
