@@ -1,0 +1,172 @@
+{
+ "audioDir": "kitapple",
+ "totalFrames": 2160,
+ "tailSeconds": 0.6,
+ "voice": {
+  "preferredModels": [
+   "eleven_v4",
+   "eleven_multilingual_v2"
+  ],
+  "settings": {
+   "stability": 0.45,
+   "similarity_boost": 0.8,
+   "style": 0.45,
+   "use_speaker_boost": true,
+   "speed": 1.0
+  },
+  "chosen": {
+   "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+   "name": "Nasser Al-Jubaili"
+  }
+ },
+ "sfx": [
+  {
+   "id": "boing"
+  },
+  {
+   "id": "check"
+  },
+  {
+   "id": "ding"
+  },
+  {
+   "id": "enter"
+  },
+  {
+   "id": "glitch"
+  },
+  {
+   "id": "impact"
+  },
+  {
+   "id": "level"
+  },
+  {
+   "id": "pop"
+  },
+  {
+   "id": "riser"
+  },
+  {
+   "id": "sparkle"
+  },
+  {
+   "id": "swish"
+  },
+  {
+   "id": "thud"
+  },
+  {
+   "id": "tick"
+  },
+  {
+   "id": "type"
+  },
+  {
+   "id": "whoosh"
+  }
+ ],
+ "music": [
+  {
+   "id": "calm"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "A1",
+   "nominalSeconds": 4,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "كل فيديو ناجح تشوفه… وراه فريق كامل.",
+   "minSeconds": 3.2
+  },
+  {
+   "id": "A2",
+   "nominalSeconds": 6,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "كاتب يكتب الهوك، ومصمم يحرّك كل كلمة، ومسوّق يدوّر الفكرة، وناشر يختار الوقت.",
+   "minSeconds": 4.800000000000001
+  },
+  {
+   "id": "A3",
+   "nominalSeconds": 4,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "طيب… وش لو الفريق كله، يجيك في ملف واحد؟",
+   "minSeconds": 3.2
+  },
+  {
+   "id": "A4",
+   "nominalSeconds": 3,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "هذي… حزمة وكالة المحتوى.",
+   "minSeconds": 2.4000000000000004
+  },
+  {
+   "id": "A5",
+   "nominalSeconds": 7,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "أربع وكلاء ذكاء اصطناعي: مسوّق يحلل، وكاتب يكتب بلهجتك، ومصمم موشن، ومسؤول نشر يجدول عنك.",
+   "minSeconds": 5.6000000000000005
+  },
+  {
+   "id": "A6",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "وثلاث أوامر جاهزة… تكتب برودوس مع فكرتك، والفريق يشتغل.",
+   "minSeconds": 4.0
+  },
+  {
+   "id": "A7",
+   "nominalSeconds": 4,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "واثنين وعشرين مهارة: هوكات، وسكربتات، وموشن، وكابشن.",
+   "minSeconds": 3.2
+  },
+  {
+   "id": "A8",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "من الفكرة… للسكربت والصوت… للموشن… لين يوصل جاهز للنشر.",
+   "minSeconds": 4.0
+  },
+  {
+   "id": "A9",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "ومعها أربعتعش دليل بالعربي، يمشي معك خطوة بخطوة من الصفر.",
+   "minSeconds": 4.0
+  },
+  {
+   "id": "A10",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "وقالب فيديو جاهز، وسكربتات الصوت والموسيقى، وبرومت يبني لك الوكالة كاملة.",
+   "minSeconds": 4.0
+  },
+  {
+   "id": "A11",
+   "nominalSeconds": 3.5,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "بدون تصوير. بدون مونتاج. بدون توظيف.",
+   "minSeconds": 2.8000000000000003
+  },
+  {
+   "id": "A12",
+   "nominalSeconds": 4,
+   "leadSeconds": 0.15,
+   "transitionFrames": 0,
+   "tts": "حزمة وكالة المحتوى… الرابط في البايو، من متجر دبّرها.",
+   "minSeconds": 3.2
+  }
+ ]
+}

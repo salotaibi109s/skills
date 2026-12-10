@@ -1,5 +1,7 @@
-silent.mp4
-audio.wav
-steps.json
-kit-apple.ecproj
-*.ecproj.*
+silent*.mp4
+audio*.wav
+steps*.json
+*.ecproj
+run*.log
+pv/
+video-v2.mp4
