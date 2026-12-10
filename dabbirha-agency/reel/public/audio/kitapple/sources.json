@@ -1,16 +1,16 @@
 {
   "voiceover": {
     "provider": "ElevenLabs Text to Speech (with-timestamps)",
-    "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+    "voice_id": "5HAezIQAaoSgJypcI0NP",
     "voice_source": "explicit",
     "model_id": "eleven_v4",
     "settings": {
-      "stability": 0.45,
+      "stability": 0.4,
       "similarity_boost": 0.8,
-      "style": 0.45,
+      "style": 0.5,
       "use_speaker_boost": true,
       "speed": 1
     },
-    "generated_at": "2026-12-10T11:22:18.626Z"
+    "generated_at": "2026-12-10T11:38:23.490Z"
   }
 }

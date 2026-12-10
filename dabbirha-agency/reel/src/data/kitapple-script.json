@@ -8,15 +8,15 @@
    "eleven_multilingual_v2"
   ],
   "settings": {
-   "stability": 0.45,
+   "stability": 0.4,
    "similarity_boost": 0.8,
-   "style": 0.45,
+   "style": 0.5,
    "use_speaker_boost": true,
    "speed": 1.0
   },
   "chosen": {
-   "voice_id": "cFUFIbKkO2iZFwS8cRnY",
-   "name": "Nasser Al-Jubaili"
+   "voice_id": "5HAezIQAaoSgJypcI0NP",
+   "name": "Mansour - Saudi, Natural & Expressive"
   }
  },
  "sfx": [
