@@ -1,6 +1,6 @@
 {
  "audioDir": "kitapple",
- "totalFrames": 2160,
+ "totalFrames": 2220,
  "tailSeconds": 0.6,
  "voice": {
   "preferredModels": [
@@ -74,11 +74,11 @@
  "scenes": [
   {
    "id": "A1",
-   "nominalSeconds": 4,
+   "nominalSeconds": 4.5,
    "leadSeconds": 0.15,
    "transitionFrames": 0,
-   "tts": "كل فيديو ناجح تشوفه… وراه فريق كامل.",
-   "minSeconds": 3.2
+   "tts": "هذا الإعلان… ما صمّمه ولا شخص. سوّاه فريق ذكاء اصطناعي.",
+   "minSeconds": 3.6
   },
   {
    "id": "A2",
@@ -90,11 +90,11 @@
   },
   {
    "id": "A3",
-   "nominalSeconds": 4,
+   "nominalSeconds": 3.2,
    "leadSeconds": 0.15,
    "transitionFrames": 0,
-   "tts": "طيب… وش لو الفريق كله، يجيك في ملف واحد؟",
-   "minSeconds": 3.2
+   "tts": "والفريق نفسه… صار في ملف واحد.",
+   "minSeconds": 2.6
   },
   {
    "id": "A4",

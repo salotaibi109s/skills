@@ -12,8 +12,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 REEL = HERE.parents[1] / "reel"
 SR = 44100
-cues = json.load(open(HERE / "cues2.json"))
-TL = json.load(open(REEL / "src/data/kitapple-timeline.json"))
+cues = json.load(open(HERE / "cues3.json"))
+TL = json.load(open(REEL / "src/data/kitapple-timeline3.json"))
 N = int(SR * cues["duration"])
 
 
@@ -48,6 +48,6 @@ duck = 1 - 0.45 * np.clip(envv / (envv.max() * 0.25), 0, 1)
 mix = vo + 0.8 * fx * duck
 mix /= np.abs(mix).max() / 0.89
 pcm = (np.stack([mix, mix], 1) * 32767).astype(np.int16)
-with wave.open(str(HERE / "audio2.wav"), "wb") as w:
+with wave.open(str(HERE / "audio3.wav"), "wb") as w:
     w.setnchannels(2), w.setsampwidth(2), w.setframerate(SR), w.writeframes(pcm.tobytes())
-print("audio2.wav", round(N / SR, 2), "s")
+print("audio3.wav", round(N / SR, 2), "s")

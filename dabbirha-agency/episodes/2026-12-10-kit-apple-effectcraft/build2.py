@@ -7,13 +7,13 @@
 Every scene lives under its own null: the null carries the transition (zoom-through, whip, rise) with motion
 blur, and each layer reveals on the exact word Nasser says it (word times from reel/src/data/kitapple-timeline.json).
 Text uses per-word cascades (range selector: position + blur + scale + opacity), cards flip in 3D,
-the hook is a 3D wall of real video covers, the guides are real pages of the kit fanned like a deck.
+the roles play over a 3D wall of real video covers, the guides are real pages of the kit fanned like a deck.
 """
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TL = json.load(open(HERE.parents[1] / "reel/src/data/kitapple-timeline.json"))
+TL = json.load(open(HERE.parents[1] / "reel/src/data/kitapple-timeline3.json"))
 FPS, W, H = 30, 1080, 1920
 DUR = TL["durationInFrames"] / FPS
 SC = {s["id"]: s for s in TL["scenes"]}
@@ -246,32 +246,34 @@ cmd("file.newProject")
 cmd("comp.new", name="Main", width=W, height=H, frameRate=FPS, duration=DUR, background="#000000", open=True,
     shutterAngle=200, motionBlurSamples=12)
 
-# ---- A1 hook: 3D wall of real covers, then the line --------------------
-a, b = scene_t("A1")
+# ---- A1 hook: «this ad wasn't designed by anyone» -------------------
+a1, b1 = scene_t("A1")
+aura(540, 900, [CORAL_H, PURPLE_H], w("A1", 6) - 0.3, b1 + 0.2, size=620, op=38)
 scene("A1", kind_in="cut", kind_out="zoom")
-covers = ["v0", "v1", "v2", "v3", "v4", "v5", "dB", "dC", "v2"]
-for i, v in enumerate(covers):
-    cx, cy = 540 + (i % 3 - 1) * 330, 960 + (i // 3 - 1) * 560
-    image(f"thumb-{v}.jpg", cx, cy, 300, 0.1, threeD=True)
-    cmd("layer.addMask", shape="rounded", fitToLayer=True, roundness=36)
-    d = 0.08 * ((i * 4) % 9)
-    k = 300 / 540 * 100
-    expr("transform/position", f"[{P(cx, cy)[0]},{P(cx, cy)[1]}+40*Math.sin(time*0.8+{i}),"
-                               f"{-300 + 140 * (i % 2)}+400*(1-eo((time-{d})/1.4))]")
-    expr("transform/rotationX", "18")
-    expr("transform/rotationY", f"-14+6*Math.sin(time*0.5+{i})")
-    expr("transform/scale", f"var k={k};[k,k,k]")
-    expr("transform/opacity", f"(100-72*eio((time-{w('A1', 4) - 0.4})/0.6))*cl((time-{d})/0.5)*{env()}")
-shape("rect", [W, H], 540, 960, fill="#000000", name="vign")
-attach(mb=False)
-expr("transform/opacity", f"(15+50*eio((time-{w('A1', 0)})/0.8))*{env()}")
-text("كل فيديو ناجح تشوفه…", w("A1", 0), y=880, font=AR_MED, size=74, fill="#D2D2D7")
-text("وراه فريق كامل.", w("A1", 4), y=1040, size=136, dur=0.8)
-sfx(w("A1", 0), "swish", 0.3)
-sfx(w("A1", 4), "impact", 0.55)
+text("هذا الإعلان…", w("A1", 0), y=760, size=132, dur=0.7)
+icon("user-x", 540, 470, 150, w("A1", 2), color=CORAL)
+text("ما صمّمه ولا شخص.", w("A1", 2), y=930, size=104, fill="#D2D2D7", dur=0.7)
+text("سوّاه فريق ذكاء اصطناعي.", w("A1", 6), y=1130, size=86, name="hookTeam", dur=0.7)
+gradient("hookTeam")
+for k, ic in enumerate(["pen-line", "clapperboard", "megaphone", "calendar-clock"]):
+    icon(ic, 300 + 160 * k, 1330, 56, w("A1", 7) + 0.12 * k, color=CORAL if k % 2 == 0 else PURPLE, ring=True)
+    sfx(w("A1", 7) + 0.12 * k, "pop", 0.3)
+sfx(w("A1", 0), "impact", 0.5)
+sfx(w("A1", 2), "thud", 0.55)
+sfx(w("A1", 6), "sparkle", 0.4)
 
 # ---- A2 the four roles: 2×2 cards that flip in on each word -------------
 scene("A2", "zoom", "zoom")
+# real covers of the account drift behind the cards (the work this team already made)
+for i, v in enumerate(["v0", "v1", "v2", "v3", "v4", "v5", "dB", "dC", "v1"]):
+    cx, cy = 540 + (i % 3 - 1) * 330, 960 + (i // 3 - 1) * 560
+    image(f"thumb-{v}.jpg", cx, cy, 300, CUR["a"], threeD=True)
+    cmd("layer.addMask", shape="rounded", fitToLayer=True, roundness=36)
+    expr("transform/position", f"[{P(cx, cy)[0]},{P(cx, cy)[1]}+40*Math.sin(time*0.8+{i})-60*(time-{CUR['a']}),{350 + 140 * (i % 2)}]")
+    expr("transform/rotationX", "18")
+    expr("transform/rotationY", f"-14+6*Math.sin(time*0.5+{i})")
+    expr("transform/scale", f"var k={300 / 540 * 100};[k,k,k]")
+    expr("transform/opacity", f"26*{env()}")
 roles = [(0, "كاتب", "يكتب الهوك", "pen-line"), (3, "مصمم", "يحرّك كل كلمة", "clapperboard"),
          (7, "مسوّق", "يدوّر الفكرة", "megaphone"), (10, "ناشر", "يختار الوقت", "calendar-clock")]
 for k, (wi, ttl, sub, ic) in enumerate(roles):
@@ -285,20 +287,20 @@ for k, (wi, ttl, sub, ic) in enumerate(roles):
 
 # ---- A3 the turn ------------------------------------------------------
 scene("A3", "rise", "zoom")
-text("طيب…", w("A3", 0), y=760, font=AR_MED, size=70, fill=GRAY)
-text("وش لو الفريق كله،", w("A3", 1), y=900, size=104)
-text("يجيك في ملف واحد؟", w("A3", 5), y=1060, size=124)
+text("والفريق نفسه…", w("A3", 0), y=880, font=AR_MED, size=78, fill=GRAY)
+text("صار في ملف واحد.", w("A3", 2), y=1060, size=132, name="a3t")
+gradient("a3t")
 # small agent icons converge into one point (the file)
 for k, ic in enumerate(["pen-line", "clapperboard", "megaphone", "calendar-clock"]):
     sx, sy = [(200, 1350), (880, 1350), (200, 500), (880, 500)][k]
-    t0 = w("A3", 1)
+    t0 = w("A3", 0)
     image(f"i-{ic}.png", sx, sy, 90, t0)
-    tc = w("A3", 7)
+    tc = w("A3", 4)
     expr("transform/position", f"var m=eio((time-{tc})/0.7);[{P(sx, sy)[0]}*(1-m)+0*m,{P(sx, sy)[1]}*(1-m)+{P(0, 1260)[1]}*m,0]")
     expr("transform/scale", f"var k=35*eo((time-{t0})/0.6)*(1-0.6*eio((time-{tc})/0.7));[k,k,100]")
     expr("transform/rotation", f"360*eio((time-{tc})/0.7)")
     expr("transform/opacity", f"100*cl((time-{t0})/0.3)*{env()}")
-sfx(w("A3", 7), "riser", 0.5)
+sfx(w("A3", 2), "riser", 0.5)
 
 # ---- A4 hero: the zip, light sweep, title cascade -------------------
 a4, b4 = scene_t("A4")
@@ -522,7 +524,7 @@ text("متجر دبّرها", w("A12", 6), x=700, y=1405, font=AR_MED, size=52, 
 sfx(a12, "impact", 0.6)
 sfx(a12 + 0.2, "sparkle", 0.4)
 
-cmd("file.saveAs", path="kit-apple2.ecproj")
-json.dump(steps, open(HERE / "steps2.json", "w"), ensure_ascii=False, indent=1)
-json.dump({"duration": DUR, "cues": cues}, open(HERE / "cues2.json", "w"), ensure_ascii=False, indent=1)
+cmd("file.saveAs", path="kit-apple3.ecproj")
+json.dump(steps, open(HERE / "steps3.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"duration": DUR, "cues": cues}, open(HERE / "cues3.json", "w"), ensure_ascii=False, indent=1)
 print(len(steps), "steps,", len(cues), "sfx cues,", round(DUR, 2), "s")
