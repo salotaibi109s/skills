@@ -1,0 +1,10 @@
+silent*.mp4
+part*.mp4
+audio*.wav
+steps.json
+cues.json
+*.ecproj
+run.log
+pv/
+video-vertical.mp4
+parts.txt
