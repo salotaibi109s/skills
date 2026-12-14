@@ -1,3 +1,4 @@
+import { supportWhatsapp } from '@/lib/support';
 import Link from 'next/link';
 import { requireSalon } from '@/lib/auth';
 import { logout } from '../(auth)/actions';
@@ -11,8 +12,8 @@ export default async function DashLayout({ children }: { children: React.ReactNo
   const today = todayRiyadh();
   let banner: React.ReactNode = null;
   const online = onlineBillingEnabled();
-  const support = process.env.SUPPORT_WHATSAPP;
-  const payLink = online ? <Link href="/dashboard/billing">ادفعي الاشتراك من هنا</Link> : <>تواصلي معنا{support ? ` على الواتساب ${support}` : ''}</>;
+  const support = supportWhatsapp();
+  const payLink = online ? <Link href="/dashboard/billing">ادفعي الاشتراك من هنا</Link> : <>تواصلي معنا{support && <> على الواتساب <a href={support.link} target="_blank" rel="noreferrer" dir="ltr">{support.label}</a></>}</>;
   const ends = salon.status === 'trial' ? salon.trial_ends_at : salon.status === 'active' ? salon.paid_until : null;
   const daysLeft = ends ? Math.ceil((Date.parse(ends) - Date.parse(today)) / 86400000) : null;
   if (salon.demo) {

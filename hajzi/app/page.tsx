@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { whatsappConfig } from '@/lib/whatsapp';
+import { supportWhatsapp } from '@/lib/support';
 
 // Price, trial and support number come from the server's environment at request time.
 export const dynamic = 'force-dynamic';
@@ -33,7 +34,7 @@ const steps = [
 export default function Home() {
   const price = process.env.PLAN_PRICE;
   const trial = process.env.TRIAL_DAYS || 14;
-  const wa = process.env.SUPPORT_WHATSAPP;
+  const wa = supportWhatsapp()?.digits;
   const remindersLive = !!whatsappConfig();
   return (
     <div className="lp">

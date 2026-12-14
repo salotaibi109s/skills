@@ -1,3 +1,4 @@
+import { supportWhatsapp } from '@/lib/support';
 import { requireSalon } from '@/lib/auth';
 import { db, getSalon, salonIsOpenForBooking } from '@/lib/db';
 import { accessEndsOn, onlineBillingEnabled, planPrice, syncOpenPayments, type SubscriptionPayment } from '@/lib/billing';
@@ -31,7 +32,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
     `SELECT * FROM subscription_payments WHERE salon_id = ? AND applied_at IS NOT NULL ORDER BY id DESC LIMIT 12`,
     [salon.id]
   );
-  const support = process.env.SUPPORT_WHATSAPP;
+  const support = supportWhatsapp();
 
   return (
     <>
@@ -62,7 +63,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
             </span>
           </form>
         ) : (
-          <p className="small" style={{ margin: 0 }}>للاشتراك تواصلي معنا{support ? ` على الواتساب ${support}` : ''}.</p>
+          <p className="small" style={{ margin: 0 }}>للاشتراك تواصلي معنا{support && <> على الواتساب <a href={support.link} target="_blank" rel="noreferrer" dir="ltr">{support.label}</a></>}، ونتفق على الاشتراك اللي يناسبك.</p>
         )}
       </section>
 
