@@ -3,10 +3,12 @@ import { requireSalon } from '@/lib/auth';
 import { db, listServices, listStaff } from '@/lib/db';
 import { addDays, dateLabel, hhmm, timeLabel, todayRiyadh } from '@/lib/time';
 import { addManualBooking, setBookingStatus } from './actions';
+import { bookingLink } from '@/lib/urls';
 
 type Row = {
   id: number; staff_id: number | null; customer_name: string; customer_phone: string; start_min: number; end_min: number;
   status: string; service_name: string; price: number; note: string | null; code: string;
+  reminder_status: string | null; reminder_at: string | null;
 };
 
 const CHIP: Record<string, [string, string]> = {
@@ -23,7 +25,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const date = sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : today;
   const rows = db()
     .prepare(
-      `SELECT b.id, b.staff_id, b.customer_name, b.customer_phone, b.start_min, b.end_min, b.status, b.note, b.code, s.name AS service_name, s.price
+      `SELECT b.id, b.staff_id, b.customer_name, b.customer_phone, b.start_min, b.end_min, b.status, b.note, b.code, b.reminder_status, b.reminder_at, s.name AS service_name, s.price
        FROM bookings b JOIN services s ON s.id = b.service_id WHERE b.salon_id = ? AND b.date = ? ORDER BY b.start_min`
     )
     .all(salon.id, date) as Row[];
@@ -35,10 +37,9 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const columns: { id: number | null; name: string }[] = staff.filter((s) => s.active || rows.some((r) => r.staff_id === s.id)).map((s) => ({ id: s.id, name: s.name }));
   if (!columns.length || rows.some((r) => r.staff_id === null)) columns.push({ id: null, name: columns.length ? 'بدون موظفة' : 'المواعيد' });
 
-  const host = process.env.ROOT_DOMAIN || 'hajzi.app';
   const reminder = (r: Row) =>
     `https://wa.me/${r.customer_phone}?text=${encodeURIComponent(
-      `هلا ${r.customer_name}، تذكير من ${salon.name}: موعدك ${dateLabel(date)} الساعة ${timeLabel(r.start_min)} (${r.service_name}).\nللإلغاء: https://${salon.slug}.${host}/b/${r.code}\nننتظرك 🌸`
+      `هلا ${r.customer_name}، تذكير من ${salon.name}: موعدك ${dateLabel(date)} الساعة ${timeLabel(r.start_min)} (${r.service_name}).\nللإلغاء: ${bookingLink(salon.slug, r.code)}\nننتظرك 🌸`
     )}`;
 
   return (
@@ -84,6 +85,8 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
                   </div>
                   <div style={{ fontWeight: 600 }}>{r.customer_name}</div>
                   <div className="small muted">{r.service_name} · {r.price} ر.س</div>
+                  {r.reminder_status === 'sent' && <div className="small" style={{ color: 'var(--ok)' }}>✓ انرسل لها تذكير واتساب</div>}
+                  {r.reminder_status === 'failed' && <div className="small" style={{ color: 'var(--bad)' }}>ما قدرنا نرسل التذكير التلقائي. ذكّريها من زر الواتساب.</div>}
                   {r.status === 'confirmed' && (
                     <div className="row" style={{ gap: 6 }}>
                       {r.customer_phone && <a className="btn wa sm" href={reminder(r)} target="_blank" rel="noreferrer">تذكير واتساب</a>}

@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import { adminLogin, isAdmin } from '@/lib/auth';
 import { db, type Salon } from '@/lib/db';
 import { todayRiyadh } from '@/lib/time';
+import { runReminders } from '@/lib/reminders';
+import { whatsappConfig } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +30,13 @@ async function setStatus(fd: FormData) {
   revalidatePath('/admin');
 }
 
+async function runNow() {
+  'use server';
+  if (!(await isAdmin())) return;
+  const r = await runReminders();
+  redirect(`/admin?ran=${r.configured ? `${r.due}-${r.sent}-${r.failed}` : 'off'}`);
+}
+
 const LABEL: Record<string, [string, string]> = {
   trial: ['تجربة', 'warn'],
   active: ['نشط', 'ok'],
@@ -35,7 +44,7 @@ const LABEL: Record<string, [string, string]> = {
   cancelled: ['ملغي', 'bad'],
 };
 
-export default async function Admin({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
+export default async function Admin({ searchParams }: { searchParams: Promise<{ err?: string; ran?: string }> }) {
   if (!process.env.ADMIN_PASSWORD) {
     return <div className="phone" style={{ padding: 40 }}><div className="alert err">حط ADMIN_PASSWORD في ملف ‎.env عشان تفتح لوحة الإدارة.</div></div>;
   }
@@ -56,14 +65,21 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const today = todayRiyadh();
   const salons = db()
     .prepare(
-      `SELECT s.*, (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.date >= date('now', 'start of month') AND b.status != 'cancelled') AS month_bookings
+      `SELECT s.*, (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.date >= date('now', 'start of month') AND b.status != 'cancelled') AS month_bookings,
+              (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.reminder_status = 'sent' AND b.reminder_at >= strftime('%Y-%m-01', 'now')) AS month_reminders
        FROM salons s ORDER BY s.created_at DESC`
     )
-    .all() as (Salon & { month_bookings: number })[];
+    .all() as (Salon & { month_bookings: number; month_reminders: number })[];
   const price = Number(process.env.PLAN_PRICE || 0);
   const active = salons.filter((s) => s.status === 'active' && (!s.paid_until || s.paid_until >= today));
   const trials = salons.filter((s) => s.status === 'trial' && (!s.trial_ends_at || s.trial_ends_at >= today));
   const root = process.env.ROOT_DOMAIN || 'hajzi.app';
+  const sp = await searchParams;
+  const wa = !!whatsappConfig();
+  const reminders = salons.reduce((a, s) => a + s.month_reminders, 0);
+  const failedRecent = db()
+    .prepare(`SELECT COUNT(*) AS n FROM bookings WHERE reminder_status = 'failed' AND reminder_at >= datetime('now', '-7 day')`)
+    .get() as { n: number };
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
@@ -76,11 +92,27 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">دخل الاشتراكات الشهري</span><b style={{ fontSize: 26 }}>{price ? `${active.length * price} ر.س` : '—'}</b></div>
           <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">في الفترة التجريبية</span><b style={{ fontSize: 26 }}>{trials.length}</b></div>
           <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">كل الصالونات</span><b style={{ fontSize: 26 }}>{salons.length}</b></div>
+          <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">تذكيرات واتساب هالشهر</span><b style={{ fontSize: 26 }}>{reminders}</b></div>
         </div>
+        <section className="card row between" style={{ gap: 12 }}>
+          <div className="stack" style={{ gap: 2 }}>
+            <b>تذكير الواتساب التلقائي</b>
+            <span className="small muted">
+              {wa ? 'مربوط. النظام يرسل التذكيرات كل ١٥ دقيقة.' : 'مو مربوط. حط WHATSAPP_TOKEN و WHATSAPP_PHONE_NUMBER_ID (شوف الـ README).'}
+              {failedRecent.n > 0 && ` · ${failedRecent.n} رسالة ما انرسلت آخر ٧ أيام (التفاصيل في سجل السيرفر).`}
+            </span>
+          </div>
+          {wa && <form action={runNow}><button className="btn ghost sm">أرسل التذكيرات المستحقة الحين</button></form>}
+        </section>
+        {sp.ran && (
+          <div className={`alert ${sp.ran === 'off' ? 'err' : 'ok'}`}>
+            {sp.ran === 'off' ? 'الواتساب مو مربوط.' : (() => { const [d, ok, f] = sp.ran!.split('-'); return `مستحقة: ${d} · انرسلت: ${ok} · فشلت: ${f}`; })()}
+          </div>
+        )}
         <section className="card stack" style={{ overflowX: 'auto' }}>
-          <table className="t" style={{ minWidth: 820 }}>
+          <table className="t" style={{ minWidth: 900 }}>
             <thead>
-              <tr><th scope="col">الصالون</th><th scope="col">التواصل</th><th scope="col">الحالة</th><th scope="col">ينتهي</th><th scope="col">حجوزات الشهر</th><th scope="col">إجراء</th></tr>
+              <tr><th scope="col">الصالون</th><th scope="col">التواصل</th><th scope="col">الحالة</th><th scope="col">ينتهي</th><th scope="col">حجوزات الشهر</th><th scope="col">تذكيرات الشهر</th><th scope="col">إجراء</th></tr>
             </thead>
             <tbody>
               {salons.map((s) => {
@@ -94,6 +126,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                     <td><span className={`chip ${tone}`}>{label}</span></td>
                     <td className="small">{ends ?? '—'}</td>
                     <td>{s.month_bookings}</td>
+                    <td>{s.month_reminders}</td>
                     <td>
                       <div className="row" style={{ gap: 6 }}>
                         <form action={setStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="action" value="activate" /><button className="btn sm">استلمت الدفع (+شهر)</button></form>

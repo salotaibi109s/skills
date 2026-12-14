@@ -20,6 +20,8 @@ Multi-tenant white-label booking platform for salons in Saudi Arabia. One codeba
 - Slot booking re-checks availability inside an `IMMEDIATE` transaction to prevent double booking.
 - Uploaded logos live in the `salon_logos` table (PNG/JPEG only, checked by magic bytes, max 1 MB) and are served from `/s/<slug>/logo?v=<version>`; `salons.logo_url` points there. `isUploadedLogo()` tells uploaded from external URLs.
 - Password reset: `lib/reset.ts` stores only a SHA-256 of the token; links last 1 hour, single use, max 3 per salon per hour. Email links are built from `appUrl()` (never the request Host header).
+- WhatsApp reminders: one platform number, approved template `hajzi_booking_reminder` with 6 positional body values (name, salon, date, time, service, booking link). `runReminders()` in `lib/reminders.ts` claims each booking (`reminder_status` NULL → 'sending') before sending, so it is safe to call from both the in-process scheduler (`instrumentation-node.ts`) and `/api/cron/reminders`. Window: start within 24h, more than 1h away, booked at least 6h ahead; skipped for opted-out bookings, salons with `wa_reminders = 0`, and expired salons. `WHATSAPP_API_BASE` points it at a fake API for tests.
+- New columns are added with `addColumn()` in `lib/db.ts` (SQLite has no ADD COLUMN IF NOT EXISTS).
 - Email goes through `lib/mail.ts` (Resend). With no `RESEND_API_KEY` it logs the email instead of sending.
 
 ## Commands

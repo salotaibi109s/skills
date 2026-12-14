@@ -8,7 +8,7 @@ type Person = { id: number; name: string };
 type Day = { date: string; wd: string; num: number; label: string };
 type Slot = { start: number; label: string };
 
-export default function BookingForm({ slug, services, staff, days }: { slug: string; services: Svc[]; staff: Person[]; days: Day[] }) {
+export default function BookingForm({ slug, services, staff, days, reminders }: { slug: string; services: Svc[]; staff: Person[]; days: Day[]; reminders: boolean }) {
   const [serviceId, setServiceId] = useState(services[0]?.id ?? 0);
   const [staffId, setStaffId] = useState(0);
   const [date, setDate] = useState(days[0]?.date ?? '');
@@ -103,6 +103,12 @@ export default function BookingForm({ slug, services, staff, days }: { slug: str
           <label htmlFor="phone">رقم الجوال (واتساب)</label>
           <input id="phone" name="phone" defaultValue={state.values?.phone} className="input" required inputMode="tel" dir="ltr" placeholder="05xxxxxxxx" autoComplete="tel" style={{ textAlign: 'left' }} />
         </div>
+        {reminders && (
+          <label className="row small" style={{ gap: 8, alignItems: 'flex-start', flexWrap: 'nowrap' }}>
+            <input type="checkbox" name="wa_optin" value="1" defaultChecked style={{ marginTop: 3, accentColor: 'var(--brand)' }} />
+            <span>أبي يوصلني تذكير بالموعد على الواتساب قبلها بيوم</span>
+          </label>
+        )}
       </section>
 
       <div className="stack" style={{ gap: 10, borderTop: '1px solid #ece6ea', paddingTop: 14 }}>

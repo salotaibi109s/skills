@@ -131,3 +131,10 @@ export async function toggleStaff(fd: FormData) {
   db().prepare('UPDATE staff SET active = 1 - active WHERE id = ? AND salon_id = ?').run(Number(fd.get('id')), salon.id);
   revalidatePath('/dashboard/settings');
 }
+
+export async function setReminders(fd: FormData) {
+  const salon = await requireSalon();
+  db().prepare('UPDATE salons SET wa_reminders = ? WHERE id = ?').run(fd.get('on') === '1' ? 1 : 0, salon.id);
+  revalidatePath('/dashboard/settings');
+  redirect('/dashboard/settings?saved=1');
+}

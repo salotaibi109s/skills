@@ -21,6 +21,7 @@ export type Salon = {
   paid_until: string | null;
   owner_email: string;
   password_hash: string;
+  wa_reminders: number; // 1 = send automatic WhatsApp reminders to customers
   created_at: string;
 };
 
@@ -39,6 +40,10 @@ export type Booking = {
   status: 'confirmed' | 'done' | 'no_show' | 'cancelled';
   code: string;
   note: string | null;
+  reminder_optin: number;
+  reminder_status: 'sending' | 'sent' | 'failed' | null;
+  reminder_at: string | null;
+  reminder_error: string | null;
   created_at: string;
 };
 
@@ -132,6 +137,18 @@ function migrate(db: Database.Database) {
   );
   CREATE INDEX IF NOT EXISTS idx_password_resets_salon ON password_resets(salon_id);
   `);
+
+  // Columns added after the first release. SQLite has no ADD COLUMN IF NOT EXISTS.
+  addColumn(db, 'salons', 'wa_reminders', 'INTEGER NOT NULL DEFAULT 1');
+  addColumn(db, 'bookings', 'reminder_optin', 'INTEGER NOT NULL DEFAULT 1');
+  addColumn(db, 'bookings', 'reminder_status', 'TEXT');
+  addColumn(db, 'bookings', 'reminder_at', 'TEXT');
+  addColumn(db, 'bookings', 'reminder_error', 'TEXT');
+}
+
+function addColumn(db: Database.Database, table: string, column: string, def: string) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+  if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${def}`);
 }
 
 function seed(db: Database.Database) {

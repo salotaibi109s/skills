@@ -1,7 +1,8 @@
 import { requireSalon } from '@/lib/auth';
 import { listServices, listStaff } from '@/lib/db';
 import { ALL_DAY_NAMES, durationLabel, hhmm } from '@/lib/time';
-import { addService, addStaff, saveSalon, toggleService, toggleStaff } from '../actions';
+import { addService, addStaff, saveSalon, setReminders, toggleService, toggleStaff } from '../actions';
+import { whatsappConfig } from '@/lib/whatsapp';
 import LogoUploader from './LogoUploader';
 
 const LOGO_MSG: Record<string, [string, 'ok' | 'err']> = {
@@ -94,6 +95,22 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <div><button className="btn">احفظي</button></div>
         </form>
       </section>
+
+      {whatsappConfig() && (
+        <section className="card stack" style={{ gap: 10 }}>
+          <div className="row between">
+            <h2 style={{ fontSize: 18 }}>تذكير الواتساب التلقائي</h2>
+            <span className={`chip ${salon.wa_reminders ? 'ok' : 'gray'}`}>{salon.wa_reminders ? 'شغّال' : 'متوقف'}</span>
+          </div>
+          <p className="small muted">
+            قبل الموعد بيوم، توصل العميلة رسالة واتساب فيها اسم الصالون والخدمة والوقت، ورابط تلغي منه لو ما بتجي. ما توصل للي حجزت قبل موعدها بأقل من ٦ ساعات، ولا للي شالت علامة التذكير وهي تحجز.
+          </p>
+          <form action={setReminders}>
+            <input type="hidden" name="on" value={salon.wa_reminders ? '0' : '1'} />
+            <button className={`btn sm ${salon.wa_reminders ? 'ghost' : ''}`}>{salon.wa_reminders ? 'أوقفي التذكير' : 'شغّلي التذكير'}</button>
+          </form>
+        </section>
+      )}
 
       <section className="card stack" style={{ gap: 14 }}>
         <h2 style={{ fontSize: 18 }}>الخدمات والأسعار</h2>

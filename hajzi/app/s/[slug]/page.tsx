@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { getSalonBySlug, listServices, listStaff, salonIsOpenForBooking } from '@/lib/db';
 import { addDays, dateLabel, dayName, todayRiyadh, weekday, durationLabel } from '@/lib/time';
 import BookingForm from './BookingForm';
+import { whatsappConfig } from '@/lib/whatsapp';
 
 type P = { params: Promise<{ slug: string }> };
 
@@ -66,7 +67,7 @@ export default async function SalonPage({ params }: P) {
         ) : services.length === 0 ? (
           <div className="alert err">الصالون ما أضاف خدماته بعد.</div>
         ) : (
-          <BookingForm slug={salon.slug} services={services} staff={staff} days={days} />
+          <BookingForm slug={salon.slug} services={services} staff={staff} days={days} reminders={!!salon.wa_reminders && !!whatsappConfig()} />
         )}
       </div>
     </div>

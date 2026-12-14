@@ -20,6 +20,8 @@ export async function book(_prev: BookState, fd: FormData): Promise<BookState> {
   const name = String(fd.get('name') || '').trim().slice(0, 60);
   const phone = String(fd.get('phone') || '').trim();
   // Echo name and phone back so they stay in the form after an error.
+  // The checkbox is only on the page when reminders are on; without it there is nothing to opt into.
+  const optin = fd.get('wa_optin') === '1';
   const fail = (error: string): BookState => ({ error, values: { name, phone } });
 
   if (!name) return fail('اكتبي اسمك.');
@@ -38,10 +40,10 @@ export async function book(_prev: BookState, fd: FormData): Promise<BookState> {
     if (!slot) return false;
     db()
       .prepare(
-        `INSERT INTO bookings (salon_id, service_id, staff_id, customer_name, customer_phone, date, start_min, end_min, code)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO bookings (salon_id, service_id, staff_id, customer_name, customer_phone, date, start_min, end_min, code, reminder_optin)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
-      .run(salon.id, service.id, slot.staffId, name, waNumber(phone), date, start, start + service.duration_min, code);
+      .run(salon.id, service.id, slot.staffId, name, waNumber(phone), date, start, start + service.duration_min, code, optin ? 1 : 0);
     return true;
   }).immediate();
 
