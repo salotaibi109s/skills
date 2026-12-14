@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import type { Metadata, Viewport } from 'next';
-import { getSalonBySlug, listServices, listStaff, salonIsOpenForBooking } from '@/lib/db';
+import { getSalonBySlug, listServices, listStaff, salonIsOpenForBooking, salonIsPaid } from '@/lib/db';
 import { addDays, dateLabel, dayName, durationLabel, isValidSaudiMobile, nowMinRiyadh, timeLabel, todayRiyadh, waNumber, weekday } from '@/lib/time';
 import { thumbOf } from '@/lib/media';
 import { stockPhoto } from '@/lib/stock';
@@ -155,7 +155,7 @@ export default async function SalonPage({ params, searchParams }: PS) {
             staff={staff}
             days={days}
             initialService={initial}
-            reminders={!!salon.wa_reminders && !!whatsappConfig()}
+            reminders={!!salon.wa_reminders && salonIsPaid(salon) && !!whatsappConfig()}
           />
         )}
       </main>

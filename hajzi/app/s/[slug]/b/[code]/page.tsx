@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { db, getSalonBySlug, type Booking } from '@/lib/db';
+import { db, getSalonBySlug, salonIsPaid, type Booking } from '@/lib/db';
 import { dateLabel, timeLabel, todayRiyadh } from '@/lib/time';
 import { cancelBooking } from '../../actions';
 import { whatsappConfig } from '@/lib/whatsapp';
@@ -41,7 +41,7 @@ export default async function BookingDone({ params }: { params: Promise<{ slug: 
           </div>
           <h1 style={{ fontSize: 22 }}>{cancelled ? 'تم إلغاء الحجز' : 'تم تأكيد حجزك'}</h1>
           {!cancelled && <p className="muted small">احفظي هالصفحة. منها تقدرين تضيفين الموعد للتقويم أو تلغينه.</p>}
-          {!cancelled && b.reminder_optin === 1 && b.customer_phone && salon.wa_reminders === 1 && whatsappConfig() && (
+          {!cancelled && b.reminder_optin === 1 && b.customer_phone && salon.wa_reminders === 1 && salonIsPaid(salon) && whatsappConfig() && (
             <p className="small" style={{ color: 'var(--ok)' }}>بيوصلك تذكير على الواتساب قبل موعدك بيوم.</p>
           )}
         </div>

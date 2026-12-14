@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { whatsappConfig } from '@/lib/whatsapp';
 
 // Price, trial and support number come from the server's environment at request time.
 export const dynamic = 'force-dynamic';
@@ -33,6 +34,7 @@ export default function Home() {
   const price = process.env.PLAN_PRICE;
   const trial = process.env.TRIAL_DAYS || 14;
   const wa = process.env.SUPPORT_WHATSAPP;
+  const remindersLive = !!whatsappConfig();
   return (
     <div className="lp">
       <nav className="lp-nav">
@@ -40,7 +42,7 @@ export default function Home() {
           <Link href="/" className="lp-mark">حجزي</Link>
           <div className="lp-links">
             <a href="#features">المزايا</a>
-            <a href="#price">السعر</a>
+            <a href="#price">{price ? 'السعر' : 'الاشتراك'}</a>
             <Link href="/login">دخول</Link>
             <Link className="lp-btn sm" href="/signup">ابدئي مجاناً</Link>
           </div>
@@ -71,6 +73,7 @@ export default function Home() {
           <div className="lp-copy">
             <h2>تذكير واتساب.<br />يوصل لحاله.</h2>
             <p>قبل الموعد بيوم توصل العميلة رسالة فيها اسم صالونك ووقت موعدها، ورابط تلغي منه لو ما بتجي. وأنتِ ما تضغطين شي.</p>
+            <span className="lp-note">{remindersLive ? 'متوفر مع الاشتراك الشهري.' : 'قريباً، مع الاشتراك الشهري.'}</span>
             <ul className="lp-facts">
               <li><b>قبل بيوم</b><span>وقت الرسالة</span></li>
               <li><b>تلقائي</b><span>بدون أي ضغطة منك</span></li>
@@ -149,9 +152,11 @@ export default function Home() {
       <section className="lp-band plum" id="price">
         <div className="lp-price">
           <h2>اشتراك واحد.<br />كل شي داخل.</h2>
-          <div className="lp-amount">
-            {price ? (<><b>{price}</b><span>ر.س في الشهر</span></>) : <b className="ask">السعر عند التواصل</b>}
-          </div>
+          {price ? (
+            <div className="lp-amount"><b>{price}</b><span>ر.س في الشهر</span></div>
+          ) : (
+            <div className="lp-amount"><b className="ask">جربي {trial} يوم مجاناً</b><span>وبعدها نتفق معك على الاشتراك</span></div>
+          )}
           <p>موظفات بدون حد · تذكير واتساب · صور الخدمات · بدون عمولة · إلغاء في أي وقت</p>
           <div className="lp-cta">
             <Link className="lp-btn light" href="/signup">ابدئي تجربة {trial} يوم</Link>

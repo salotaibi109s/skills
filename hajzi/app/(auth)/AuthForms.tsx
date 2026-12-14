@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useActionState, useState } from 'react';
 import { login, requestPasswordReset, resetPassword, signup } from './actions';
 
-export function SignupForm({ rootDomain }: { rootDomain: string }) {
+export function SignupForm({ linkFor }: { linkFor: string }) {
   const [state, action, pending] = useActionState(signup, { error: '' });
   const [slug, setSlug] = useState('');
   return (
@@ -19,7 +19,7 @@ export function SignupForm({ rootDomain }: { rootDomain: string }) {
           id="slug" name="slug" className="input" required dir="ltr" style={{ textAlign: 'left' }} placeholder="lamsa"
           value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
         />
-        <span className="small muted" dir="ltr" style={{ textAlign: 'right' }}>{(slug || 'lamsa') + '.' + rootDomain}</span>
+        <span className="small muted" dir="ltr" style={{ textAlign: 'right' }}>{linkFor.replace('SLUG', slug || 'lamsa')}</span>
       </div>
       <div className="field">
         <label htmlFor="phone">جوال الصالون</label>

@@ -327,6 +327,15 @@ export function salonIsOpenForBooking(s: Salon): boolean {
   return false;
 }
 
+/**
+ * A salon that has paid (not on trial). WhatsApp reminders cost the platform per message,
+ * so only paying salons get them.
+ */
+export function salonIsPaid(s: Salon): boolean {
+  if (s.demo || s.status !== 'active') return false;
+  return !s.paid_until || s.paid_until >= todayRiyadh();
+}
+
 /** Uploaded logos are served from the salon's own path; external logos are plain https URLs. */
 export function isUploadedLogo(url: string | null): boolean {
   return !!url && url.startsWith('/s/');

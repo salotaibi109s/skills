@@ -1,4 +1,4 @@
-import { db, getSalon, salonIsOpenForBooking, type Salon } from './db';
+import { db, getSalon, salonIsPaid, type Salon } from './db';
 import { addDays, dateLabel, timeLabel, todayRiyadh } from './time';
 import { bookingLink } from './urls';
 import { sendTemplate, whatsappConfig } from './whatsapp';
@@ -48,9 +48,9 @@ export async function runReminders(now = Date.now()): Promise<RunResult> {
     for (const id of new Set(rows.map((b) => b.salon_id))) salons.set(id, await getSalon(id));
     const salonOf = (id: number) => salons.get(id);
     const due = rows.filter((b) => {
-      // Salons whose trial or subscription ran out don't get reminders (the platform pays per message).
+      // Only paying salons get reminders: none on trial or after the subscription ran out (the platform pays per message).
       const salon = salonOf(b.salon_id);
-      if (!salon || !salonIsOpenForBooking(salon)) return false;
+      if (!salon || !salonIsPaid(salon)) return false;
       const start = startsAt(b.date, b.start_min);
       const created = Date.parse(b.created_at);
       return start - now <= WINDOW_MS && start - now > MIN_AHEAD_MS && start - created >= MIN_LEAD_MS;

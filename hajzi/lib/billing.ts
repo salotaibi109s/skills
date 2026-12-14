@@ -132,11 +132,11 @@ export async function sendRenewalNotices(): Promise<number> {
     await sendMail({
       to: s.owner_email,
       subject: `${what} في حجزي ينتهي ${day}`,
-      text: `هلا،\n\n${what} لـ ${s.name} ينتهي يوم ${day}. بعده صفحة الحجز توقف عن استقبال الحجوزات.\nجددي من هنا (${planPrice()} ر.س بالشهر): ${link}`,
+      text: `هلا،\n\n${what} لـ ${s.name} ينتهي يوم ${day}. بعده صفحة الحجز توقف عن استقبال الحجوزات.\nجددي من هنا${planPrice() ? ` (${planPrice()} ر.س بالشهر)` : ''}: ${link}`,
       html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;color:#1b1b1f">
 <p>هلا،</p>
 <p>${what} لـ <b>${escapeHtml(s.name)}</b> ينتهي يوم <b>${day}</b>. بعده صفحة الحجز توقف عن استقبال الحجوزات.</p>
-<p><a href="${link}" style="display:inline-block;background:#8E3B6B;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none">جددي الاشتراك (${planPrice()} ر.س بالشهر)</a></p>
+<p><a href="${link}" style="display:inline-block;background:#8E3B6B;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none">جددي الاشتراك${planPrice() ? ` (${planPrice()} ر.س بالشهر)` : ''}</a></p>
 </div>`,
     });
     sent++;

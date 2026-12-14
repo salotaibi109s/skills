@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { adminLogin, isAdmin } from '@/lib/auth';
 import { db, type Salon } from '@/lib/db';
+import { salonUrlLabel } from '@/lib/urls';
 import { todayRiyadh } from '@/lib/time';
 import { runReminders } from '@/lib/reminders';
 import { whatsappConfig } from '@/lib/whatsapp';
@@ -72,7 +73,6 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const price = Number(process.env.PLAN_PRICE || 0);
   const active = salons.filter((s) => s.status === 'active' && (!s.paid_until || s.paid_until >= today));
   const trials = salons.filter((s) => !s.demo && s.status === 'trial' && (!s.trial_ends_at || s.trial_ends_at >= today));
-  const root = process.env.ROOT_DOMAIN || 'hajzi.app';
   const sp = await searchParams;
   const wa = !!whatsappConfig();
   const online = (await db.one<{ n: number; total: number }>(
@@ -124,7 +124,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                 const [label, tone] = s.demo ? ['تجريبي للعرض', 'gray'] : expired ? ['منتهي', 'bad'] : LABEL[s.status] ?? [s.status, 'gray'];
                 return (
                   <tr key={s.id}>
-                    <td><b>{s.name}</b><div className="small muted" dir="ltr" style={{ textAlign: 'right' }}><a href={`/s/${s.slug}`}>{s.slug}.{root}</a></div></td>
+                    <td><b>{s.name}</b><div className="small muted" dir="ltr" style={{ textAlign: 'right' }}><a href={`/s/${s.slug}`}>{salonUrlLabel(s.slug)}</a></div></td>
                     <td className="small"><div dir="ltr" style={{ textAlign: 'right' }}>{s.owner_email}</div><div dir="ltr" style={{ textAlign: 'right' }}>{s.phone}</div></td>
                     <td><span className={`chip ${tone}`}>{label}</span></td>
                     <td className="small">{ends ?? '—'}</td>

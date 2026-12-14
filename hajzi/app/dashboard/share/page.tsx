@@ -1,11 +1,11 @@
 import QRCode from 'qrcode';
 import { requireSalon } from '@/lib/auth';
 import CopyButton from './CopyButton';
+import { salonUrl } from '@/lib/urls';
 
 export default async function Share() {
   const salon = await requireSalon();
-  const root = process.env.ROOT_DOMAIN || 'hajzi.app';
-  const url = `https://${salon.slug}.${root}`;
+  const url = salonUrl(salon.slug);
   const qr = await QRCode.toDataURL(url, { margin: 1, width: 320, color: { dark: '#1b1b1f', light: '#ffffff' } });
 
   const steps = [
