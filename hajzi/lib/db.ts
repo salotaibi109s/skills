@@ -22,6 +22,7 @@ export type Salon = {
   owner_email: string;
   password_hash: string;
   wa_reminders: number; // 1 = send automatic WhatsApp reminders to customers
+  billing_notice_for: string | null; // the end date we last emailed a "renew soon" notice about
   created_at: string;
 };
 
@@ -136,6 +137,22 @@ function migrate(db: Database.Database) {
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
   CREATE INDEX IF NOT EXISTS idx_password_resets_salon ON password_resets(salon_id);
+  -- Subscription payments through Moyasar invoices. applied_at is set once the month has been
+  -- added, so a payment can never extend a subscription twice.
+  CREATE TABLE IF NOT EXISTS subscription_payments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
+    moyasar_id TEXT NOT NULL UNIQUE,
+    amount INTEGER NOT NULL, -- halalas
+    url TEXT NOT NULL,
+    status TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    paid_at TEXT,
+    applied_at TEXT,
+    paid_until_after TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_subscription_payments_salon ON subscription_payments(salon_id);
   `);
 
   // Columns added after the first release. SQLite has no ADD COLUMN IF NOT EXISTS.
@@ -144,6 +161,7 @@ function migrate(db: Database.Database) {
   addColumn(db, 'bookings', 'reminder_status', 'TEXT');
   addColumn(db, 'bookings', 'reminder_at', 'TEXT');
   addColumn(db, 'bookings', 'reminder_error', 'TEXT');
+  addColumn(db, 'salons', 'billing_notice_for', 'TEXT');
 }
 
 function addColumn(db: Database.Database, table: string, column: string, def: string) {

@@ -5,6 +5,7 @@ import { db, type Salon } from '@/lib/db';
 import { todayRiyadh } from '@/lib/time';
 import { runReminders } from '@/lib/reminders';
 import { whatsappConfig } from '@/lib/whatsapp';
+import { moyasarEnabled } from '@/lib/moyasar';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,6 +77,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   const root = process.env.ROOT_DOMAIN || 'hajzi.app';
   const sp = await searchParams;
   const wa = !!whatsappConfig();
+  const online = db()
+    .prepare(`SELECT COUNT(*) AS n, COALESCE(SUM(amount), 0) AS total FROM subscription_payments WHERE applied_at >= strftime('%Y-%m-01', 'now')`)
+    .get() as { n: number; total: number };
   const reminders = salons.reduce((a, s) => a + s.month_reminders, 0);
   const failedRecent = db()
     .prepare(`SELECT COUNT(*) AS n FROM bookings WHERE reminder_status = 'failed' AND reminder_at >= datetime('now', '-7 day')`)
@@ -92,6 +96,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">دخل الاشتراكات الشهري</span><b style={{ fontSize: 26 }}>{price ? `${active.length * price} ر.س` : '—'}</b></div>
           <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">في الفترة التجريبية</span><b style={{ fontSize: 26 }}>{trials.length}</b></div>
           <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">كل الصالونات</span><b style={{ fontSize: 26 }}>{salons.length}</b></div>
+          <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">مدفوعات ميسّر هالشهر</span><b style={{ fontSize: 26 }}>{online.total / 100} ر.س</b><span className="small muted">{online.n} عملية</span></div>
           <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">تذكيرات واتساب هالشهر</span><b style={{ fontSize: 26 }}>{reminders}</b></div>
         </div>
         <section className="card row between" style={{ gap: 12 }}>
@@ -140,7 +145,11 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
             </tbody>
           </table>
         </section>
-        <p className="small muted">الاشتراك يُحصَّل حالياً يدوياً (تحويل بنكي أو رابط دفع)، وتسجّله هنا بزر &quot;استلمت الدفع&quot;. ربط تاب أو ميسّر للتجديد التلقائي خطوة لاحقة.</p>
+        <p className="small muted">
+          {moyasarEnabled()
+            ? <>الصالونات تدفع الاشتراك بنفسها من صفحة &quot;الاشتراك والدفع&quot; عن طريق ميسّر، ويتفعّل الشهر تلقائياً. زر &quot;استلمت الدفع&quot; للي تدفع بتحويل بنكي.</>
+            : <>الاشتراك يُحصَّل يدوياً، وتسجّله هنا بزر &quot;استلمت الدفع&quot;. لتفعيل الدفع عن طريق ميسّر حط MOYASAR_SECRET_KEY (شوف الـ README).</>}
+        </p>
       </div>
     </div>
   );

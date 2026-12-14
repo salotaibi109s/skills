@@ -72,3 +72,10 @@ export function waNumber(phone: string): string {
 export function isValidSaudiMobile(phone: string): boolean {
   return /^9665\d{8}$/.test(waNumber(phone));
 }
+
+/** e.g. "28 فبراير 2027" */
+export function fullDateLabel(date: string): string {
+  return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(date + 'T12:00:00Z')
+  );
+}
