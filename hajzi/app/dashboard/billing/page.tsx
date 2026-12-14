@@ -21,15 +21,16 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
   }
   const sp = await searchParams;
   // Coming back from the payment page: check open invoices now rather than wait for the callback.
-  if (onlineBillingEnabled() && (await syncOpenPayments(salon.id)) > 0) salon = getSalon(salon.id)!;
+  if (onlineBillingEnabled() && (await syncOpenPayments(salon.id)) > 0) salon = (await getSalon(salon.id))!;
 
   const today = todayRiyadh();
   const ends = accessEndsOn(salon);
   const open = salonIsOpenForBooking(salon);
   const daysLeft = ends ? Math.ceil((Date.parse(ends) - Date.parse(today)) / 86400000) : null;
-  const payments = db()
-    .prepare(`SELECT * FROM subscription_payments WHERE salon_id = ? AND applied_at IS NOT NULL ORDER BY id DESC LIMIT 12`)
-    .all(salon.id) as SubscriptionPayment[];
+  const payments = await db.all<SubscriptionPayment>(
+    `SELECT * FROM subscription_payments WHERE salon_id = ? AND applied_at IS NOT NULL ORDER BY id DESC LIMIT 12`,
+    [salon.id]
+  );
   const support = process.env.SUPPORT_WHATSAPP;
 
   return (

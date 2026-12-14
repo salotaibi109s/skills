@@ -9,25 +9,23 @@ const ADMIN_COOKIE = 'hajzi_admin';
 export async function createSession(salonId: number) {
   const token = crypto.randomBytes(32).toString('hex');
   const expires = new Date(Date.now() + 30 * 24 * 3600 * 1000);
-  db().prepare('INSERT INTO sessions (token, salon_id, expires_at) VALUES (?, ?, ?)').run(token, salonId, expires.toISOString());
+  await db.run('INSERT INTO sessions (token, salon_id, expires_at) VALUES (?, ?, ?)', [token, salonId, expires.toISOString()]);
   (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', expires, path: '/' });
 }
 
 export async function destroySession() {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;
-  if (token) db().prepare('DELETE FROM sessions WHERE token = ?').run(token);
+  if (token) await db.run('DELETE FROM sessions WHERE token = ?', [token]);
   jar.delete(COOKIE);
 }
 
 export async function currentSalon(): Promise<Salon | null> {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
-  const row = db().prepare('SELECT salon_id, expires_at FROM sessions WHERE token = ?').get(token) as
-    | { salon_id: number; expires_at: string }
-    | undefined;
-  if (!row || row.expires_at < new Date().toISOString()) return null;
-  return getSalon(row.salon_id) ?? null;
+  const row = await db.one<{ salon_id: number }>('SELECT salon_id FROM sessions WHERE token = ? AND expires_at > now()', [token]);
+  if (!row) return null;
+  return (await getSalon(row.salon_id)) ?? null;
 }
 
 export async function requireSalon(): Promise<Salon> {

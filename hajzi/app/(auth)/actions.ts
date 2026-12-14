@@ -25,26 +25,31 @@ export async function signup(_p: S, fd: FormData): Promise<S> {
   if (!/^\S+@\S+\.\S+$/.test(email)) return fail('البريد الإلكتروني غير صحيح.');
   if (password.length < 8) return fail('كلمة المرور لازم تكون ٨ أحرف أو أكثر.');
 
-  const exists = db().prepare('SELECT slug, owner_email FROM salons WHERE slug = ? OR owner_email = ?').get(slug, email) as
-    | { slug: string; owner_email: string }
-    | undefined;
+  const exists = await db.one<{ slug: string; owner_email: string }>('SELECT slug, owner_email FROM salons WHERE slug = ? OR owner_email = ?', [slug, email]);
   if (exists) return fail(exists.slug === slug ? 'هذا الرابط مستخدم. اختاري غيره.' : 'فيه حساب بهذا البريد. سجلي دخول.');
 
   const trialDays = Number(process.env.TRIAL_DAYS || 14);
-  const info = db()
-    .prepare(
+  let id: number;
+  try {
+    const row = await db.one<{ id: number }>(
       `INSERT INTO salons (slug, name, phone, owner_email, password_hash, status, trial_ends_at)
-       VALUES (?, ?, ?, ?, ?, 'trial', date('now', ?))`
-    )
-    .run(slug, name, phone || null, email, bcrypt.hashSync(password, 10), `+${trialDays} day`);
-  await createSession(Number(info.lastInsertRowid));
+       VALUES (?, ?, ?, ?, ?, 'trial', CURRENT_DATE + ?::int) RETURNING id`,
+      [slug, name, phone || null, email, bcrypt.hashSync(password, 10), trialDays]
+    );
+    id = row!.id;
+  } catch (e) {
+    // Someone took the same link or email a moment ago (unique constraint).
+    if ((e as { code?: string }).code === '23505') return fail('هذا الرابط أو البريد صار مستخدم. جربي غيره أو سجلي دخول.');
+    throw e;
+  }
+  await createSession(id);
   redirect('/dashboard/settings?welcome=1');
 }
 
 export async function login(_p: S, fd: FormData): Promise<S> {
   const email = String(fd.get('email') || '').trim().toLowerCase();
   const password = String(fd.get('password') || '');
-  const row = db().prepare('SELECT id, password_hash FROM salons WHERE owner_email = ?').get(email) as
+  const row = (await db.one('SELECT id, password_hash FROM salons WHERE owner_email = ?', [email])) as
     | { id: number; password_hash: string }
     | undefined;
   if (!row || !bcrypt.compareSync(password, row.password_hash)) return { error: 'البريد أو كلمة المرور غير صحيحة.', values: { email } };
@@ -67,8 +72,8 @@ export async function requestPasswordReset(_p: F, fd: FormData): Promise<F> {
   const email = String(fd.get('email') || '').trim().toLowerCase();
   if (!/^\S+@\S+\.\S+$/.test(email)) return { error: 'البريد الإلكتروني غير صحيح.', values: { email } };
   // The demo account's password is public and must stay as it is, so it never gets a reset link.
-  const row = db().prepare('SELECT id, name FROM salons WHERE owner_email = ? AND demo = 0').get(email) as { id: number; name: string } | undefined;
-  const token = row ? createResetToken(row.id) : null;
+  const row = await db.one<{ id: number; name: string }>('SELECT id, name FROM salons WHERE owner_email = ? AND demo = 0', [email]);
+  const token = row ? await createResetToken(row.id) : null;
   if (row && token) {
     const link = `${appUrl()}/reset?t=${token}`;
     after(() =>
@@ -94,7 +99,7 @@ export async function resetPassword(_p: S, fd: FormData): Promise<S> {
   const confirm = String(fd.get('confirm') || '');
   if (password.length < 8) return { error: 'كلمة المرور لازم تكون ٨ أحرف أو أكثر.' };
   if (password !== confirm) return { error: 'كلمتين المرور مو متطابقتين.' };
-  const salonId = consumeResetToken(token, bcrypt.hashSync(password, 10));
+  const salonId = await consumeResetToken(token, bcrypt.hashSync(password, 10));
   if (!salonId) return { error: 'الرابط انتهى أو انستخدم قبل. اطلبي رابط جديد.' };
   await createSession(salonId);
   redirect('/dashboard?pw=1');

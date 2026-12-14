@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 /** Per-salon PWA manifest: "Add to Home Screen" installs the salon's own app. */
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const s = getSalonBySlug(slug);
+  const s = await getSalonBySlug(slug);
   if (!s) return new Response('Not found', { status: 404 });
   const manifest = {
     name: s.name,

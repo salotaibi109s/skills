@@ -24,15 +24,13 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const sp = await searchParams;
   const today = todayRiyadh();
   const date = sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : today;
-  fillDemoDay(salon, date);
-  const rows = db()
-    .prepare(
+  await fillDemoDay(salon, date);
+  const rows = await db.all<Row>(
       `SELECT b.id, b.staff_id, b.customer_name, b.customer_phone, b.start_min, b.end_min, b.status, b.note, b.code, b.reminder_status, b.reminder_at, s.name AS service_name, s.price
-       FROM bookings b JOIN services s ON s.id = b.service_id WHERE b.salon_id = ? AND b.date = ? ORDER BY b.start_min`
-    )
-    .all(salon.id, date) as Row[];
-  const staff = listStaff(salon.id, false);
-  const services = listServices(salon.id);
+       FROM bookings b JOIN services s ON s.id = b.service_id WHERE b.salon_id = ? AND b.date = ? ORDER BY b.start_min`,
+    [salon.id, date]
+  );
+  const [staff, services] = await Promise.all([listStaff(salon.id, false), listServices(salon.id)]);
   const active = rows.filter((r) => r.status !== 'cancelled');
   const expected = active.filter((r) => r.status !== 'no_show').reduce((a, r) => a + r.price, 0);
 

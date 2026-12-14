@@ -13,7 +13,7 @@ let lastSweep = 0;
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown> & { data?: Record<string, unknown> };
   const ids = [body.id, body.invoice_id, body.data?.id, body.data?.invoice_id].filter((v): v is string => typeof v === 'string');
-  const known = ids.map(paymentByMoyasarId).find(Boolean);
+  const known = (await Promise.all(ids.map(paymentByMoyasarId))).find(Boolean);
   try {
     if (known) await syncPayment(known);
     else if (Date.now() - lastSweep > 60_000) {

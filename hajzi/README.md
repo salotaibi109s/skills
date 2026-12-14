@@ -4,11 +4,13 @@
 
 ## التشغيل على جهازك
 
-تحتاج Node.js 20 أو أحدث.
+تحتاج Node.js 20 أو أحدث، وقاعدة بيانات Postgres. أسهل طريقتين:
+- **مجانية على النت:** سوّ قاعدة في [Neon](https://neon.tech) (الخطة المجانية تكفي)، وانسخ رابط الاتصال.
+- **على جهازك:** `docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=hajzi postgres:16`، والرابط يصير `postgres://postgres:hajzi@localhost:5432/postgres`.
 
 ```bash
 npm install
-cp .env.example .env.local   # وعدّل القيم
+cp .env.example .env.local   # حط رابط القاعدة في DATABASE_URL وعدّل باقي القيم
 npm run dev
 ```
 
@@ -23,7 +25,7 @@ npm run dev
 | تسجيل صالون جديد | http://localhost:3000/signup |
 | لوحة الإدارة حقتك | http://localhost:3000/admin (كلمة المرور من `ADMIN_PASSWORD`) |
 
-قاعدة البيانات SQLite تنحفظ في `data/hajzi.db` وتنشأ تلقائياً مع صالون تجريبي. لو تبي تشغّل بدون الصالون التجريبي، حط `NO_DEMO=1`.
+أول ما يشتغل السيرفر، ينشئ الجداول في القاعدة تلقائياً ومعها صالون تجريبي. لو تبي تشغّل بدون الصالون التجريبي، حط `NO_DEMO=1`.
 
 الصالون التجريبي "لمسة" **للعرض بس**، عشان بيانات دخوله معروفة ورابطه في صفحة التسويق:
 - أي أحد يقدر يدخل لوحته ويتنقل فيها، بس كل التعديلات مقفلة: الحجوزات والإعدادات والخدمات والصور والموظفات والدفع.
@@ -56,14 +58,27 @@ npm run dev
 
 ## النشر (Deploy)
 
-1. ارفعه على سيرفر يشغّل Node، مثل Railway أو Render أو Fly.io أو VPS. لا ترفعه على Vercel وهو بـ SQLite، لأن الملفات هناك ما تنحفظ (شوف "الخطوات الجاية").
-2. اشترِ دومين، مثلاً `hajzi.app`، وحط سجلّين DNS:
+عندك طريقتين. **الأولى أسهل وأنصح فيها.**
+
+**أ) Railway: السيرفر وقاعدة البيانات في مكان واحد**
+1. سوّ مشروع في [Railway](https://railway.app) واربطه بالمستودع.
+2. أضف للمشروع Postgres (New ← Database ← PostgreSQL).
+3. في إعدادات خدمة الموقع، أضف متغير `DATABASE_URL` وقيمته `${{Postgres.DATABASE_URL}}`، عشان ياخذ رابط القاعدة تلقائياً.
+4. المهام اللي تشتغل كل ١٥ دقيقة (التذكير وفحص الفواتير) تشتغل داخل السيرفر لحالها، فما تحتاج cron.
+
+**ب) Vercel + Neon**
+1. سوّ قاعدة في [Neon](https://neon.tech)، وخذ الرابط اللي فيه `-pooler` (Pooled connection)، وحطه في `DATABASE_URL` في Vercel.
+2. حط `REMINDERS_SCHEDULER=off` و`CRON_SECRET`، لأن Vercel ما يخلي السيرفر شغال بين الطلبات.
+3. سوّ cron يطلب `/api/cron/reminders` كل ١٥ دقيقة. تنبيه: cron حق Vercel نفسه كل ١٥ دقيقة يحتاج باقة Pro (المجانية مرة باليوم بس)، أو استخدم خدمة cron خارجية مثل cron-job.org مع الهيدر `Authorization: Bearer <CRON_SECRET>`.
+
+**بعدها في الحالتين:**
+1. اشترِ دومين، مثلاً `hajzi.app`، وحط سجلّين DNS:
    - `hajzi.app` يأشر على السيرفر
    - `*.hajzi.app` (wildcard) يأشر على نفس السيرفر
-3. فعّل شهادة SSL لـ `*.hajzi.app`. أغلب الاستضافات تسويها تلقائياً.
-4. حط متغيرات البيئة من `.env.example`، وأهمها `ROOT_DOMAIN` و`ADMIN_PASSWORD`.
-5. للإيميلات (نسيت كلمة المرور): سجّل في [Resend](https://resend.com)، وثّق الدومين عندهم، وحط `RESEND_API_KEY` و`MAIL_FROM`. لو الموقع مو على `https://ROOT_DOMAIN`، حط `APP_URL`.
-6. `npm run build && npm start`
+2. فعّل شهادة SSL لـ `*.hajzi.app`. أغلب الاستضافات تسويها تلقائياً.
+3. حط متغيرات البيئة من `.env.example`، وأهمها `DATABASE_URL` و`ROOT_DOMAIN` و`ADMIN_PASSWORD`.
+4. للإيميلات (نسيت كلمة المرور): سجّل في [Resend](https://resend.com)، وثّق الدومين عندهم، وحط `RESEND_API_KEY` و`MAIL_FROM`. لو الموقع مو على `https://ROOT_DOMAIN`، حط `APP_URL`.
+5. أمر البناء `npm run build`، وأمر التشغيل `npm start`. Railway وVercel يعرفونها لحالهم.
 
 ## تفعيل الدفع عن طريق ميسّر
 
@@ -117,8 +132,9 @@ npm run dev
 
 ## الخطوات الجاية (للبناء في كلود كود)
 
-- [ ] نقل قاعدة البيانات لـ Postgres (Supabase أو Neon) عشان تنشر على Vercel. كل الاستعلامات موجودة في `lib/` و`app/**/actions.ts`.
-- [x] رفع الشعار مباشرة بدل حط رابط صورة (ينحفظ في قاعدة البيانات. لما ننقل لـ Postgres ممكن ننقله لـ Supabase Storage أو S3).
+- [x] نقل قاعدة البيانات لـ Postgres، عشان تنشر على Railway أو Vercel مع Neon.
+- [x] رفع الشعار مباشرة بدل حط رابط صورة (ينحفظ في قاعدة البيانات).
+- [ ] (لما يكبر عدد الصالونات) نقل الصور والشعارات من قاعدة البيانات لـ S3 أو Cloudflare R2.
 - [x] تذكير واتساب تلقائي قبل الموعد بيوم، عن طريق WhatsApp Business Cloud API.
 - [x] نسيت كلمة المرور (إرسال إيميل عن طريق Resend).
 - [x] تحصيل الاشتراك عن طريق ميسّر: رابط دفع شهري، والتفعيل تلقائي بعد الدفع.
@@ -131,7 +147,8 @@ npm run dev
 
 ```
 middleware.ts                 يحوّل lamsa.hajzi.app/* إلى /s/lamsa/*
-lib/db.ts                     قاعدة البيانات والجداول والصالون التجريبي
+lib/db.ts                     الاتصال بـ Postgres والجداول والصالون التجريبي
+lib/demo.ts                   قفل الصالون التجريبي ومواعيده الأمثلة
 lib/slots.ts                  حساب الأوقات المتاحة
 lib/auth.ts                   الجلسات ودخول الإدارة
 lib/time.ts                   التواريخ بتوقيت الرياض وتنسيق الوقت وأرقام الواتساب

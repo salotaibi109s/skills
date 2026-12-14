@@ -9,7 +9,7 @@ export const metadata: Metadata = { referrer: 'no-referrer', robots: { index: fa
 
 export default async function ResetPage({ searchParams }: { searchParams: Promise<{ t?: string }> }) {
   const token = (await searchParams).t || '';
-  const valid = checkResetToken(token) !== null;
+  const valid = (await checkResetToken(token)) !== null;
   return (
     <div className="phone" style={{ padding: '40px 20px' }}>
       <div className="stack" style={{ gap: 20 }}>

@@ -33,39 +33,35 @@ export async function runReminders(now = Date.now()): Promise<RunResult> {
   running = true;
   try {
     const today = todayRiyadh();
-    const rows = db()
-      .prepare(
+    const rows = await db.all<Candidate>(
         `SELECT b.id, b.salon_id, b.customer_name, b.customer_phone, b.date, b.start_min, b.code, b.created_at, s.name AS service_name
          FROM bookings b
          JOIN services s ON s.id = b.service_id
          JOIN salons sa ON sa.id = b.salon_id
          WHERE b.status = 'confirmed' AND b.reminder_status IS NULL AND b.reminder_optin = 1
            AND b.customer_phone != '' AND sa.wa_reminders = 1 AND sa.demo = 0
-           AND b.date BETWEEN ? AND ?`
-      )
-      .all(today, addDays(today, 2)) as Candidate[];
+           AND b.date BETWEEN ? AND ?`,
+        [today, addDays(today, 2)]
+      );
 
     const salons = new Map<number, Salon | undefined>();
-    const salonOf = (id: number) => {
-      if (!salons.has(id)) salons.set(id, getSalon(id));
-      return salons.get(id);
-    };
+    for (const id of new Set(rows.map((b) => b.salon_id))) salons.set(id, await getSalon(id));
+    const salonOf = (id: number) => salons.get(id);
     const due = rows.filter((b) => {
       // Salons whose trial or subscription ran out don't get reminders (the platform pays per message).
       const salon = salonOf(b.salon_id);
       if (!salon || !salonIsOpenForBooking(salon)) return false;
       const start = startsAt(b.date, b.start_min);
-      const created = Date.parse(b.created_at.replace(' ', 'T') + 'Z'); // SQLite datetime('now') is UTC
+      const created = Date.parse(b.created_at);
       return start - now <= WINDOW_MS && start - now > MIN_AHEAD_MS && start - created >= MIN_LEAD_MS;
     });
 
-    const claim = db().prepare(`UPDATE bookings SET reminder_status = 'sending', reminder_at = ? WHERE id = ? AND reminder_status IS NULL`);
-    const finish = db().prepare('UPDATE bookings SET reminder_status = ?, reminder_error = ?, reminder_at = ? WHERE id = ?');
     let sent = 0;
     let failed = 0;
     for (const b of due) {
       const salon = salonOf(b.salon_id)!;
-      if (claim.run(new Date().toISOString(), b.id).changes !== 1) continue;
+      const claimed = await db.run(`UPDATE bookings SET reminder_status = 'sending', reminder_at = now() WHERE id = ? AND reminder_status IS NULL`, [b.id]);
+      if (claimed !== 1) continue;
       const res = await sendTemplate(cfg, b.customer_phone, [
         b.customer_name,
         salon.name,
@@ -74,7 +70,11 @@ export async function runReminders(now = Date.now()): Promise<RunResult> {
         b.service_name,
         bookingLink(salon.slug, b.code),
       ]);
-      finish.run(res.ok ? 'sent' : 'failed', res.ok ? null : res.error.slice(0, 300), new Date().toISOString(), b.id);
+      await db.run('UPDATE bookings SET reminder_status = ?, reminder_error = ?, reminder_at = now() WHERE id = ?', [
+        res.ok ? 'sent' : 'failed',
+        res.ok ? null : res.error.slice(0, 300),
+        b.id,
+      ]);
       if (res.ok) sent++;
       else {
         failed++;

@@ -22,11 +22,11 @@ async function setStatus(fd: FormData) {
   const action = String(fd.get('action'));
   if (action === 'activate') {
     // Mark one month paid (extends from the later of today or the current paid-until date).
-    db().prepare(`UPDATE salons SET status = 'active', paid_until = date(max(coalesce(paid_until, date('now')), date('now')), '+1 month') WHERE id = ?`).run(id);
+    await db.run(`UPDATE salons SET status = 'active', paid_until = (GREATEST(COALESCE(paid_until, CURRENT_DATE), CURRENT_DATE) + interval '1 month')::date WHERE id = ?`, [id]);
   } else if (action === 'trial7') {
-    db().prepare(`UPDATE salons SET status = 'trial', trial_ends_at = date(max(coalesce(trial_ends_at, date('now')), date('now')), '+7 day') WHERE id = ?`).run(id);
+    await db.run(`UPDATE salons SET status = 'trial', trial_ends_at = GREATEST(COALESCE(trial_ends_at, CURRENT_DATE), CURRENT_DATE) + 7 WHERE id = ?`, [id]);
   } else if (action === 'stop') {
-    db().prepare(`UPDATE salons SET status = 'past_due' WHERE id = ?`).run(id);
+    await db.run(`UPDATE salons SET status = 'past_due' WHERE id = ?`, [id]);
   }
   revalidatePath('/admin');
 }
@@ -64,26 +64,24 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   }
 
   const today = todayRiyadh();
-  const salons = db()
-    .prepare(
-      `SELECT s.*, (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.date >= date('now', 'start of month') AND b.status != 'cancelled') AS month_bookings,
-              (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.reminder_status = 'sent' AND b.reminder_at >= strftime('%Y-%m-01', 'now')) AS month_reminders
-       FROM salons s ORDER BY s.created_at DESC`
-    )
-    .all() as (Salon & { month_bookings: number; month_reminders: number })[];
+  const salons = await db.all<Salon & { month_bookings: number; month_reminders: number }>(
+    `SELECT s.*, (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.date >= date_trunc('month', CURRENT_DATE)::date AND b.status != 'cancelled') AS month_bookings,
+            (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.reminder_status = 'sent' AND b.reminder_at >= date_trunc('month', now())) AS month_reminders
+     FROM salons s ORDER BY s.created_at DESC`
+  );
   const price = Number(process.env.PLAN_PRICE || 0);
   const active = salons.filter((s) => s.status === 'active' && (!s.paid_until || s.paid_until >= today));
   const trials = salons.filter((s) => !s.demo && s.status === 'trial' && (!s.trial_ends_at || s.trial_ends_at >= today));
   const root = process.env.ROOT_DOMAIN || 'hajzi.app';
   const sp = await searchParams;
   const wa = !!whatsappConfig();
-  const online = db()
-    .prepare(`SELECT COUNT(*) AS n, COALESCE(SUM(amount), 0) AS total FROM subscription_payments WHERE applied_at >= strftime('%Y-%m-01', 'now')`)
-    .get() as { n: number; total: number };
+  const online = (await db.one<{ n: number; total: number }>(
+    `SELECT COUNT(*) AS n, COALESCE(SUM(amount), 0) AS total FROM subscription_payments WHERE applied_at >= date_trunc('month', now())`
+  ))!;
   const reminders = salons.reduce((a, s) => a + s.month_reminders, 0);
-  const failedRecent = db()
-    .prepare(`SELECT COUNT(*) AS n FROM bookings WHERE reminder_status = 'failed' AND reminder_at >= datetime('now', '-7 day')`)
-    .get() as { n: number };
+  const failedRecent = (await db.one<{ n: number }>(
+    `SELECT COUNT(*) AS n FROM bookings WHERE reminder_status = 'failed' AND reminder_at >= now() - interval '7 days'`
+  ))!;
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>

@@ -11,13 +11,13 @@ export const dynamic = 'force-dynamic';
  */
 export async function GET(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const s = getSalonBySlug(slug);
+  const s = await getSalonBySlug(slug);
   if (!s) return new Response('Not found', { status: 404 });
   const size = Math.min(1024, Math.max(64, Number(new URL(req.url).searchParams.get('size')) || 180));
   // The icon renderer needs an absolute URL or inline data, so an uploaded logo goes in as a data URI.
   let src = s.logo_url;
   if (isUploadedLogo(src)) {
-    const logo = getLogo(s.id);
+    const logo = await getLogo(s.id);
     src = logo ? `data:${logo.mime};base64,${logo.data.toString('base64')}` : null;
   }
   return new ImageResponse(

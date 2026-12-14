@@ -13,6 +13,6 @@ export function sniffImage(buf: Buffer): 'image/png' | 'image/jpeg' | null {
   return null;
 }
 
-export function getLogo(salonId: number): { mime: string; data: Buffer } | undefined {
-  return db().prepare('SELECT mime, data FROM salon_logos WHERE salon_id = ?').get(salonId) as { mime: string; data: Buffer } | undefined;
+export function getLogo(salonId: number) {
+  return db.one<{ mime: string; data: Buffer }>('SELECT mime, data FROM salon_logos WHERE salon_id = ?', [salonId]);
 }

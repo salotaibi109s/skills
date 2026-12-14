@@ -1,5 +1,5 @@
 /**
- * Background jobs, every 15 minutes inside the server, so a single-server (SQLite) deploy
+ * Background jobs, every 15 minutes inside the server, so a deploy on a normal server
  * needs no cron:
  *  - WhatsApp reminders (when WHATSAPP_TOKEN and WHATSAPP_PHONE_NUMBER_ID are set)
  *  - re-checking unpaid Moyasar invoices and emailing "renew soon" notices (when MOYASAR_SECRET_KEY is set)

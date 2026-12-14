@@ -22,8 +22,7 @@ const SWATCHES = ['#8E3B6B', '#1F5F8B', '#1F6B52', '#A14A2A', '#2B2B30', '#B03A5
 export default async function Settings({ searchParams }: { searchParams: Promise<{ saved?: string; welcome?: string; logo?: string }> }) {
   const salon = await requireSalon();
   const sp = await searchParams;
-  const services = listServices(salon.id, false);
-  const staff = listStaff(salon.id, false);
+  const [services, staff] = await Promise.all([listServices(salon.id, false), listStaff(salon.id, false)]);
   const openDays = salon.days_open.split(',').map(Number);
 
   return (

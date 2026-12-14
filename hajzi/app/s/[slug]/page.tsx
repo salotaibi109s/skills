@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { getSalonBySlug, listServices, listStaff, salonIsOpenForBooking } from '@/lib/db';
 import { addDays, dateLabel, dayName, durationLabel, isValidSaudiMobile, nowMinRiyadh, timeLabel, todayRiyadh, waNumber, weekday } from '@/lib/time';
@@ -9,11 +10,14 @@ import { whatsappConfig } from '@/lib/whatsapp';
 import { appUrl } from '@/lib/mail';
 
 type P = { params: Promise<{ slug: string }> };
+// Metadata, viewport and the page each need the salon: one query per request.
+const salonBySlug = cache(getSalonBySlug);
+
 type PS = P & { searchParams: Promise<{ service?: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
-  const s = getSalonBySlug(slug);
+  const s = await salonBySlug(slug);
   if (!s) return {};
   return {
     title: `احجزي موعدك · ${s.name}`,
@@ -26,7 +30,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export async function generateViewport({ params }: P): Promise<Viewport> {
   const { slug } = await params;
-  const s = getSalonBySlug(slug);
+  const s = await salonBySlug(slug);
   return { themeColor: s?.color ?? '#8E3B6B' };
 }
 
@@ -34,12 +38,13 @@ export const dynamic = 'force-dynamic';
 
 export default async function SalonPage({ params, searchParams }: PS) {
   const { slug } = await params;
-  const salon = getSalonBySlug(slug);
+  const salon = await salonBySlug(slug);
   if (!salon) notFound();
 
   const open = salonIsOpenForBooking(salon);
   // The salon's own photo first, then a library photo that fits the service name, else a drawing.
-  const services = listServices(salon.id).map((s) => {
+  const [serviceRows, staffRows] = await Promise.all([listServices(salon.id), listStaff(salon.id)]);
+  const services = serviceRows.map((s) => {
     const stock = s.photo_url ? null : stockPhoto(s.name);
     return {
       id: s.id,
@@ -51,7 +56,7 @@ export default async function SalonPage({ params, searchParams }: PS) {
       full: s.photo_url ?? stock?.full ?? null,
     };
   });
-  const staff = listStaff(salon.id).map((s) => ({ id: s.id, name: s.name }));
+  const staff = staffRows.map((s) => ({ id: s.id, name: s.name }));
   const openDays = salon.days_open.split(',').map(Number);
   const today = todayRiyadh();
   const days = Array.from({ length: 14 }, (_, i) => addDays(today, i))

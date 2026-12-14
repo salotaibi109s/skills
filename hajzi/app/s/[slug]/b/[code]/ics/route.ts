@@ -13,11 +13,12 @@ const esc = (s: string) => s.replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, 
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; code: string }> }) {
   const { slug, code } = await params;
-  const salon = getSalonBySlug(slug);
+  const salon = await getSalonBySlug(slug);
   if (!salon) return new Response('Not found', { status: 404 });
-  const b = db()
-    .prepare(`SELECT b.*, s.name AS service_name FROM bookings b JOIN services s ON s.id = b.service_id WHERE b.salon_id = ? AND b.code = ?`)
-    .get(salon.id, code) as { date: string; start_min: number; end_min: number; service_name: string; code: string } | undefined;
+  const b = await db.one<{ date: string; start_min: number; end_min: number; service_name: string; code: string }>(
+    `SELECT b.*, s.name AS service_name FROM bookings b JOIN services s ON s.id = b.service_id WHERE b.salon_id = ? AND b.code = ?`,
+    [salon.id, code]
+  );
   if (!b) return new Response('Not found', { status: 404 });
 
   const ics = [

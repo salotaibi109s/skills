@@ -8,15 +8,14 @@ export const dynamic = 'force-dynamic';
 
 export default async function BookingDone({ params }: { params: Promise<{ slug: string; code: string }> }) {
   const { slug, code } = await params;
-  const salon = getSalonBySlug(slug);
+  const salon = await getSalonBySlug(slug);
   if (!salon) notFound();
-  const b = db()
-    .prepare(
-      `SELECT b.*, s.name AS service_name, s.price AS price, st.name AS staff_name
-       FROM bookings b JOIN services s ON s.id = b.service_id LEFT JOIN staff st ON st.id = b.staff_id
-       WHERE b.salon_id = ? AND b.code = ?`
-    )
-    .get(salon.id, code) as (Booking & { service_name: string; price: number; staff_name: string | null }) | undefined;
+  const b = await db.one<Booking & { service_name: string; price: number; staff_name: string | null }>(
+    `SELECT b.*, s.name AS service_name, s.price AS price, st.name AS staff_name
+     FROM bookings b JOIN services s ON s.id = b.service_id LEFT JOIN staff st ON st.id = b.staff_id
+     WHERE b.salon_id = ? AND b.code = ?`,
+    [salon.id, code]
+  );
   if (!b) notFound();
 
   const cancelled = b.status === 'cancelled';
