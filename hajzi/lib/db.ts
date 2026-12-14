@@ -115,6 +115,22 @@ function migrate(db: Database.Database) {
     salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
     expires_at TEXT NOT NULL
   );
+  -- Uploaded logo bytes, kept out of the salons table so SELECT * stays light.
+  CREATE TABLE IF NOT EXISTS salon_logos (
+    salon_id INTEGER PRIMARY KEY REFERENCES salons(id) ON DELETE CASCADE,
+    mime TEXT NOT NULL,
+    data BLOB NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  -- Password reset links. Only a SHA-256 of the token is stored.
+  CREATE TABLE IF NOT EXISTS password_resets (
+    token_hash TEXT PRIMARY KEY,
+    salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_password_resets_salon ON password_resets(salon_id);
   `);
 }
 
@@ -172,4 +188,9 @@ export function salonIsOpenForBooking(s: Salon): boolean {
   return false;
 }
 
-export const RESERVED_SLUGS = new Set(['www', 'admin', 'app', 'api', 'dashboard', 'login', 'signup', 's', 'mail', 'help', 'support']);
+/** Uploaded logos are served from the salon's own path; external logos are plain https URLs. */
+export function isUploadedLogo(url: string | null): boolean {
+  return !!url && url.startsWith('/s/');
+}
+
+export const RESERVED_SLUGS = new Set(['www', 'admin', 'app', 'api', 'dashboard', 'login', 'signup', 'forgot', 'reset', 's', 'mail', 'help', 'support']);

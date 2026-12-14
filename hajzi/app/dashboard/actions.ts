@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { requireSalon, bookingCode } from '@/lib/auth';
 import { db, listServices, listStaff } from '@/lib/db';
 import { isValidSaudiMobile, parseHHMM, waNumber } from '@/lib/time';
+import { MAX_LOGO_BYTES, sniffImage } from '@/lib/logo';
 
 const STATUSES = new Set(['confirmed', 'done', 'no_show', 'cancelled']);
 
@@ -54,8 +55,6 @@ export async function saveSalon(fd: FormData) {
   const salon = await requireSalon();
   const name = String(fd.get('name') || '').trim().slice(0, 60) || salon.name;
   const color = /^#[0-9a-fA-F]{6}$/.test(String(fd.get('color'))) ? String(fd.get('color')) : salon.color;
-  const logo = String(fd.get('logo_url') || '').trim();
-  const logoUrl = /^https:\/\/\S+$/.test(logo) ? logo : null;
   const address = String(fd.get('address') || '').trim().slice(0, 120) || null;
   const phone = String(fd.get('phone') || '').trim().slice(0, 20) || null;
   const open = parseHHMM(String(fd.get('open') || '10:00'));
@@ -64,11 +63,45 @@ export async function saveSalon(fd: FormData) {
   const days = fd.getAll('days').map(Number).filter((d) => d >= 0 && d <= 6);
   db()
     .prepare(
-      `UPDATE salons SET name = ?, color = ?, logo_url = ?, address = ?, phone = ?, open_min = ?, close_min = ?, slot_step = ?, days_open = ? WHERE id = ?`
+      `UPDATE salons SET name = ?, color = ?, address = ?, phone = ?, open_min = ?, close_min = ?, slot_step = ?, days_open = ? WHERE id = ?`
     )
-    .run(name, color, logoUrl, address, phone, open, Math.max(close, open + 60), step, days.join(','), salon.id);
+    .run(name, color, address, phone, open, Math.max(close, open + 60), step, days.join(','), salon.id);
   revalidatePath('/dashboard', 'layout');
   redirect('/dashboard/settings?saved=1');
+}
+
+export async function uploadLogo(fd: FormData) {
+  const salon = await requireSalon();
+  const file = fd.get('logo');
+  if (!(file instanceof File) || file.size === 0) redirect('/dashboard/settings?logo=empty');
+  if (file.size > MAX_LOGO_BYTES) redirect('/dashboard/settings?logo=big');
+  const buf = Buffer.from(await file.arrayBuffer());
+  const mime = sniffImage(buf);
+  if (!mime) redirect('/dashboard/settings?logo=type');
+
+  // The version in the URL changes on every upload, so browsers and the PWA icon pick up the new logo.
+  const url = `/s/${salon.slug}/logo?v=${Date.now().toString(36)}`;
+  db().transaction(() => {
+    db()
+      .prepare(
+        `INSERT INTO salon_logos (salon_id, mime, data, updated_at) VALUES (?, ?, ?, datetime('now'))
+         ON CONFLICT(salon_id) DO UPDATE SET mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at`
+      )
+      .run(salon.id, mime, buf);
+    db().prepare('UPDATE salons SET logo_url = ? WHERE id = ?').run(url, salon.id);
+  })();
+  revalidatePath('/dashboard', 'layout');
+  redirect('/dashboard/settings?logo=ok');
+}
+
+export async function removeLogo() {
+  const salon = await requireSalon();
+  db().transaction(() => {
+    db().prepare('DELETE FROM salon_logos WHERE salon_id = ?').run(salon.id);
+    db().prepare('UPDATE salons SET logo_url = NULL WHERE id = ?').run(salon.id);
+  })();
+  revalidatePath('/dashboard', 'layout');
+  redirect('/dashboard/settings?logo=removed');
 }
 
 export async function addService(fd: FormData) {

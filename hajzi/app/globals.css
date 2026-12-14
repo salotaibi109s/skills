@@ -89,6 +89,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip.bad { background: var(--bad-soft); color: var(--bad); }
 .chip.gray { background: #f4f3f4; color: var(--muted); }
 
+/* Visually hidden but still focusable; the label after it shows the focus ring. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vh:focus-visible + label { outline: 2px solid var(--brand); outline-offset: 2px; }
+
 .alert { border-radius: 12px; padding: 12px 14px; font-size: 14px; }
 .alert.err { background: var(--bad-soft); color: var(--bad); }
 .alert.ok { background: var(--ok-soft); color: var(--ok); }

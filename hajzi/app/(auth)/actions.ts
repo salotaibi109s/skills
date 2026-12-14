@@ -2,8 +2,11 @@
 
 import bcrypt from 'bcryptjs';
 import { redirect } from 'next/navigation';
+import { after } from 'next/server';
 import { db, RESERVED_SLUGS } from '@/lib/db';
 import { createSession, destroySession } from '@/lib/auth';
+import { appUrl, sendMail } from '@/lib/mail';
+import { consumeResetToken, createResetToken } from '@/lib/reset';
 
 type S = { error: string };
 
@@ -50,4 +53,50 @@ export async function login(_p: S, fd: FormData): Promise<S> {
 export async function logout() {
   await destroySession();
   redirect('/login');
+}
+
+type F = { error: string; sent?: boolean };
+
+/**
+ * Always answers the same way, whether or not the email has an account, so the form
+ * cannot be used to find out who is a customer. The email goes out after the response.
+ */
+export async function requestPasswordReset(_p: F, fd: FormData): Promise<F> {
+  const email = String(fd.get('email') || '').trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return { error: 'البريد الإلكتروني غير صحيح.' };
+  const row = db().prepare('SELECT id, name FROM salons WHERE owner_email = ?').get(email) as { id: number; name: string } | undefined;
+  const token = row ? createResetToken(row.id) : null;
+  if (row && token) {
+    const link = `${appUrl()}/reset?t=${token}`;
+    after(() =>
+      sendMail({
+        to: email,
+        subject: 'تغيير كلمة المرور في حجزي',
+        text: `هلا،\n\nوصلنا طلب تغيير كلمة المرور لحساب ${row.name}.\nافتحي الرابط هذا وحطي كلمة مرور جديدة (يشتغل لمدة ساعة):\n${link}\n\nإذا ما طلبتي هالشي، تجاهلي الرسالة وكلمة مرورك ما راح تتغير.`,
+        html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;color:#1b1b1f">
+<p>هلا،</p>
+<p>وصلنا طلب تغيير كلمة المرور لحساب <b>${escapeHtml(row.name)}</b>.</p>
+<p><a href="${link}" style="display:inline-block;background:#8E3B6B;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none">حطي كلمة مرور جديدة</a></p>
+<p style="color:#6b6470;font-size:13px">الرابط يشتغل لمدة ساعة. إذا ما طلبتي هالشي، تجاهلي الرسالة وكلمة مرورك ما راح تتغير.</p>
+</div>`,
+      })
+    );
+  }
+  return { error: '', sent: true };
+}
+
+export async function resetPassword(_p: S, fd: FormData): Promise<S> {
+  const token = String(fd.get('token') || '');
+  const password = String(fd.get('password') || '');
+  const confirm = String(fd.get('confirm') || '');
+  if (password.length < 8) return { error: 'كلمة المرور لازم تكون ٨ أحرف أو أكثر.' };
+  if (password !== confirm) return { error: 'كلمتين المرور مو متطابقتين.' };
+  const salonId = consumeResetToken(token, bcrypt.hashSync(password, 10));
+  if (!salonId) return { error: 'الرابط انتهى أو انستخدم قبل. اطلبي رابط جديد.' };
+  await createSession(salonId);
+  redirect('/dashboard?pw=1');
+}
+
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }

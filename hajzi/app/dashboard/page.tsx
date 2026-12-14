@@ -16,7 +16,7 @@ const CHIP: Record<string, [string, string]> = {
   cancelled: ['ملغي', 'bad'],
 };
 
-export default async function Today({ searchParams }: { searchParams: Promise<{ date?: string; ok?: string; err?: string }> }) {
+export default async function Today({ searchParams }: { searchParams: Promise<{ date?: string; ok?: string; err?: string; pw?: string }> }) {
   const salon = await requireSalon();
   const sp = await searchParams;
   const today = todayRiyadh();
@@ -55,6 +55,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
         </div>
       </div>
 
+      {sp.pw && <div className="alert ok">تغيّرت كلمة المرور، وانطلعتي من أي جهاز ثاني كان داخل على الحساب.</div>}
       {sp.ok && <div className="alert ok">انضاف الموعد.</div>}
       {sp.err === 'busy' && <div className="alert err">هالوقت مشغول. اختاري وقت أو موظفة ثانية.</div>}
       {sp.err === 'phone' && <div className="alert err">رقم الجوال غير صحيح.</div>}

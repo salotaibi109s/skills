@@ -18,6 +18,9 @@ Multi-tenant white-label booking platform for salons in Saudi Arabia. One codeba
 - All UI copy is Saudi/Gulf Arabic, addressing the salon owner and customers in the feminine.
 - Phone numbers are stored as international digits (`9665XXXXXXXX`) via `waNumber()`.
 - Slot booking re-checks availability inside an `IMMEDIATE` transaction to prevent double booking.
+- Uploaded logos live in the `salon_logos` table (PNG/JPEG only, checked by magic bytes, max 1 MB) and are served from `/s/<slug>/logo?v=<version>`; `salons.logo_url` points there. `isUploadedLogo()` tells uploaded from external URLs.
+- Password reset: `lib/reset.ts` stores only a SHA-256 of the token; links last 1 hour, single use, max 3 per salon per hour. Email links are built from `appUrl()` (never the request Host header).
+- Email goes through `lib/mail.ts` (Resend). With no `RESEND_API_KEY` it logs the email instead of sending.
 
 ## Commands
 - `npm run dev`, `npm run build`, `npm start`

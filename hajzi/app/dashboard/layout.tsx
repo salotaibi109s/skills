@@ -25,9 +25,14 @@ export default async function DashLayout({ children }: { children: React.ReactNo
     <div className="dash tenant" style={{ ['--brand' as string]: salon.color }}>
       <nav className="side" aria-label="القائمة">
         <div className="row" style={{ padding: '0 8px 14px', gap: 10 }}>
-          <div style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--brand)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>
-            {salon.name.replace(/^(صالون|مشغل)\s+/, '').charAt(0)}
-          </div>
+          {salon.logo_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={salon.logo_url} alt="" style={{ width: 38, height: 38, borderRadius: 12, objectFit: 'cover', background: '#fff' }} />
+          ) : (
+            <div style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--brand)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>
+              {salon.name.replace(/^(صالون|مشغل)\s+/, '').charAt(0)}
+            </div>
+          )}
           <strong>{salon.name}</strong>
         </div>
         <Link href="/dashboard">المواعيد</Link>

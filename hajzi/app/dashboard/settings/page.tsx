@@ -2,10 +2,19 @@ import { requireSalon } from '@/lib/auth';
 import { listServices, listStaff } from '@/lib/db';
 import { ALL_DAY_NAMES, durationLabel, hhmm } from '@/lib/time';
 import { addService, addStaff, saveSalon, toggleService, toggleStaff } from '../actions';
+import LogoUploader from './LogoUploader';
+
+const LOGO_MSG: Record<string, [string, 'ok' | 'err']> = {
+  ok: ['انرفع الشعار. صار يطلع في صفحة الحجز وأيقونة التطبيق.', 'ok'],
+  removed: ['انشال الشعار.', 'ok'],
+  big: ['حجم الصورة أكبر من ١ ميقا. صغّريها وجربي مرة ثانية.', 'err'],
+  type: ['الصورة لازم تكون PNG أو JPG.', 'err'],
+  empty: ['اختاري صورة أول.', 'err'],
+};
 
 const SWATCHES = ['#8E3B6B', '#1F5F8B', '#1F6B52', '#A14A2A', '#2B2B30', '#B03A5B'];
 
-export default async function Settings({ searchParams }: { searchParams: Promise<{ saved?: string; welcome?: string }> }) {
+export default async function Settings({ searchParams }: { searchParams: Promise<{ saved?: string; welcome?: string; logo?: string }> }) {
   const salon = await requireSalon();
   const sp = await searchParams;
   const services = listServices(salon.id, false);
@@ -18,9 +27,14 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         <div className="alert ok">هلا وغلا! ثلاث خطوات وتصير صفحتك جاهزة: لون الصالون وأوقات الدوام، ثم الخدمات، ثم الموظفات.</div>
       )}
       {sp.saved && <div className="alert ok">انحفظت التغييرات.</div>}
+      {sp.logo && LOGO_MSG[sp.logo] && <div className={`alert ${LOGO_MSG[sp.logo][1]}`} role="status">{LOGO_MSG[sp.logo][0]}</div>}
 
       <section className="card stack" style={{ gap: 14 }}>
         <h2 style={{ fontSize: 18 }}>الصالون وهويته</h2>
+        <div className="field">
+          <span style={{ fontSize: 14, fontWeight: 600 }}>الشعار</span>
+          <LogoUploader current={salon.logo_url} fallback={salon.name.replace(/^(صالون|مشغل)\s+/, '').charAt(0)} />
+        </div>
         <form action={saveSalon} className="stack" style={{ gap: 14 }}>
           <div className="row" style={{ gap: 12, alignItems: 'flex-start' }}>
             <div className="field" style={{ flex: '1 1 220px' }}>
@@ -51,11 +65,6 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               </label>
             </div>
           </fieldset>
-          <div className="field">
-            <label htmlFor="logo_url">رابط الشعار (اختياري)</label>
-            <input id="logo_url" name="logo_url" className="input" dir="ltr" defaultValue={salon.logo_url ?? ''} placeholder="https://..." />
-            <span className="small muted">رفع الشعار مباشرة جاي في التحديث القادم. حالياً حطي رابط صورة.</span>
-          </div>
           <div className="row" style={{ gap: 12 }}>
             <div className="field" style={{ flex: '1 1 120px' }}>
               <label htmlFor="open">يفتح</label>
