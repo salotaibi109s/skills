@@ -4,6 +4,7 @@ import { db, listServices, listStaff } from '@/lib/db';
 import { addDays, dateLabel, hhmm, timeLabel, todayRiyadh } from '@/lib/time';
 import { addManualBooking, setBookingStatus } from './actions';
 import { bookingLink } from '@/lib/urls';
+import { fillDemoDay } from '@/lib/demo';
 
 type Row = {
   id: number; staff_id: number | null; customer_name: string; customer_phone: string; start_min: number; end_min: number;
@@ -23,6 +24,7 @@ export default async function Today({ searchParams }: { searchParams: Promise<{ 
   const sp = await searchParams;
   const today = todayRiyadh();
   const date = sp.date && /^\d{4}-\d{2}-\d{2}$/.test(sp.date) ? sp.date : today;
+  fillDemoDay(salon, date);
   const rows = db()
     .prepare(
       `SELECT b.id, b.staff_id, b.customer_name, b.customer_phone, b.start_min, b.end_min, b.status, b.note, b.code, b.reminder_status, b.reminder_at, s.name AS service_name, s.price

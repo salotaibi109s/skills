@@ -6,6 +6,7 @@ import { thumbOf } from '@/lib/media';
 import { stockPhoto } from '@/lib/stock';
 import BookingForm from './BookingForm';
 import { whatsappConfig } from '@/lib/whatsapp';
+import { appUrl } from '@/lib/mail';
 
 type P = { params: Promise<{ slug: string }> };
 type PS = P & { searchParams: Promise<{ service?: string }> };
@@ -81,6 +82,11 @@ export default async function SalonPage({ params, searchParams }: PS) {
 
   return (
     <div className="tenant" style={{ ['--brand' as string]: salon.color }}>
+      {salon.demo ? (
+        <p className="demo-ribbon">
+          صفحة حجز تجريبية من حجزي، جربي الخطوات والحجز ما ينحفظ. <a href={`${appUrl()}/signup`}>سوّي صفحة لصالونك</a>
+        </p>
+      ) : null}
       <header className={`hero ${salon.cover_url ? 'has-cover' : ''}`}>
         {salon.cover_url && (
           // eslint-disable-next-line @next/next/no-img-element

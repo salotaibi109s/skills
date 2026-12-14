@@ -7,6 +7,18 @@ export const dynamic = 'force-dynamic';
 
 export default async function Billing({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
   let salon = await requireSalon();
+  if (salon.demo) {
+    return (
+      <>
+        <h1 style={{ fontSize: 24 }}>الاشتراك والدفع</h1>
+        <section className="card stack" style={{ gap: 10 }}>
+          <p style={{ margin: 0 }}>هذي لوحة تجريبية للعرض بس، فما فيها اشتراك ولا دفع.</p>
+          <p className="muted" style={{ margin: 0 }}>لما تسجّلين صالونك، تدفعين الاشتراك من هنا كل شهر عن طريق ميسّر (مدى، فيزا، Apple Pay)، ويتفعّل الشهر تلقائياً.</p>
+          <a className="btn" href="/signup" style={{ alignSelf: 'flex-start' }}>سجّلي صالونك</a>
+        </section>
+      </>
+    );
+  }
   const sp = await searchParams;
   // Coming back from the payment page: check open invoices now rather than wait for the callback.
   if (onlineBillingEnabled() && (await syncOpenPayments(salon.id)) > 0) salon = getSalon(salon.id)!;

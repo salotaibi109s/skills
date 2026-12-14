@@ -30,6 +30,7 @@ export async function book(_prev: BookState, fd: FormData): Promise<BookState> {
 
   const service = listServices(salon.id).find((s) => s.id === serviceId);
   if (!service) return fail('اختاري الخدمة.');
+  if (salon.demo) return fail('هذي صفحة حجز تجريبية، فالحجز ما ينحفظ. عجبتك؟ سجّلي صالونك في حجزي وتصير لك صفحة مثلها.');
   const staff = listStaff(salon.id);
   if (staffId && !staff.some((s) => s.id === staffId)) return fail('الموظفة غير متاحة.');
 
@@ -55,7 +56,7 @@ export async function cancelBooking(fd: FormData) {
   const slug = String(fd.get('slug') || '');
   const code = String(fd.get('code') || '');
   const salon = getSalonBySlug(slug);
-  if (!salon) return;
+  if (!salon || salon.demo) return;
   db().prepare(`UPDATE bookings SET status = 'cancelled' WHERE salon_id = ? AND code = ? AND status = 'confirmed'`).run(salon.id, code);
   redirect(`/s/${slug}/b/${code}`);
 }

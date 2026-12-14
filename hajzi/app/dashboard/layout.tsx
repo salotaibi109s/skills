@@ -15,7 +15,13 @@ export default async function DashLayout({ children }: { children: React.ReactNo
   const payLink = online ? <Link href="/dashboard/billing">ادفعي الاشتراك من هنا</Link> : <>تواصلي معنا{support ? ` على الواتساب ${support}` : ''}</>;
   const ends = salon.status === 'trial' ? salon.trial_ends_at : salon.status === 'active' ? salon.paid_until : null;
   const daysLeft = ends ? Math.ceil((Date.parse(ends) - Date.parse(today)) / 86400000) : null;
-  if (salon.status === 'trial' && daysLeft !== null) {
+  if (salon.demo) {
+    banner = (
+      <div className="alert ok">
+        هذي لوحة تجريبية للعرض بس: تقدرين تتنقلين وتشوفين كل شي، بس التعديل مقفل والحجوزات فيها أمثلة. <Link href="/signup">سجّلي صالونك</Link> وتصير لك لوحتك.
+      </div>
+    );
+  } else if (salon.status === 'trial' && daysLeft !== null) {
     banner =
       daysLeft >= 0 ? (
         <div className="alert ok">الفترة التجريبية: باقي {daysLeft} يوم. {daysLeft <= NOTICE_DAYS ? <>عشان ما تتوقف صفحة الحجز، {payLink}.</> : online ? <Link href="/dashboard/billing">اشتركي الحين</Link> : <>للاشتراك {payLink}.</>}</div>

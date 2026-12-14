@@ -9,6 +9,7 @@ export async function POST(req: Request) {
   const salon = await currentSalon();
   const back = new URL('/dashboard/billing', req.url);
   if (!salon) return NextResponse.redirect(new URL('/login', req.url), 303);
+  if (salon.demo) return NextResponse.redirect(back, 303);
   if (!onlineBillingEnabled()) return NextResponse.redirect(back, 303);
   try {
     return NextResponse.redirect(await checkoutUrl(salon), 303);

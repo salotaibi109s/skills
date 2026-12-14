@@ -2,7 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { requireSalon, bookingCode } from '@/lib/auth';
+import { bookingCode, requireSalon } from '@/lib/auth';
+import { DEMO_LOCKED, requireEditableSalon } from '@/lib/demo';
 import { db, listServices, listStaff } from '@/lib/db';
 import { isValidSaudiMobile, parseHHMM, waNumber } from '@/lib/time';
 import { MAX_LOGO_BYTES, sniffImage } from '@/lib/logo';
@@ -11,7 +12,7 @@ import { deleteMedia, mediaPath, saveMedia, type MediaKind } from '@/lib/media';
 const STATUSES = new Set(['confirmed', 'done', 'no_show', 'cancelled']);
 
 export async function setBookingStatus(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const id = Number(fd.get('id'));
   const status = String(fd.get('status'));
   if (!STATUSES.has(status)) return;
@@ -20,7 +21,7 @@ export async function setBookingStatus(fd: FormData) {
 }
 
 export async function addManualBooking(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const date = String(fd.get('date'));
   const start = parseHHMM(String(fd.get('time') || ''));
   const service = listServices(salon.id).find((s) => s.id === Number(fd.get('service')));
@@ -53,7 +54,7 @@ export async function addManualBooking(fd: FormData) {
 }
 
 export async function saveSalon(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const name = String(fd.get('name') || '').trim().slice(0, 60) || salon.name;
   const color = /^#[0-9a-fA-F]{6}$/.test(String(fd.get('color'))) ? String(fd.get('color')) : salon.color;
   const address = String(fd.get('address') || '').trim().slice(0, 120) || null;
@@ -72,7 +73,7 @@ export async function saveSalon(fd: FormData) {
 }
 
 export async function uploadLogo(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const file = fd.get('logo');
   if (!(file instanceof File) || file.size === 0) redirect('/dashboard/settings?logo=empty');
   if (file.size > MAX_LOGO_BYTES) redirect('/dashboard/settings?logo=big');
@@ -96,7 +97,7 @@ export async function uploadLogo(fd: FormData) {
 }
 
 export async function removeLogo() {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   db().transaction(() => {
     db().prepare('DELETE FROM salon_logos WHERE salon_id = ?').run(salon.id);
     db().prepare('UPDATE salons SET logo_url = NULL WHERE id = ?').run(salon.id);
@@ -106,7 +107,7 @@ export async function removeLogo() {
 }
 
 export async function addService(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const name = String(fd.get('name') || '').trim().slice(0, 60);
   const dur = Math.min(600, Math.max(10, Number(fd.get('duration')) || 30));
   const price = Math.max(0, Math.round(Number(fd.get('price')) || 0));
@@ -116,26 +117,26 @@ export async function addService(fd: FormData) {
 }
 
 export async function toggleService(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   db().prepare('UPDATE services SET active = 1 - active WHERE id = ? AND salon_id = ?').run(Number(fd.get('id')), salon.id);
   revalidatePath('/dashboard/settings');
 }
 
 export async function addStaff(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const name = String(fd.get('name') || '').trim().slice(0, 40);
   if (name) db().prepare('INSERT INTO staff (salon_id, name) VALUES (?, ?)').run(salon.id, name);
   revalidatePath('/dashboard/settings');
 }
 
 export async function toggleStaff(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   db().prepare('UPDATE staff SET active = 1 - active WHERE id = ? AND salon_id = ?').run(Number(fd.get('id')), salon.id);
   revalidatePath('/dashboard/settings');
 }
 
 export async function setReminders(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   db().prepare('UPDATE salons SET wa_reminders = ? WHERE id = ?').run(fd.get('on') === '1' ? 1 : 0, salon.id);
   revalidatePath('/dashboard/settings');
   redirect('/dashboard/settings?saved=1');
@@ -143,7 +144,7 @@ export async function setReminders(fd: FormData) {
 
 /** Which photo a form is about: the salon's cover, or one of its own services. */
 async function photoTarget(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const kind: MediaKind = fd.get('kind') === 'cover' ? 'cover' : 'service';
   if (kind === 'cover') return { salon, kind, id: salon.id, key: 'cover' };
   const id = Number(fd.get('id'));
@@ -155,6 +156,7 @@ const PHOTO_ERRORS = { big: 'الصورة كبيرة حيل. جربي صورة �
 
 /** Called from the photo uploader with the resized photo and its thumbnail (both made in the browser). */
 export async function uploadPhoto(fd: FormData): Promise<{ error: string }> {
+  if ((await requireSalon()).demo) return { error: DEMO_LOCKED };
   const t = await photoTarget(fd);
   if (!t) return { error: 'الخدمة غير موجودة.' };
   const full = fd.get('full');
@@ -169,7 +171,8 @@ export async function uploadPhoto(fd: FormData): Promise<{ error: string }> {
   return { error: '' };
 }
 
-export async function removePhoto(fd: FormData) {
+export async function removePhoto(fd: FormData): Promise<{ error: string } | void> {
+  if ((await requireSalon()).demo) return { error: DEMO_LOCKED };
   const t = await photoTarget(fd);
   if (!t) return;
   deleteMedia(t.kind, t.id, t.salon.id);
@@ -179,7 +182,7 @@ export async function removePhoto(fd: FormData) {
 }
 
 export async function updateService(fd: FormData) {
-  const salon = await requireSalon();
+  const salon = await requireEditableSalon();
   const id = Number(fd.get('id'));
   const name = String(fd.get('name') || '').trim().slice(0, 60);
   const dur = Math.min(600, Math.max(10, Number(fd.get('duration')) || 30));

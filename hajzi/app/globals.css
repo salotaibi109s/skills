@@ -340,3 +340,7 @@ img.hero-logo { background: #fff; }
   .lp-phone.back { transform: translateX(-96%) scale(.84); }
 }
 @media (prefers-reduced-motion: reduce) { .lp-btn { transition: none; } }
+
+/* Public demo salon: a thin note above its booking page */
+.demo-ribbon { margin: 0; padding: 9px 16px; background: #1b1b1f; color: #f2f2f4; font-size: 13.5px; text-align: center; line-height: 1.6; }
+.demo-ribbon a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

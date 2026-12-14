@@ -73,7 +73,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     .all() as (Salon & { month_bookings: number; month_reminders: number })[];
   const price = Number(process.env.PLAN_PRICE || 0);
   const active = salons.filter((s) => s.status === 'active' && (!s.paid_until || s.paid_until >= today));
-  const trials = salons.filter((s) => s.status === 'trial' && (!s.trial_ends_at || s.trial_ends_at >= today));
+  const trials = salons.filter((s) => !s.demo && s.status === 'trial' && (!s.trial_ends_at || s.trial_ends_at >= today));
   const root = process.env.ROOT_DOMAIN || 'hajzi.app';
   const sp = await searchParams;
   const wa = !!whatsappConfig();
@@ -123,7 +123,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
               {salons.map((s) => {
                 const ends = s.status === 'trial' ? s.trial_ends_at : s.paid_until;
                 const expired = !!ends && ends < today && (s.status === 'trial' || s.status === 'active');
-                const [label, tone] = expired ? ['منتهي', 'bad'] : LABEL[s.status] ?? [s.status, 'gray'];
+                const [label, tone] = s.demo ? ['تجريبي للعرض', 'gray'] : expired ? ['منتهي', 'bad'] : LABEL[s.status] ?? [s.status, 'gray'];
                 return (
                   <tr key={s.id}>
                     <td><b>{s.name}</b><div className="small muted" dir="ltr" style={{ textAlign: 'right' }}><a href={`/s/${s.slug}`}>{s.slug}.{root}</a></div></td>

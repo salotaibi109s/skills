@@ -66,7 +66,8 @@ type F = { error: string; sent?: boolean; values?: Record<string, string> };
 export async function requestPasswordReset(_p: F, fd: FormData): Promise<F> {
   const email = String(fd.get('email') || '').trim().toLowerCase();
   if (!/^\S+@\S+\.\S+$/.test(email)) return { error: 'البريد الإلكتروني غير صحيح.', values: { email } };
-  const row = db().prepare('SELECT id, name FROM salons WHERE owner_email = ?').get(email) as { id: number; name: string } | undefined;
+  // The demo account's password is public and must stay as it is, so it never gets a reset link.
+  const row = db().prepare('SELECT id, name FROM salons WHERE owner_email = ? AND demo = 0').get(email) as { id: number; name: string } | undefined;
   const token = row ? createResetToken(row.id) : null;
   if (row && token) {
     const link = `${appUrl()}/reset?t=${token}`;

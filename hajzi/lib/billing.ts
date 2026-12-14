@@ -123,7 +123,7 @@ export async function sendRenewalNotices(): Promise<number> {
   const soon = addDays(today, NOTICE_DAYS);
   const salons = db()
     .prepare(
-      `SELECT * FROM salons WHERE
+      `SELECT * FROM salons WHERE demo = 0 AND
          ((status = 'trial' AND trial_ends_at BETWEEN ? AND ?) OR (status = 'active' AND paid_until BETWEEN ? AND ?))`
     )
     .all(today, soon, today, soon) as Salon[];

@@ -83,7 +83,8 @@ export default function PhotoUploader({
     setError('');
     start(async () => {
       try {
-        await removePhoto(fd);
+        const res = await removePhoto(fd);
+        if (res?.error) setError(res.error);
         router.refresh();
       } catch {
         setError('ما انشالت الصورة. تأكدي من النت وجربي مرة ثانية.');

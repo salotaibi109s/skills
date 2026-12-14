@@ -40,7 +40,7 @@ export async function runReminders(now = Date.now()): Promise<RunResult> {
          JOIN services s ON s.id = b.service_id
          JOIN salons sa ON sa.id = b.salon_id
          WHERE b.status = 'confirmed' AND b.reminder_status IS NULL AND b.reminder_optin = 1
-           AND b.customer_phone != '' AND sa.wa_reminders = 1
+           AND b.customer_phone != '' AND sa.wa_reminders = 1 AND sa.demo = 0
            AND b.date BETWEEN ? AND ?`
       )
       .all(today, addDays(today, 2)) as Candidate[];

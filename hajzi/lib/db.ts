@@ -11,6 +11,7 @@ export type Salon = {
   color: string;
   logo_url: string | null;
   cover_url: string | null;
+  demo: number; // 1 = the public demo salon: shown read-only, never expires
   phone: string | null;
   address: string | null;
   open_min: number;
@@ -181,6 +182,9 @@ function migrate(db: Database.Database) {
   addColumn(db, 'salons', 'cover_url', 'TEXT');
   addColumn(db, 'services', 'description', 'TEXT');
   addColumn(db, 'services', 'photo_url', 'TEXT');
+  addColumn(db, 'salons', 'demo', 'INTEGER NOT NULL DEFAULT 0');
+  // The salon made by seed() is the public demo. Older databases made it before this column existed.
+  db.prepare("UPDATE salons SET demo = 1 WHERE slug = 'lamsa' AND owner_email = 'demo@hajzi.app' AND demo = 0").run();
 }
 
 function addColumn(db: Database.Database, table: string, column: string, def: string) {
@@ -194,8 +198,8 @@ function seed(db: Database.Database) {
   const hash = bcrypt.hashSync('demo1234', 10);
   const info = db
     .prepare(
-      `INSERT INTO salons (slug, name, color, phone, address, status, trial_ends_at, owner_email, password_hash)
-       VALUES ('lamsa', 'صالون لمسة', '#8E3B6B', '0500000000', 'الرياض · حي النرجس', 'trial', date('now', '+14 day'), 'demo@hajzi.app', ?)`
+      `INSERT INTO salons (slug, name, color, phone, address, status, trial_ends_at, owner_email, password_hash, demo)
+       VALUES ('lamsa', 'صالون لمسة', '#8E3B6B', '0500000000', 'الرياض · حي النرجس', 'trial', date('now', '+14 day'), 'demo@hajzi.app', ?, 1)`
     )
     .run(hash);
   const sid = info.lastInsertRowid as number;
@@ -236,6 +240,7 @@ export function listStaff(salonId: number, onlyActive = true): Staff[] {
 
 /** A salon can take bookings while on trial (not expired) or with an active subscription. */
 export function salonIsOpenForBooking(s: Salon): boolean {
+  if (s.demo) return true;
   const today = todayRiyadh();
   if (s.status === 'active') return !s.paid_until || s.paid_until >= today;
   if (s.status === 'trial') return !s.trial_ends_at || s.trial_ends_at >= today;
