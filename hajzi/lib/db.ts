@@ -10,6 +10,7 @@ export type Salon = {
   name: string;
   color: string;
   logo_url: string | null;
+  cover_url: string | null;
   phone: string | null;
   address: string | null;
   open_min: number;
@@ -26,7 +27,10 @@ export type Salon = {
   created_at: string;
 };
 
-export type Service = { id: number; salon_id: number; name: string; duration_min: number; price: number; active: number };
+export type Service = {
+  id: number; salon_id: number; name: string; duration_min: number; price: number; active: number;
+  description: string | null; photo_url: string | null;
+};
 export type Staff = { id: number; salon_id: number; name: string; active: number };
 export type Booking = {
   id: number;
@@ -152,6 +156,18 @@ function migrate(db: Database.Database) {
     applied_at TEXT,
     paid_until_after TEXT
   );
+  -- Photos uploaded by salons: a service's photo ('service', service id) or the salon's
+  -- cover ('cover', salon id). The browser resizes them before upload and sends a thumbnail too.
+  CREATE TABLE IF NOT EXISTS media (
+    kind TEXT NOT NULL,
+    owner_id INTEGER NOT NULL,
+    salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
+    mime TEXT NOT NULL,
+    data BLOB NOT NULL,
+    thumb BLOB NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (kind, owner_id)
+  );
   CREATE INDEX IF NOT EXISTS idx_subscription_payments_salon ON subscription_payments(salon_id);
   `);
 
@@ -162,6 +178,9 @@ function migrate(db: Database.Database) {
   addColumn(db, 'bookings', 'reminder_at', 'TEXT');
   addColumn(db, 'bookings', 'reminder_error', 'TEXT');
   addColumn(db, 'salons', 'billing_notice_for', 'TEXT');
+  addColumn(db, 'salons', 'cover_url', 'TEXT');
+  addColumn(db, 'services', 'description', 'TEXT');
+  addColumn(db, 'services', 'photo_url', 'TEXT');
 }
 
 function addColumn(db: Database.Database, table: string, column: string, def: string) {

@@ -115,3 +115,115 @@ table.t { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px
 .t thead th { background: var(--bg); color: var(--muted); font-size: 13px; }
 .t tbody tr:last-child td { border-bottom: none; }
 .tenant { --brand-soft: color-mix(in srgb, var(--brand) 9%, white); }
+
+/* ---------- Photo uploader (settings) ---------- */
+.uploader { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.uploader-tile { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 14px; overflow: hidden; background: var(--bg); position: relative; }
+.uploader.cover .uploader-tile { width: 200px; height: 84px; }
+.uploader-tile img, .uploader-tile svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.uploader-tile[aria-busy='true']::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.55); }
+.cover-empty { width: 100%; height: 100%; background: linear-gradient(135deg, var(--brand-soft), color-mix(in srgb, var(--brand) 22%, white)); }
+.svc-admin { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.svc-admin > li { display: flex; gap: 14px; flex-wrap: wrap; padding: 12px; border: 1px solid #ece6ea; border-radius: 14px; scroll-margin-top: 16px; }
+.svc-admin > li.off { opacity: .6; }
+/* Service rows: the photo (same 4:3 shape as on the booking page) with its buttons stacked under it. */
+.svc-admin > li > .uploader { flex: 0 0 120px; flex-direction: column; align-items: stretch; gap: 8px; }
+.svc-admin > li > .uploader > .stack { flex: 0 0 auto !important; }
+.svc-admin > li > .uploader .row { flex-direction: column; align-items: stretch; gap: 6px; }
+.svc-admin .uploader-tile { width: 120px; height: 90px; }
+.svc-admin-info { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.svc-admin details summary { cursor: pointer; color: var(--brand); font-weight: 600; margin-top: 4px; width: fit-content; }
+textarea.input { padding: 10px 14px; min-height: 0; resize: vertical; }
+label.btn[aria-disabled='true'] { opacity: .5; pointer-events: none; }
+
+/* ---------- Booking page ---------- */
+.hero { background: var(--brand-soft); padding-top: 22px; }
+.hero.has-cover { padding-top: 0; background: #fff; }
+.hero-cover { display: block; width: 100%; height: clamp(150px, 42vw, 280px); object-fit: cover; }
+.hero-body { padding: 0 20px 18px; display: flex; flex-direction: column; gap: 6px; }
+.hero-body h1 { font-size: 23px; }
+.hero-logo {
+  width: 72px; height: 72px; border-radius: 20px; object-fit: cover; background: var(--brand); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700;
+  border: 3px solid #fff; box-shadow: 0 4px 14px rgba(27, 27, 31, .12);
+}
+img.hero-logo { background: #fff; }
+.has-cover .hero-logo { margin-top: -38px; }
+.hero-hours { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dot { width: 8px; height: 8px; border-radius: 4px; background: #b9b3b7; display: inline-block; }
+.dot.on { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.hero-actions .btn { gap: 6px; }
+.hero-actions svg, .pay-note svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.booking { display: flex; flex-direction: column; gap: 26px; padding-bottom: 96px; }
+.step { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px; }
+.step h2 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.step-n {
+  width: 26px; height: 26px; border-radius: 13px; background: var(--brand); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+}
+.hint { color: var(--muted); font-size: 14px; background: var(--bg); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+.svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.svc {
+  position: relative; border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff;
+  display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s;
+}
+.svc.on { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent); }
+.svc-media { position: relative; aspect-ratio: 4 / 3; background: var(--brand-soft); }
+.svc-media img, .svc-media .svc-art { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svc-tick {
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 14px; background: var(--brand);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+.svc-tick svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc-pick {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+  padding: 10px 12px 12px; flex: 1; text-align: right;
+}
+/* The whole card is the button: its hit area covers the photo too. */
+.svc-pick::before { content: ''; position: absolute; inset: 0; z-index: 1; }
+.svc-pick:focus-visible::before { outline: 3px solid var(--brand); outline-offset: -3px; border-radius: 16px; }
+.svc-name { font-weight: 700; font-size: 15px; line-height: 1.4; }
+.svc-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.svc-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-top: auto; padding-top: 4px; font-size: 13px; }
+.svc-meta b { color: var(--brand); font-size: 15px; }
+.svc-zoom {
+  position: absolute; top: 8px; left: 8px; z-index: 2; width: 36px; height: 36px; border-radius: 18px; border: none;
+  background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.svc-zoom svg { width: 19px; height: 19px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.svc-zoom:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+@media (max-width: 340px) { .svc-grid { grid-template-columns: 1fr; } }
+
+.day { position: relative; flex-basis: 64px; min-height: 68px; gap: 1px; }
+.day small { font-size: 10px; color: var(--muted); line-height: 1; }
+.day[aria-pressed='true'] small { color: var(--brand); }
+.days { scroll-snap-type: x proximity; scrollbar-width: none; }
+.days::-webkit-scrollbar { display: none; }
+.day { scroll-snap-align: start; }
+.slot-part { display: flex; flex-direction: column; gap: 8px; }
+.slot-part h3 { font-size: 13px; color: var(--muted); font-weight: 600; }
+.slot.skel { cursor: default; border-color: transparent; background: linear-gradient(90deg, #f2eff1 25%, #faf8f9 50%, #f2eff1 75%); background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .slot.skel { animation: none; } .svc { transition: none; } }
+.pay-note { display: flex; gap: 8px; align-items: center; color: var(--muted); background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+
+.bar {
+  position: fixed; inset: auto 0 0 0; z-index: 20; background: rgba(255,255,255,.96);
+  border-top: 1px solid #ece6ea; box-shadow: 0 -6px 20px rgba(27,27,31,.06);
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+}
+@supports (backdrop-filter: blur(8px)) { .bar { background: rgba(255,255,255,.85); backdrop-filter: blur(10px); } }
+.bar-in { max-width: 440px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.bar-sum { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.bar-sum b, .bar-sum span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .btn { flex: none; min-width: 132px; }
+
+.viewer { padding: 0; border: none; border-radius: 20px; width: min(92vw, 520px); max-height: 92vh; overflow: hidden; }
+.viewer::backdrop { background: rgba(20, 16, 20, .72); }
+.viewer img { display: block; width: 100%; max-height: 68vh; object-fit: cover; background: var(--brand-soft); }
+.viewer-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+@media (hover: hover) { .svc:not(.on):hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); } }

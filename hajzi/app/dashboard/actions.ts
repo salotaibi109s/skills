@@ -6,6 +6,7 @@ import { requireSalon, bookingCode } from '@/lib/auth';
 import { db, listServices, listStaff } from '@/lib/db';
 import { isValidSaudiMobile, parseHHMM, waNumber } from '@/lib/time';
 import { MAX_LOGO_BYTES, sniffImage } from '@/lib/logo';
+import { deleteMedia, mediaPath, saveMedia, type MediaKind } from '@/lib/media';
 
 const STATUSES = new Set(['confirmed', 'done', 'no_show', 'cancelled']);
 
@@ -109,7 +110,8 @@ export async function addService(fd: FormData) {
   const name = String(fd.get('name') || '').trim().slice(0, 60);
   const dur = Math.min(600, Math.max(10, Number(fd.get('duration')) || 30));
   const price = Math.max(0, Math.round(Number(fd.get('price')) || 0));
-  if (name) db().prepare('INSERT INTO services (salon_id, name, duration_min, price) VALUES (?, ?, ?, ?)').run(salon.id, name, dur, price);
+  const description = String(fd.get('description') || '').replace(/\s+/g, ' ').trim().slice(0, 160) || null;
+  if (name) db().prepare('INSERT INTO services (salon_id, name, duration_min, price, description) VALUES (?, ?, ?, ?, ?)').run(salon.id, name, dur, price, description);
   revalidatePath('/dashboard/settings');
 }
 
@@ -137,4 +139,57 @@ export async function setReminders(fd: FormData) {
   db().prepare('UPDATE salons SET wa_reminders = ? WHERE id = ?').run(fd.get('on') === '1' ? 1 : 0, salon.id);
   revalidatePath('/dashboard/settings');
   redirect('/dashboard/settings?saved=1');
+}
+
+/** Which photo a form is about: the salon's cover, or one of its own services. */
+async function photoTarget(fd: FormData) {
+  const salon = await requireSalon();
+  const kind: MediaKind = fd.get('kind') === 'cover' ? 'cover' : 'service';
+  if (kind === 'cover') return { salon, kind, id: salon.id, key: 'cover' };
+  const id = Number(fd.get('id'));
+  const own = db().prepare('SELECT 1 FROM services WHERE id = ? AND salon_id = ?').get(id, salon.id);
+  return own ? { salon, kind, id, key: `svc-${id}` } : null;
+}
+
+const PHOTO_ERRORS = { big: 'الصورة كبيرة حيل. جربي صورة ثانية.', type: 'الصورة لازم تكون JPG أو PNG.' };
+
+/** Called from the photo uploader with the resized photo and its thumbnail (both made in the browser). */
+export async function uploadPhoto(fd: FormData): Promise<{ error: string }> {
+  const t = await photoTarget(fd);
+  if (!t) return { error: 'الخدمة غير موجودة.' };
+  const full = fd.get('full');
+  const thumb = fd.get('thumb');
+  if (!(full instanceof Blob) || !(thumb instanceof Blob) || !full.size || !thumb.size) return { error: 'اختاري صورة أول.' };
+  const err = saveMedia(t.kind, t.id, t.salon.id, Buffer.from(await full.arrayBuffer()), Buffer.from(await thumb.arrayBuffer()));
+  if (err) return { error: PHOTO_ERRORS[err] };
+  const url = mediaPath(t.salon.slug, t.key);
+  if (t.kind === 'cover') db().prepare('UPDATE salons SET cover_url = ? WHERE id = ?').run(url, t.salon.id);
+  else db().prepare('UPDATE services SET photo_url = ? WHERE id = ?').run(url, t.id);
+  revalidatePath('/dashboard/settings');
+  return { error: '' };
+}
+
+export async function removePhoto(fd: FormData) {
+  const t = await photoTarget(fd);
+  if (!t) return;
+  deleteMedia(t.kind, t.id, t.salon.id);
+  if (t.kind === 'cover') db().prepare('UPDATE salons SET cover_url = NULL WHERE id = ?').run(t.salon.id);
+  else db().prepare('UPDATE services SET photo_url = NULL WHERE id = ?').run(t.id);
+  revalidatePath('/dashboard/settings');
+}
+
+export async function updateService(fd: FormData) {
+  const salon = await requireSalon();
+  const id = Number(fd.get('id'));
+  const name = String(fd.get('name') || '').trim().slice(0, 60);
+  const dur = Math.min(600, Math.max(10, Number(fd.get('duration')) || 30));
+  const price = Math.max(0, Math.round(Number(fd.get('price')) || 0));
+  const description = String(fd.get('description') || '').replace(/\s+/g, ' ').trim().slice(0, 160) || null;
+  const changed = name
+    ? db()
+        .prepare('UPDATE services SET name = ?, duration_min = ?, price = ?, description = ? WHERE id = ? AND salon_id = ?')
+        .run(name, dur, price, description, id, salon.id).changes
+    : 0;
+  revalidatePath('/dashboard/settings');
+  redirect(changed ? `/dashboard/settings?saved=1#svc-${id}` : '/dashboard/settings');
 }

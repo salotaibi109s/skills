@@ -1,9 +1,12 @@
 import { requireSalon } from '@/lib/auth';
 import { listServices, listStaff } from '@/lib/db';
 import { ALL_DAY_NAMES, durationLabel, hhmm } from '@/lib/time';
-import { addService, addStaff, saveSalon, setReminders, toggleService, toggleStaff } from '../actions';
+import { addService, addStaff, saveSalon, setReminders, toggleService, toggleStaff, updateService } from '../actions';
 import { whatsappConfig } from '@/lib/whatsapp';
 import LogoUploader from './LogoUploader';
+import PhotoUploader from './PhotoUploader';
+import ServiceArt from '@/app/ServiceArt';
+import { thumbOf } from '@/lib/media';
 
 const LOGO_MSG: Record<string, [string, 'ok' | 'err']> = {
   ok: ['انرفع الشعار. صار يطلع في صفحة الحجز وأيقونة التطبيق.', 'ok'],
@@ -35,6 +38,16 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         <div className="field">
           <span style={{ fontSize: 14, fontWeight: 600 }}>الشعار</span>
           <LogoUploader current={salon.logo_url} fallback={salon.name.replace(/^(صالون|مشغل)\s+/, '').charAt(0)} />
+        </div>
+        <div className="field">
+          <span style={{ fontSize: 14, fontWeight: 600 }}>صورة الغلاف</span>
+          <PhotoUploader
+            kind="cover"
+            current={thumbOf(salon.cover_url)}
+            label="اختاري صورة الغلاف"
+            hint="صورة عريضة للصالون من الداخل أو لشغلكم. تطلع فوق صفحة الحجز."
+            fallback={<div className="cover-empty" aria-hidden="true" />}
+          />
         </div>
         <form action={saveSalon} className="stack" style={{ gap: 14 }}>
           <div className="row" style={{ gap: 12, alignItems: 'flex-start' }}>
@@ -114,25 +127,45 @@ export default async function Settings({ searchParams }: { searchParams: Promise
 
       <section className="card stack" style={{ gap: 14 }}>
         <h2 style={{ fontSize: 18 }}>الخدمات والأسعار</h2>
-        <table className="t">
-          <thead><tr><th scope="col">الخدمة</th><th scope="col">المدة</th><th scope="col">السعر</th><th scope="col">الحالة</th></tr></thead>
-          <tbody>
-            {services.length === 0 && <tr><td colSpan={4} className="muted">أضيفي أول خدمة تحت.</td></tr>}
-            {services.map((s) => (
-              <tr key={s.id} style={{ opacity: s.active ? 1 : 0.5 }}>
-                <td>{s.name}</td><td>{durationLabel(s.duration_min)}</td><td>{s.price} ر.س</td>
-                <td>
-                  <form action={toggleService}><input type="hidden" name="id" value={s.id} />
-                    <button className="btn ghost sm">{s.active ? 'إخفاء' : 'إظهار'}</button></form>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <p className="small muted">صورة حقيقية لكل خدمة تفرق كثير مع العميلة وهي تختار. لين ترفعين صورة، يطلع رسم بسيط بلون الصالون.</p>
+        {services.length === 0 && <p className="muted">أضيفي أول خدمة تحت.</p>}
+        <ul className="svc-admin">
+          {services.map((s) => (
+            <li key={s.id} id={`svc-${s.id}`} className={s.active ? '' : 'off'}>
+              <PhotoUploader kind="service" id={s.id} current={thumbOf(s.photo_url)} label="أضيفي صورة" fallback={<ServiceArt name={s.name} />} />
+              <div className="svc-admin-info">
+                <div className="row between" style={{ gap: 8 }}>
+                  <strong>{s.name}</strong>
+                  {!s.active && <span className="chip gray">مخفية</span>}
+                </div>
+                <span className="small muted">{durationLabel(s.duration_min)} · {s.price} ر.س</span>
+                {s.description && <span className="small">{s.description}</span>}
+                <details>
+                  <summary className="small">تعديل الخدمة</summary>
+                  <form action={updateService} className="stack" style={{ gap: 10, marginTop: 10 }}>
+                    <input type="hidden" name="id" value={s.id} />
+                    <div className="row" style={{ gap: 10, alignItems: 'flex-end' }}>
+                      <div className="field" style={{ flex: '2 1 180px' }}><label htmlFor={`n-${s.id}`}>الاسم</label><input id={`n-${s.id}`} name="name" className="input" defaultValue={s.name} required maxLength={60} /></div>
+                      <div className="field" style={{ flex: '1 1 90px' }}><label htmlFor={`d-${s.id}`}>المدة (دقيقة)</label><input id={`d-${s.id}`} name="duration" type="number" min={10} max={600} step={5} className="input" defaultValue={s.duration_min} /></div>
+                      <div className="field" style={{ flex: '1 1 90px' }}><label htmlFor={`p-${s.id}`}>السعر (ر.س)</label><input id={`p-${s.id}`} name="price" type="number" min={0} className="input" defaultValue={s.price} /></div>
+                    </div>
+                    <div className="field"><label htmlFor={`ds-${s.id}`}>وصف قصير (اختياري)</label><textarea id={`ds-${s.id}`} name="description" className="input" rows={2} maxLength={160} defaultValue={s.description ?? ''} placeholder="مثل: يشمل غسيل وسشوار" /></div>
+                    <div><button className="btn sm">احفظي</button></div>
+                  </form>
+                  <form action={toggleService} style={{ marginTop: 10 }}>
+                    <input type="hidden" name="id" value={s.id} />
+                    <button className="btn ghost sm">{s.active ? 'أخفي الخدمة من صفحة الحجز' : 'أظهري الخدمة في صفحة الحجز'}</button>
+                  </form>
+                </details>
+              </div>
+            </li>
+          ))}
+        </ul>
         <form action={addService} className="row" style={{ alignItems: 'flex-end', gap: 10 }}>
           <div className="field" style={{ flex: '2 1 200px' }}><label htmlFor="s-name">خدمة جديدة</label><input id="s-name" name="name" className="input" required placeholder="مثل: سشوار" /></div>
           <div className="field" style={{ flex: '1 1 110px' }}><label htmlFor="s-dur">المدة (دقيقة)</label><input id="s-dur" name="duration" type="number" min={10} step={5} className="input" defaultValue={30} /></div>
           <div className="field" style={{ flex: '1 1 110px' }}><label htmlFor="s-price">السعر (ر.س)</label><input id="s-price" name="price" type="number" min={0} className="input" defaultValue={100} /></div>
+          <div className="field" style={{ flex: '3 1 260px' }}><label htmlFor="s-desc">وصف قصير (اختياري)</label><input id="s-desc" name="description" className="input" maxLength={160} placeholder="مثل: يشمل غسيل وسشوار" /></div>
           <button className="btn">إضافة</button>
         </form>
       </section>
