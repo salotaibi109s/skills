@@ -1,0 +1,114 @@
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { adminLogin, isAdmin } from '@/lib/auth';
+import { db, type Salon } from '@/lib/db';
+import { todayRiyadh } from '@/lib/time';
+
+export const dynamic = 'force-dynamic';
+
+async function doLogin(fd: FormData) {
+  'use server';
+  const ok = await adminLogin(String(fd.get('password') || ''));
+  redirect(ok ? '/admin' : '/admin?err=1');
+}
+
+async function setStatus(fd: FormData) {
+  'use server';
+  if (!(await isAdmin())) return;
+  const id = Number(fd.get('id'));
+  const action = String(fd.get('action'));
+  if (action === 'activate') {
+    // Mark one month paid (extends from the later of today or the current paid-until date).
+    db().prepare(`UPDATE salons SET status = 'active', paid_until = date(max(coalesce(paid_until, date('now')), date('now')), '+1 month') WHERE id = ?`).run(id);
+  } else if (action === 'trial7') {
+    db().prepare(`UPDATE salons SET status = 'trial', trial_ends_at = date(max(coalesce(trial_ends_at, date('now')), date('now')), '+7 day') WHERE id = ?`).run(id);
+  } else if (action === 'stop') {
+    db().prepare(`UPDATE salons SET status = 'past_due' WHERE id = ?`).run(id);
+  }
+  revalidatePath('/admin');
+}
+
+const LABEL: Record<string, [string, string]> = {
+  trial: ['تجربة', 'warn'],
+  active: ['نشط', 'ok'],
+  past_due: ['متوقف', 'bad'],
+  cancelled: ['ملغي', 'bad'],
+};
+
+export default async function Admin({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
+  if (!process.env.ADMIN_PASSWORD) {
+    return <div className="phone" style={{ padding: 40 }}><div className="alert err">حط ADMIN_PASSWORD في ملف ‎.env عشان تفتح لوحة الإدارة.</div></div>;
+  }
+  if (!(await isAdmin())) {
+    const sp = await searchParams;
+    return (
+      <div className="phone" style={{ padding: '40px 20px' }}>
+        <form action={doLogin} className="stack" style={{ gap: 14 }}>
+          <h1 style={{ fontSize: 22 }}>لوحة الإدارة</h1>
+          <div className="field"><label htmlFor="pw">كلمة المرور</label><input id="pw" name="password" type="password" className="input" required /></div>
+          {sp.err && <div className="alert err">كلمة المرور غلط.</div>}
+          <button className="btn">دخول</button>
+        </form>
+      </div>
+    );
+  }
+
+  const today = todayRiyadh();
+  const salons = db()
+    .prepare(
+      `SELECT s.*, (SELECT COUNT(*) FROM bookings b WHERE b.salon_id = s.id AND b.date >= date('now', 'start of month') AND b.status != 'cancelled') AS month_bookings
+       FROM salons s ORDER BY s.created_at DESC`
+    )
+    .all() as (Salon & { month_bookings: number })[];
+  const price = Number(process.env.PLAN_PRICE || 0);
+  const active = salons.filter((s) => s.status === 'active' && (!s.paid_until || s.paid_until >= today));
+  const trials = salons.filter((s) => s.status === 'trial' && (!s.trial_ends_at || s.trial_ends_at >= today));
+  const root = process.env.ROOT_DOMAIN || 'hajzi.app';
+
+  return (
+    <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+      <div style={{ background: '#1b1b1f', color: '#fff' }}>
+        <div className="wrap" style={{ padding: '16px 20px' }}><b>حجزي · لوحة الإدارة</b></div>
+      </div>
+      <div className="wrap stack" style={{ padding: '24px 20px', gap: 20 }}>
+        <div className="row" style={{ gap: 12 }}>
+          <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">صالونات مشتركة</span><b style={{ fontSize: 26 }}>{active.length}</b></div>
+          <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">دخل الاشتراكات الشهري</span><b style={{ fontSize: 26 }}>{price ? `${active.length * price} ر.س` : '—'}</b></div>
+          <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">في الفترة التجريبية</span><b style={{ fontSize: 26 }}>{trials.length}</b></div>
+          <div className="card stack" style={{ flex: '1 1 180px', gap: 2 }}><span className="small muted">كل الصالونات</span><b style={{ fontSize: 26 }}>{salons.length}</b></div>
+        </div>
+        <section className="card stack" style={{ overflowX: 'auto' }}>
+          <table className="t" style={{ minWidth: 820 }}>
+            <thead>
+              <tr><th scope="col">الصالون</th><th scope="col">التواصل</th><th scope="col">الحالة</th><th scope="col">ينتهي</th><th scope="col">حجوزات الشهر</th><th scope="col">إجراء</th></tr>
+            </thead>
+            <tbody>
+              {salons.map((s) => {
+                const ends = s.status === 'trial' ? s.trial_ends_at : s.paid_until;
+                const expired = !!ends && ends < today && (s.status === 'trial' || s.status === 'active');
+                const [label, tone] = expired ? ['منتهي', 'bad'] : LABEL[s.status] ?? [s.status, 'gray'];
+                return (
+                  <tr key={s.id}>
+                    <td><b>{s.name}</b><div className="small muted" dir="ltr" style={{ textAlign: 'right' }}><a href={`/s/${s.slug}`}>{s.slug}.{root}</a></div></td>
+                    <td className="small"><div dir="ltr" style={{ textAlign: 'right' }}>{s.owner_email}</div><div dir="ltr" style={{ textAlign: 'right' }}>{s.phone}</div></td>
+                    <td><span className={`chip ${tone}`}>{label}</span></td>
+                    <td className="small">{ends ?? '—'}</td>
+                    <td>{s.month_bookings}</td>
+                    <td>
+                      <div className="row" style={{ gap: 6 }}>
+                        <form action={setStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="action" value="activate" /><button className="btn sm">استلمت الدفع (+شهر)</button></form>
+                        <form action={setStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="action" value="trial7" /><button className="btn ghost sm">تمديد التجربة ٧ أيام</button></form>
+                        <form action={setStatus}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="action" value="stop" /><button className="btn ghost sm">إيقاف</button></form>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
+        <p className="small muted">الاشتراك يُحصَّل حالياً يدوياً (تحويل بنكي أو رابط دفع)، وتسجّله هنا بزر &quot;استلمت الدفع&quot;. ربط تاب أو ميسّر للتجديد التلقائي خطوة لاحقة.</p>
+      </div>
+    </div>
+  );
+}

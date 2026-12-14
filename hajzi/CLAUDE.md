@@ -1,0 +1,24 @@
+# Hajzi: salon booking SaaS (context for Claude Code)
+
+Multi-tenant white-label booking platform for salons in Saudi Arabia. One codebase; each salon is a tenant at `<slug>.ROOT_DOMAIN` (rewritten to `/s/<slug>` by `middleware.ts`).
+
+## Business rules (decided by the owner, do not change without asking)
+- Revenue = monthly subscription per salon only. No commission, no per-booking fee.
+- No deposits. Customers pay at the salon. Do not add online payment for customers unless asked.
+- Subscriptions are collected manually for now; admin marks them paid in `/admin`.
+- Each salon's booking page shows only the salon's own name/color/logo (white-label).
+
+## Stack
+- Next.js 15 App Router, React 19, TypeScript, server actions.
+- SQLite via better-sqlite3 (`lib/db.ts`, schema created on boot). Planned move to Postgres.
+- No CSS framework: `app/globals.css` utility classes, RTL Arabic UI, IBM Plex Sans Arabic.
+- Dates/times are Riyadh local (`lib/time.ts`); bookings store `date` (YYYY-MM-DD) and minutes since midnight.
+
+## Conventions
+- All UI copy is Saudi/Gulf Arabic, addressing the salon owner and customers in the feminine.
+- Phone numbers are stored as international digits (`9665XXXXXXXX`) via `waNumber()`.
+- Slot booking re-checks availability inside an `IMMEDIATE` transaction to prevent double booking.
+
+## Commands
+- `npm run dev`, `npm run build`, `npm start`
+- Demo login: demo@hajzi.app / demo1234 ; admin password from `ADMIN_PASSWORD`.

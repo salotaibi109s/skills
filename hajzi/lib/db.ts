@@ -1,0 +1,175 @@
+import Database from 'better-sqlite3';
+import fs from 'node:fs';
+import path from 'node:path';
+import bcrypt from 'bcryptjs';
+import { todayRiyadh } from './time';
+
+export type Salon = {
+  id: number;
+  slug: string;
+  name: string;
+  color: string;
+  logo_url: string | null;
+  phone: string | null;
+  address: string | null;
+  open_min: number;
+  close_min: number;
+  days_open: string; // e.g. "0,1,2,3,4,6" (0 = Sunday)
+  slot_step: number;
+  status: 'trial' | 'active' | 'past_due' | 'cancelled';
+  trial_ends_at: string | null;
+  paid_until: string | null;
+  owner_email: string;
+  password_hash: string;
+  created_at: string;
+};
+
+export type Service = { id: number; salon_id: number; name: string; duration_min: number; price: number; active: number };
+export type Staff = { id: number; salon_id: number; name: string; active: number };
+export type Booking = {
+  id: number;
+  salon_id: number;
+  service_id: number;
+  staff_id: number | null;
+  customer_name: string;
+  customer_phone: string;
+  date: string;
+  start_min: number;
+  end_min: number;
+  status: 'confirmed' | 'done' | 'no_show' | 'cancelled';
+  code: string;
+  note: string | null;
+  created_at: string;
+};
+
+const DB_PATH = process.env.DATABASE_PATH || path.join(process.cwd(), 'data', 'hajzi.db');
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __hajziDb: Database.Database | undefined;
+}
+
+function open(): Database.Database {
+  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+  const db = new Database(DB_PATH);
+  db.pragma('journal_mode = WAL');
+  db.pragma('foreign_keys = ON');
+  migrate(db);
+  seed(db);
+  return db;
+}
+
+function migrate(db: Database.Database) {
+  db.exec(`
+  CREATE TABLE IF NOT EXISTS salons (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    color TEXT NOT NULL DEFAULT '#8E3B6B',
+    logo_url TEXT,
+    phone TEXT,
+    address TEXT,
+    open_min INTEGER NOT NULL DEFAULT 600,
+    close_min INTEGER NOT NULL DEFAULT 1320,
+    days_open TEXT NOT NULL DEFAULT '0,1,2,3,4,6',
+    slot_step INTEGER NOT NULL DEFAULT 30,
+    status TEXT NOT NULL DEFAULT 'trial',
+    trial_ends_at TEXT,
+    paid_until TEXT,
+    owner_email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE TABLE IF NOT EXISTS services (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    duration_min INTEGER NOT NULL,
+    price INTEGER NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE TABLE IF NOT EXISTS staff (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
+    name TEXT NOT NULL,
+    active INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE TABLE IF NOT EXISTS bookings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
+    service_id INTEGER NOT NULL REFERENCES services(id),
+    staff_id INTEGER REFERENCES staff(id),
+    customer_name TEXT NOT NULL,
+    customer_phone TEXT NOT NULL,
+    date TEXT NOT NULL,
+    start_min INTEGER NOT NULL,
+    end_min INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'confirmed',
+    code TEXT NOT NULL UNIQUE,
+    note TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_bookings_salon_date ON bookings(salon_id, date);
+  CREATE TABLE IF NOT EXISTS sessions (
+    token TEXT PRIMARY KEY,
+    salon_id INTEGER NOT NULL REFERENCES salons(id) ON DELETE CASCADE,
+    expires_at TEXT NOT NULL
+  );
+  `);
+}
+
+function seed(db: Database.Database) {
+  const count = db.prepare('SELECT COUNT(*) AS n FROM salons').get() as { n: number };
+  if (count.n > 0 || process.env.NO_DEMO === '1') return;
+  const hash = bcrypt.hashSync('demo1234', 10);
+  const info = db
+    .prepare(
+      `INSERT INTO salons (slug, name, color, phone, address, status, trial_ends_at, owner_email, password_hash)
+       VALUES ('lamsa', 'صالون لمسة', '#8E3B6B', '0500000000', 'الرياض · حي النرجس', 'trial', date('now', '+14 day'), 'demo@hajzi.app', ?)`
+    )
+    .run(hash);
+  const sid = info.lastInsertRowid as number;
+  const svc = db.prepare('INSERT INTO services (salon_id, name, duration_min, price) VALUES (?, ?, ?, ?)');
+  svc.run(sid, 'قص وتصفيف', 45, 120);
+  svc.run(sid, 'صبغة كاملة', 120, 350);
+  svc.run(sid, 'مناكير وبديكير', 60, 150);
+  svc.run(sid, 'تنظيف بشرة', 75, 220);
+  const st = db.prepare('INSERT INTO staff (salon_id, name) VALUES (?, ?)');
+  st.run(sid, 'نورة');
+  st.run(sid, 'ريم');
+}
+
+export function db(): Database.Database {
+  if (!global.__hajziDb) global.__hajziDb = open();
+  return global.__hajziDb;
+}
+
+export function getSalonBySlug(slug: string): Salon | undefined {
+  return db().prepare('SELECT * FROM salons WHERE slug = ?').get(slug) as Salon | undefined;
+}
+
+export function getSalon(id: number): Salon | undefined {
+  return db().prepare('SELECT * FROM salons WHERE id = ?').get(id) as Salon | undefined;
+}
+
+export function listServices(salonId: number, onlyActive = true): Service[] {
+  return db()
+    .prepare(`SELECT * FROM services WHERE salon_id = ? ${onlyActive ? 'AND active = 1' : ''} ORDER BY id`)
+    .all(salonId) as Service[];
+}
+
+export function listStaff(salonId: number, onlyActive = true): Staff[] {
+  return db()
+    .prepare(`SELECT * FROM staff WHERE salon_id = ? ${onlyActive ? 'AND active = 1' : ''} ORDER BY id`)
+    .all(salonId) as Staff[];
+}
+
+/** A salon can take bookings while on trial (not expired) or with an active subscription. */
+export function salonIsOpenForBooking(s: Salon): boolean {
+  const today = todayRiyadh();
+  if (s.status === 'active') return !s.paid_until || s.paid_until >= today;
+  if (s.status === 'trial') return !s.trial_ends_at || s.trial_ends_at >= today;
+  return false;
+}
+
+export const RESERVED_SLUGS = new Set(['www', 'admin', 'app', 'api', 'dashboard', 'login', 'signup', 's', 'mail', 'help', 'support']);

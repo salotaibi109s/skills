@@ -1,0 +1,100 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { requireSalon, bookingCode } from '@/lib/auth';
+import { db, listServices, listStaff } from '@/lib/db';
+import { isValidSaudiMobile, parseHHMM, waNumber } from '@/lib/time';
+
+const STATUSES = new Set(['confirmed', 'done', 'no_show', 'cancelled']);
+
+export async function setBookingStatus(fd: FormData) {
+  const salon = await requireSalon();
+  const id = Number(fd.get('id'));
+  const status = String(fd.get('status'));
+  if (!STATUSES.has(status)) return;
+  db().prepare('UPDATE bookings SET status = ? WHERE id = ? AND salon_id = ?').run(status, id, salon.id);
+  revalidatePath('/dashboard');
+}
+
+export async function addManualBooking(fd: FormData) {
+  const salon = await requireSalon();
+  const date = String(fd.get('date'));
+  const start = parseHHMM(String(fd.get('time') || ''));
+  const service = listServices(salon.id).find((s) => s.id === Number(fd.get('service')));
+  const staff = listStaff(salon.id);
+  const staffId = Number(fd.get('staff')) || null;
+  const name = String(fd.get('name') || '').trim().slice(0, 60) || 'عميلة';
+  const phone = String(fd.get('phone') || '').trim();
+  const back = `/dashboard?date=${date}`;
+  if (!service || !/^\d{4}-\d{2}-\d{2}$/.test(date)) redirect(back + '&err=data');
+  if (phone && !isValidSaudiMobile(phone)) redirect(back + '&err=phone');
+
+  // Staff-entered bookings may fall outside the online grid (e.g. 4:15), so only check overlaps.
+  const ok = db().transaction(() => {
+    const end = start + service!.duration_min;
+    const people = staff.length ? (staffId ? [staffId] : staff.map((s) => s.id)) : [null];
+    const busy = db()
+      .prepare(`SELECT staff_id, start_min, end_min FROM bookings WHERE salon_id = ? AND date = ? AND status != 'cancelled'`)
+      .all(salon.id, date) as { staff_id: number | null; start_min: number; end_min: number }[];
+    const who = people.find((p) => !busy.some((b) => (p === null || b.staff_id === p || b.staff_id === null) && start < b.end_min && b.start_min < end));
+    if (who === undefined) return false;
+    db()
+      .prepare(
+        `INSERT INTO bookings (salon_id, service_id, staff_id, customer_name, customer_phone, date, start_min, end_min, code, note)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'manual')`
+      )
+      .run(salon.id, service!.id, who, name, phone ? waNumber(phone) : '', date, start, end, bookingCode());
+    return true;
+  }).immediate();
+  redirect(back + (ok ? '&ok=1' : '&err=busy'));
+}
+
+export async function saveSalon(fd: FormData) {
+  const salon = await requireSalon();
+  const name = String(fd.get('name') || '').trim().slice(0, 60) || salon.name;
+  const color = /^#[0-9a-fA-F]{6}$/.test(String(fd.get('color'))) ? String(fd.get('color')) : salon.color;
+  const logo = String(fd.get('logo_url') || '').trim();
+  const logoUrl = /^https:\/\/\S+$/.test(logo) ? logo : null;
+  const address = String(fd.get('address') || '').trim().slice(0, 120) || null;
+  const phone = String(fd.get('phone') || '').trim().slice(0, 20) || null;
+  const open = parseHHMM(String(fd.get('open') || '10:00'));
+  const close = parseHHMM(String(fd.get('close') || '22:00'));
+  const step = [15, 20, 30, 60].includes(Number(fd.get('step'))) ? Number(fd.get('step')) : 30;
+  const days = fd.getAll('days').map(Number).filter((d) => d >= 0 && d <= 6);
+  db()
+    .prepare(
+      `UPDATE salons SET name = ?, color = ?, logo_url = ?, address = ?, phone = ?, open_min = ?, close_min = ?, slot_step = ?, days_open = ? WHERE id = ?`
+    )
+    .run(name, color, logoUrl, address, phone, open, Math.max(close, open + 60), step, days.join(','), salon.id);
+  revalidatePath('/dashboard', 'layout');
+  redirect('/dashboard/settings?saved=1');
+}
+
+export async function addService(fd: FormData) {
+  const salon = await requireSalon();
+  const name = String(fd.get('name') || '').trim().slice(0, 60);
+  const dur = Math.min(600, Math.max(10, Number(fd.get('duration')) || 30));
+  const price = Math.max(0, Math.round(Number(fd.get('price')) || 0));
+  if (name) db().prepare('INSERT INTO services (salon_id, name, duration_min, price) VALUES (?, ?, ?, ?)').run(salon.id, name, dur, price);
+  revalidatePath('/dashboard/settings');
+}
+
+export async function toggleService(fd: FormData) {
+  const salon = await requireSalon();
+  db().prepare('UPDATE services SET active = 1 - active WHERE id = ? AND salon_id = ?').run(Number(fd.get('id')), salon.id);
+  revalidatePath('/dashboard/settings');
+}
+
+export async function addStaff(fd: FormData) {
+  const salon = await requireSalon();
+  const name = String(fd.get('name') || '').trim().slice(0, 40);
+  if (name) db().prepare('INSERT INTO staff (salon_id, name) VALUES (?, ?)').run(salon.id, name);
+  revalidatePath('/dashboard/settings');
+}
+
+export async function toggleStaff(fd: FormData) {
+  const salon = await requireSalon();
+  db().prepare('UPDATE staff SET active = 1 - active WHERE id = ? AND salon_id = ?').run(Number(fd.get('id')), salon.id);
+  revalidatePath('/dashboard/settings');
+}
