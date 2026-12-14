@@ -11,7 +11,7 @@ export function SignupForm({ rootDomain }: { rootDomain: string }) {
     <form action={action} className="stack" style={{ gap: 14 }}>
       <div className="field">
         <label htmlFor="name">اسم الصالون</label>
-        <input id="name" name="name" className="input" required placeholder="صالون لمسة" />
+        <input id="name" name="name" defaultValue={state.values?.name} className="input" required placeholder="صالون لمسة" />
       </div>
       <div className="field">
         <label htmlFor="slug">رابط صالونك</label>
@@ -23,11 +23,11 @@ export function SignupForm({ rootDomain }: { rootDomain: string }) {
       </div>
       <div className="field">
         <label htmlFor="phone">جوال الصالون</label>
-        <input id="phone" name="phone" className="input" inputMode="tel" dir="ltr" style={{ textAlign: 'left' }} placeholder="05xxxxxxxx" />
+        <input id="phone" name="phone" defaultValue={state.values?.phone} className="input" inputMode="tel" dir="ltr" style={{ textAlign: 'left' }} placeholder="05xxxxxxxx" />
       </div>
       <div className="field">
         <label htmlFor="email">البريد الإلكتروني</label>
-        <input id="email" name="email" type="email" className="input" required dir="ltr" style={{ textAlign: 'left' }} autoComplete="email" />
+        <input id="email" name="email" defaultValue={state.values?.email} type="email" className="input" required dir="ltr" style={{ textAlign: 'left' }} autoComplete="email" />
       </div>
       <div className="field">
         <label htmlFor="password">كلمة المرور</label>
@@ -45,7 +45,7 @@ export function LoginForm() {
     <form action={action} className="stack" style={{ gap: 14 }}>
       <div className="field">
         <label htmlFor="email">البريد الإلكتروني</label>
-        <input id="email" name="email" type="email" className="input" required dir="ltr" style={{ textAlign: 'left' }} autoComplete="email" />
+        <input id="email" name="email" defaultValue={state.values?.email} type="email" className="input" required dir="ltr" style={{ textAlign: 'left' }} autoComplete="email" />
       </div>
       <div className="field">
         <div className="row between">
@@ -73,7 +73,7 @@ export function ForgotForm() {
     <form action={action} className="stack" style={{ gap: 14 }}>
       <div className="field">
         <label htmlFor="email">البريد الإلكتروني</label>
-        <input id="email" name="email" type="email" className="input" required dir="ltr" style={{ textAlign: 'left' }} autoComplete="email" />
+        <input id="email" name="email" defaultValue={state.values?.email} type="email" className="input" required dir="ltr" style={{ textAlign: 'left' }} autoComplete="email" />
       </div>
       {state.error && <div className="alert err" role="alert">{state.error}</div>}
       <button className="btn block" disabled={pending}>{pending ? 'لحظة…' : 'أرسلي لي الرابط'}</button>

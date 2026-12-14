@@ -6,7 +6,9 @@ import { availableSlots } from '@/lib/slots';
 import { isValidSaudiMobile, waNumber } from '@/lib/time';
 import { bookingCode } from '@/lib/auth';
 
-export async function book(_prev: { error: string }, fd: FormData): Promise<{ error: string }> {
+type BookState = { error: string; values?: { name: string; phone: string } };
+
+export async function book(_prev: BookState, fd: FormData): Promise<BookState> {
   const slug = String(fd.get('slug') || '');
   const salon = getSalonBySlug(slug);
   if (!salon || !salonIsOpenForBooking(salon)) return { error: 'الحجز غير متاح حالياً.' };
@@ -17,15 +19,17 @@ export async function book(_prev: { error: string }, fd: FormData): Promise<{ er
   const start = Number(fd.get('start'));
   const name = String(fd.get('name') || '').trim().slice(0, 60);
   const phone = String(fd.get('phone') || '').trim();
+  // Echo name and phone back so they stay in the form after an error.
+  const fail = (error: string): BookState => ({ error, values: { name, phone } });
 
-  if (!name) return { error: 'اكتبي اسمك.' };
-  if (!isValidSaudiMobile(phone)) return { error: 'رقم الجوال غير صحيح. اكتبيه مثل 05xxxxxxxx' };
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(start)) return { error: 'اختاري اليوم والوقت.' };
+  if (!name) return fail('اكتبي اسمك.');
+  if (!isValidSaudiMobile(phone)) return fail('رقم الجوال غير صحيح. اكتبيه مثل 05xxxxxxxx');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(start)) return fail('اختاري اليوم والوقت.');
 
   const service = listServices(salon.id).find((s) => s.id === serviceId);
-  if (!service) return { error: 'اختاري الخدمة.' };
+  if (!service) return fail('اختاري الخدمة.');
   const staff = listStaff(salon.id);
-  if (staffId && !staff.some((s) => s.id === staffId)) return { error: 'الموظفة غير متاحة.' };
+  if (staffId && !staff.some((s) => s.id === staffId)) return fail('الموظفة غير متاحة.');
 
   const code = bookingCode();
   // Check and insert in one transaction so two people can't take the same slot.
@@ -41,7 +45,7 @@ export async function book(_prev: { error: string }, fd: FormData): Promise<{ er
     return true;
   }).immediate();
 
-  if (!ok) return { error: 'هالوقت انحجز قبل شوي. اختاري وقت ثاني.' };
+  if (!ok) return fail('هالوقت انحجز قبل شوي. اختاري وقت ثاني.');
   redirect(`/s/${salon.slug}/b/${code}`);
 }
 

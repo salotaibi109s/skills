@@ -8,7 +8,8 @@ import { createSession, destroySession } from '@/lib/auth';
 import { appUrl, sendMail } from '@/lib/mail';
 import { consumeResetToken, createResetToken } from '@/lib/reset';
 
-type S = { error: string };
+/** `values` echoes back what was typed, so React's form reset after an action doesn't wipe it. */
+type S = { error: string; values?: Record<string, string> };
 
 export async function signup(_p: S, fd: FormData): Promise<S> {
   const name = String(fd.get('name') || '').trim().slice(0, 60);
@@ -16,17 +17,18 @@ export async function signup(_p: S, fd: FormData): Promise<S> {
   const email = String(fd.get('email') || '').trim().toLowerCase();
   const password = String(fd.get('password') || '');
   const phone = String(fd.get('phone') || '').trim();
+  const fail = (error: string): S => ({ error, values: { name, slug, email, phone } });
 
-  if (!name) return { error: 'اكتبي اسم الصالون.' };
-  if (!/^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/.test(slug)) return { error: 'الرابط لازم يكون حروف إنجليزية صغيرة وأرقام وشرطة (٣ إلى ٣٠ حرف).' };
-  if (RESERVED_SLUGS.has(slug)) return { error: 'هذا الرابط محجوز. اختاري غيره.' };
-  if (!/^\S+@\S+\.\S+$/.test(email)) return { error: 'البريد الإلكتروني غير صحيح.' };
-  if (password.length < 8) return { error: 'كلمة المرور لازم تكون ٨ أحرف أو أكثر.' };
+  if (!name) return fail('اكتبي اسم الصالون.');
+  if (!/^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/.test(slug)) return fail('الرابط لازم يكون حروف إنجليزية صغيرة وأرقام وشرطة (٣ إلى ٣٠ حرف).');
+  if (RESERVED_SLUGS.has(slug)) return fail('هذا الرابط محجوز. اختاري غيره.');
+  if (!/^\S+@\S+\.\S+$/.test(email)) return fail('البريد الإلكتروني غير صحيح.');
+  if (password.length < 8) return fail('كلمة المرور لازم تكون ٨ أحرف أو أكثر.');
 
   const exists = db().prepare('SELECT slug, owner_email FROM salons WHERE slug = ? OR owner_email = ?').get(slug, email) as
     | { slug: string; owner_email: string }
     | undefined;
-  if (exists) return { error: exists.slug === slug ? 'هذا الرابط مستخدم. اختاري غيره.' : 'فيه حساب بهذا البريد. سجلي دخول.' };
+  if (exists) return fail(exists.slug === slug ? 'هذا الرابط مستخدم. اختاري غيره.' : 'فيه حساب بهذا البريد. سجلي دخول.');
 
   const trialDays = Number(process.env.TRIAL_DAYS || 14);
   const info = db()
@@ -45,7 +47,7 @@ export async function login(_p: S, fd: FormData): Promise<S> {
   const row = db().prepare('SELECT id, password_hash FROM salons WHERE owner_email = ?').get(email) as
     | { id: number; password_hash: string }
     | undefined;
-  if (!row || !bcrypt.compareSync(password, row.password_hash)) return { error: 'البريد أو كلمة المرور غير صحيحة.' };
+  if (!row || !bcrypt.compareSync(password, row.password_hash)) return { error: 'البريد أو كلمة المرور غير صحيحة.', values: { email } };
   await createSession(row.id);
   redirect('/dashboard');
 }
@@ -55,7 +57,7 @@ export async function logout() {
   redirect('/login');
 }
 
-type F = { error: string; sent?: boolean };
+type F = { error: string; sent?: boolean; values?: Record<string, string> };
 
 /**
  * Always answers the same way, whether or not the email has an account, so the form
@@ -63,7 +65,7 @@ type F = { error: string; sent?: boolean };
  */
 export async function requestPasswordReset(_p: F, fd: FormData): Promise<F> {
   const email = String(fd.get('email') || '').trim().toLowerCase();
-  if (!/^\S+@\S+\.\S+$/.test(email)) return { error: 'البريد الإلكتروني غير صحيح.' };
+  if (!/^\S+@\S+\.\S+$/.test(email)) return { error: 'البريد الإلكتروني غير صحيح.', values: { email } };
   const row = db().prepare('SELECT id, name FROM salons WHERE owner_email = ?').get(email) as { id: number; name: string } | undefined;
   const token = row ? createResetToken(row.id) : null;
   if (row && token) {

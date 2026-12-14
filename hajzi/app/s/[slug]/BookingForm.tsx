@@ -97,11 +97,11 @@ export default function BookingForm({ slug, services, staff, days }: { slug: str
         <h2 style={{ fontSize: 15 }}>بياناتك</h2>
         <div className="field">
           <label htmlFor="name">الاسم</label>
-          <input id="name" name="name" className="input" required maxLength={60} autoComplete="name" />
+          <input id="name" name="name" defaultValue={state.values?.name} className="input" required maxLength={60} autoComplete="name" />
         </div>
         <div className="field">
           <label htmlFor="phone">رقم الجوال (واتساب)</label>
-          <input id="phone" name="phone" className="input" required inputMode="tel" dir="ltr" placeholder="05xxxxxxxx" autoComplete="tel" style={{ textAlign: 'left' }} />
+          <input id="phone" name="phone" defaultValue={state.values?.phone} className="input" required inputMode="tel" dir="ltr" placeholder="05xxxxxxxx" autoComplete="tel" style={{ textAlign: 'left' }} />
         </div>
       </section>
 
