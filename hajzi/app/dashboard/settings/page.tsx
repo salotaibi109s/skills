@@ -7,6 +7,7 @@ import LogoUploader from './LogoUploader';
 import PhotoUploader from './PhotoUploader';
 import ServiceArt from '@/app/ServiceArt';
 import { thumbOf } from '@/lib/media';
+import { stockPhoto } from '@/lib/stock';
 
 const LOGO_MSG: Record<string, [string, 'ok' | 'err']> = {
   ok: ['انرفع الشعار. صار يطلع في صفحة الحجز وأيقونة التطبيق.', 'ok'],
@@ -127,12 +128,22 @@ export default async function Settings({ searchParams }: { searchParams: Promise
 
       <section className="card stack" style={{ gap: 14 }}>
         <h2 style={{ fontSize: 18 }}>الخدمات والأسعار</h2>
-        <p className="small muted">صورة حقيقية لكل خدمة تفرق كثير مع العميلة وهي تختار. لين ترفعين صورة، يطلع رسم بسيط بلون الصالون.</p>
+        <p className="small muted">صورة حقيقية لكل خدمة تفرق كثير مع العميلة وهي تختار. لين ترفعين صورة شغلكم، تطلع صورة جاهزة من مكتبة حجزي حسب اسم الخدمة، أو رسم بلون الصالون لو ما لقينا صورة تناسبها.</p>
         {services.length === 0 && <p className="muted">أضيفي أول خدمة تحت.</p>}
         <ul className="svc-admin">
-          {services.map((s) => (
+          {services.map((s) => {
+            const stock = s.photo_url ? null : stockPhoto(s.name);
+            return (
             <li key={s.id} id={`svc-${s.id}`} className={s.active ? '' : 'off'}>
-              <PhotoUploader kind="service" id={s.id} current={thumbOf(s.photo_url)} label="أضيفي صورة" fallback={<ServiceArt name={s.name} />} />
+              <PhotoUploader
+                kind="service"
+                id={s.id}
+                current={thumbOf(s.photo_url)}
+                label="ارفعي صورتكم"
+                hint={stock ? 'صورة مؤقتة من مكتبة حجزي' : undefined}
+                // eslint-disable-next-line @next/next/no-img-element
+                fallback={stock ? <img src={stock.thumb} alt="" /> : <ServiceArt name={s.name} />}
+              />
               <div className="svc-admin-info">
                 <div className="row between" style={{ gap: 8 }}>
                   <strong>{s.name}</strong>
@@ -159,7 +170,8 @@ export default async function Settings({ searchParams }: { searchParams: Promise
                 </details>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <form action={addService} className="row" style={{ alignItems: 'flex-end', gap: 10 }}>
           <div className="field" style={{ flex: '2 1 200px' }}><label htmlFor="s-name">خدمة جديدة</label><input id="s-name" name="name" className="input" required placeholder="مثل: سشوار" /></div>

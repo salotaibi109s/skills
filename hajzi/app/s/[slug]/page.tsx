@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { getSalonBySlug, listServices, listStaff, salonIsOpenForBooking } from '@/lib/db';
 import { addDays, dateLabel, dayName, durationLabel, isValidSaudiMobile, nowMinRiyadh, timeLabel, todayRiyadh, waNumber, weekday } from '@/lib/time';
 import { thumbOf } from '@/lib/media';
+import { stockPhoto } from '@/lib/stock';
 import BookingForm from './BookingForm';
 import { whatsappConfig } from '@/lib/whatsapp';
 
@@ -36,15 +37,19 @@ export default async function SalonPage({ params, searchParams }: PS) {
   if (!salon) notFound();
 
   const open = salonIsOpenForBooking(salon);
-  const services = listServices(salon.id).map((s) => ({
-    id: s.id,
-    name: s.name,
-    price: s.price,
-    dur: durationLabel(s.duration_min),
-    desc: s.description,
-    photo: thumbOf(s.photo_url),
-    full: s.photo_url,
-  }));
+  // The salon's own photo first, then a library photo that fits the service name, else a drawing.
+  const services = listServices(salon.id).map((s) => {
+    const stock = s.photo_url ? null : stockPhoto(s.name);
+    return {
+      id: s.id,
+      name: s.name,
+      price: s.price,
+      dur: durationLabel(s.duration_min),
+      desc: s.description,
+      photo: thumbOf(s.photo_url) ?? stock?.thumb ?? null,
+      full: s.photo_url ?? stock?.full ?? null,
+    };
+  });
   const staff = listStaff(salon.id).map((s) => ({ id: s.id, name: s.name }));
   const openDays = salon.days_open.split(',').map(Number);
   const today = todayRiyadh();
