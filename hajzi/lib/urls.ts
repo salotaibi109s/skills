@@ -1,11 +1,11 @@
 import { appUrl } from './mail';
 
 export function rootDomain(): string {
-  return (process.env.ROOT_DOMAIN || 'hajzi.app').toLowerCase();
+  return (process.env.ROOT_DOMAIN || 'kohla.app').toLowerCase();
 }
 
 /**
- * Salon subdomains (lamsa.hajzi.app) need a wildcard DNS record on our own domain.
+ * Salon subdomains (lamsa.kohla.app) need a wildcard DNS record on our own domain.
  * A free host address such as web-xxx.up.railway.app can't have one, so there every
  * link uses the path form (web-xxx.up.railway.app/s/lamsa). SALON_LINKS=path|subdomain overrides.
  */
@@ -28,7 +28,7 @@ export function salonUrlLabel(slug: string): string {
 
 /**
  * Link to a booking's confirmation page, on the salon's own subdomain in production
- * (lamsa.hajzi.app/b/<code>) so customers only ever see the salon's address.
+ * (lamsa.kohla.app/b/<code>) so customers only ever see the salon's address.
  */
 export function bookingLink(slug: string, code: string): string {
   if (process.env.NODE_ENV === 'production' && !process.env.APP_URL) {

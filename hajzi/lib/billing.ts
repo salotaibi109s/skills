@@ -37,7 +37,7 @@ export async function checkoutUrl(salon: Salon): Promise<string> {
   const expires = addDays(todayRiyadh(), 3);
   const inv = await createInvoice({
     amount,
-    description: `اشتراك حجزي لمدة شهر · ${salon.name}`,
+    description: `اشتراك كُحلة لمدة شهر · ${salon.name}`,
     callbackUrl: `${appUrl()}/api/moyasar/callback`,
     expiresAt: expires,
   });
@@ -131,7 +131,7 @@ export async function sendRenewalNotices(): Promise<number> {
     const link = `${appUrl()}/dashboard/billing`;
     await sendMail({
       to: s.owner_email,
-      subject: `${what} في حجزي ينتهي ${day}`,
+      subject: `${what} في كُحلة ينتهي ${day}`,
       text: `هلا،\n\n${what} لـ ${s.name} ينتهي يوم ${day}. بعده صفحة الحجز توقف عن استقبال الحجوزات.\nجددي من هنا${planPrice() ? ` (${planPrice()} ر.س بالشهر)` : ''}: ${link}`,
       html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;color:#1b1b1f">
 <p>هلا،</p>

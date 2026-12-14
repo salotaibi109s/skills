@@ -79,7 +79,7 @@ export async function requestPasswordReset(_p: F, fd: FormData): Promise<F> {
     after(() =>
       sendMail({
         to: email,
-        subject: 'تغيير كلمة المرور في حجزي',
+        subject: 'تغيير كلمة المرور في كُحلة',
         text: `هلا،\n\nوصلنا طلب تغيير كلمة المرور لحساب ${row.name}.\nافتحي الرابط هذا وحطي كلمة مرور جديدة (يشتغل لمدة ساعة):\n${link}\n\nإذا ما طلبتي هالشي، تجاهلي الرسالة وكلمة مرورك ما راح تتغير.`,
         html: `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;color:#1b1b1f">
 <p>هلا،</p>

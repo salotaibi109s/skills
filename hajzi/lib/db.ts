@@ -278,6 +278,8 @@ async function setup(p: pg.Pool) {
   try {
     await c.query('SELECT pg_advisory_lock(727274)');
     await c.query(SCHEMA);
+    // The platform was renamed from Hajzi to Kohla: move the demo login to the new address.
+    await c.query("UPDATE salons SET owner_email = 'demo@kohla.app' WHERE demo = 1 AND owner_email = 'demo@hajzi.app'");
     await seed(runner((sql, params) => c.query(sql, params)));
   } finally {
     await c.query('SELECT pg_advisory_unlock(727274)').catch(() => {});
@@ -291,7 +293,7 @@ async function seed(d: Queryable) {
   const hash = bcrypt.hashSync('demo1234', 10);
   const row = await d.one<{ id: number }>(
     `INSERT INTO salons (slug, name, color, phone, address, status, trial_ends_at, owner_email, password_hash, demo)
-     VALUES ('lamsa', 'صالون لمسة', '#8E3B6B', '0500000000', 'الرياض · حي النرجس', 'trial', CURRENT_DATE + 14, 'demo@hajzi.app', ?, 1)
+     VALUES ('lamsa', 'صالون لمسة', '#8E3B6B', '0500000000', 'الرياض · حي النرجس', 'trial', CURRENT_DATE + 14, 'demo@kohla.app', ?, 1)
      RETURNING id`,
     [hash]
   );

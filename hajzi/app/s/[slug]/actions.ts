@@ -30,7 +30,7 @@ export async function book(_prev: BookState, fd: FormData): Promise<BookState> {
 
   const service = (await listServices(salon.id)).find((s) => s.id === serviceId);
   if (!service) return fail('اختاري الخدمة.');
-  if (salon.demo) return fail('هذي صفحة حجز تجريبية، فالحجز ما ينحفظ. عجبتك؟ سجّلي صالونك في حجزي وتصير لك صفحة مثلها.');
+  if (salon.demo) return fail('هذي صفحة حجز تجريبية، فالحجز ما ينحفظ. عجبتك؟ سجّلي صالونك في كُحلة وتصير لك صفحة مثلها.');
   const staff = await listStaff(salon.id);
   if (staffId && !staff.some((s) => s.id === staffId)) return fail('الموظفة غير متاحة.');
 

@@ -1,4 +1,4 @@
-# Hajzi: salon booking SaaS (context for Claude Code)
+# Kohla (كُحلة): salon booking SaaS (context for Claude Code)
 
 Multi-tenant white-label booking platform for salons in Saudi Arabia. One codebase; each salon is a tenant at `<slug>.ROOT_DOMAIN` (rewritten to `/s/<slug>` by `middleware.ts`).
 
@@ -24,7 +24,7 @@ Multi-tenant white-label booking platform for salons in Saudi Arabia. One codeba
 - Salon links come from `lib/urls.ts` (`salonUrl`, `bookingLink`): `<slug>.ROOT_DOMAIN` on our own domain, or `ROOT_DOMAIN/s/<slug>` on a free host address (`*.up.railway.app` etc.) that can't have a wildcard record. `SALON_LINKS=path|subdomain` overrides.
 - With no `PLAN_PRICE` the landing page shows no price ("try free, then we agree on the subscription").
 - Password reset: `lib/reset.ts` stores only a SHA-256 of the token; links last 1 hour, single use, max 3 per salon per hour. Email links are built from `appUrl()` (never the request Host header).
-- WhatsApp reminders: one platform number, approved template `hajzi_booking_reminder` with 6 positional body values (name, salon, date, time, service, booking link). `runReminders()` in `lib/reminders.ts` claims each booking (`reminder_status` NULL → 'sending') before sending, so it is safe to run from both the scheduler and the cron route. Window: start within 24h, more than 1h away, booked at least 6h ahead; skipped for opted-out bookings, salons with `wa_reminders = 0`, and salons that are not paying (`salonIsPaid()`: trial salons never get reminders; the booking page and settings say so). `WHATSAPP_API_BASE` points it at a fake API for tests.
+- WhatsApp reminders: one platform number, approved template `kohla_booking_reminder` with 6 positional body values (name, salon, date, time, service, booking link). `runReminders()` in `lib/reminders.ts` claims each booking (`reminder_status` NULL → 'sending') before sending, so it is safe to run from both the scheduler and the cron route. Window: start within 24h, more than 1h away, booked at least 6h ahead; skipped for opted-out bookings, salons with `wa_reminders = 0`, and salons that are not paying (`salonIsPaid()`: trial salons never get reminders; the booking page and settings say so). `WHATSAPP_API_BASE` points it at a fake API for tests.
 - Moyasar billing (`lib/billing.ts`): never trust the callback body. `syncPayment()` fetches the invoice with the secret key, checks status `paid`, amount and currency, and adds the month inside `tx` + `lockSalon`, guarded by `subscription_payments.applied_at`. A new month starts after the later of today, `paid_until`, or the trial end. `MOYASAR_API_BASE` points it at a fake API for tests.
 - Background jobs live in `lib/jobs.ts` (reminders, invoice re-checks, renewal emails), run by `instrumentation-node.ts` or `/api/cron/reminders`.
 - Demo salon: `salons.demo = 1` marks the public demo (`lamsa`, made by `seed()`). It is read-only: every dashboard action goes through `requireEditableSalon()` (`lib/demo.ts`), its booking page shows a note and refuses bookings, it has no billing, no reset emails and no reminders, and it never expires (`salonIsOpenForBooking`). `fillDemoDay()` gives each day near today sample bookings the first time the dashboard opens it. New dashboard actions that change data must use `requireEditableSalon()`.
@@ -35,4 +35,4 @@ Multi-tenant white-label booking platform for salons in Saudi Arabia. One codeba
 
 ## Commands
 - `npm run dev`, `npm run build`, `npm start`
-- Demo login: demo@hajzi.app / demo1234 ; admin password from `ADMIN_PASSWORD`.
+- Demo login: demo@kohla.app / demo1234 ; admin password from `ADMIN_PASSWORD`.

@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 /**
- * Multi-tenant routing: lamsa.hajzi.app/...  →  /s/lamsa/...
- * Set ROOT_DOMAIN (e.g. hajzi.app). Locally, lamsa.localhost:3000 also works.
+ * Multi-tenant routing: lamsa.kohla.app/...  →  /s/lamsa/...
+ * Set ROOT_DOMAIN (e.g. kohla.app). Locally, lamsa.localhost:3000 also works.
  */
 export function middleware(req: NextRequest) {
   const host = (req.headers.get('host') || '').split(':')[0].toLowerCase();
-  const root = (process.env.ROOT_DOMAIN || 'hajzi.app').toLowerCase();
+  const root = (process.env.ROOT_DOMAIN || 'kohla.app').toLowerCase();
   const { pathname } = req.nextUrl;
 
   let sub: string | null = null;

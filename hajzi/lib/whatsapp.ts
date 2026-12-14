@@ -14,7 +14,7 @@ export function whatsappConfig(): Config | null {
   return {
     token,
     phoneId,
-    template: process.env.WHATSAPP_TEMPLATE || 'hajzi_booking_reminder',
+    template: process.env.WHATSAPP_TEMPLATE || 'kohla_booking_reminder',
     lang: process.env.WHATSAPP_TEMPLATE_LANG || 'ar',
     base: `${base}/${version}`,
   };

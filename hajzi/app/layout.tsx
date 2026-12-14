@@ -2,7 +2,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 
 export const metadata: Metadata = {
-  title: 'حجزي · نظام حجز للصالونات',
+  title: 'كُحلة · نظام حجز للصالونات',
   description: 'رابط حجز لصالونك يشتغل ٢٤ ساعة، باسم صالونك وألوانه.',
 };
 

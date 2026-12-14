@@ -40,7 +40,7 @@ export default function Home() {
     <div className="lp">
       <nav className="lp-nav">
         <div className="lp-in">
-          <Link href="/" className="lp-mark">حجزي</Link>
+          <Link href="/" className="lp-mark">كُحلة</Link>
           <div className="lp-links">
             <a href="#features">المزايا</a>
             <a href="#price">{price ? 'السعر' : 'الاشتراك'}</a>
@@ -88,7 +88,7 @@ export default function Home() {
                 هلا نورة،<br />
                 نذكّرك بموعدك في صالون لمسة يوم الثلاثاء، 15 ديسمبر الساعة 4:30 م (قص وتصفيف).<br />
                 تفاصيل الموعد أو إلغاؤه من هنا:<br />
-                <span className="lp-link">lamsa.hajzi.app/b/k3Xq9aB2</span><br />
+                <span className="lp-link">lamsa.kohla.app/b/k3Xq9aB2</span><br />
                 ننتظرك 🌸
                 <small>9:00 ص</small>
               </p>
@@ -100,7 +100,7 @@ export default function Home() {
       <section className="lp-band warm">
         <div className="lp-head">
           <h2>كل خدمة.<br />بصورتها.</h2>
-          <p>ارفعي صور شغلك من جوالك. وإذا ما عندك صور للحين، حجزي يحط لكل خدمة صورة جاهزة من أول يوم.</p>
+          <p>ارفعي صور شغلك من جوالك. وإذا ما عندك صور للحين، كُحلة تحط لكل خدمة صورة جاهزة من أول يوم.</p>
         </div>
         <ul className="lp-photos">
           {photos.map(([f, n]) => (
@@ -168,7 +168,7 @@ export default function Home() {
 
       <footer className="lp-foot">
         <div className="lp-in">
-          <b>حجزي</b>
+          <b>كُحلة</b>
           <div className="lp-links">
             <Link href="/signup">ابدئي مجاناً</Link>
             <Link href="/login">دخول</Link>

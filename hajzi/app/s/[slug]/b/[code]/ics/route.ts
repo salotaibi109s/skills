@@ -24,9 +24,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//hajzi//booking//AR',
+    'PRODID:-//kohla//booking//AR',
     'BEGIN:VEVENT',
-    `UID:${b.code}@hajzi`,
+    `UID:${b.code}@kohla`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`,
     `DTSTART:${utcStamp(b.date, b.start_min)}`,
     `DTEND:${utcStamp(b.date, b.end_min)}`,

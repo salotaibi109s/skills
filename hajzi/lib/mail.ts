@@ -12,7 +12,7 @@ export async function sendMail(msg: { to: string; subject: string; html: string;
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: process.env.MAIL_FROM || 'Hajzi <no-reply@hajzi.app>', ...msg }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM || 'Kohla <no-reply@kohla.app>', ...msg }),
     });
     if (!res.ok) console.error('[mail] send failed', res.status, await res.text());
     return res.ok;
@@ -25,6 +25,6 @@ export async function sendMail(msg: { to: string; subject: string; html: string;
 /** Base URL for links in emails. Never taken from the request's Host header, which a sender can forge. */
 export function appUrl(): string {
   if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, '');
-  if (process.env.NODE_ENV === 'production') return `https://${process.env.ROOT_DOMAIN || 'hajzi.app'}`;
+  if (process.env.NODE_ENV === 'production') return `https://${process.env.ROOT_DOMAIN || 'kohla.app'}`;
   return `http://localhost:${process.env.PORT || 3000}`;
 }

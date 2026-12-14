@@ -131,7 +131,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
 
       <section className="card stack" style={{ gap: 14 }}>
         <h2 style={{ fontSize: 18 }}>الخدمات والأسعار</h2>
-        <p className="small muted">صورة حقيقية لكل خدمة تفرق كثير مع العميلة وهي تختار. لين ترفعين صورة شغلكم، تطلع صورة جاهزة من مكتبة حجزي حسب اسم الخدمة، أو رسم بلون الصالون لو ما لقينا صورة تناسبها.</p>
+        <p className="small muted">صورة حقيقية لكل خدمة تفرق كثير مع العميلة وهي تختار. لين ترفعين صورة شغلكم، تطلع صورة جاهزة من مكتبة كُحلة حسب اسم الخدمة، أو رسم بلون الصالون لو ما لقينا صورة تناسبها.</p>
         {services.length === 0 && <p className="muted">أضيفي أول خدمة تحت.</p>}
         <ul className="svc-admin">
           {services.map((s) => {
@@ -143,7 +143,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
                 id={s.id}
                 current={thumbOf(s.photo_url)}
                 label="ارفعي صورتكم"
-                hint={stock ? 'صورة مؤقتة من مكتبة حجزي' : undefined}
+                hint={stock ? 'صورة مؤقتة من مكتبة كُحلة' : undefined}
                 // eslint-disable-next-line @next/next/no-img-element
                 fallback={stock ? <img src={stock.thumb} alt="" /> : <ServiceArt name={s.name} />}
               />

@@ -86,7 +86,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <div style={{ background: '#1b1b1f', color: '#fff' }}>
-        <div className="wrap" style={{ padding: '16px 20px' }}><b>حجزي · لوحة الإدارة</b></div>
+        <div className="wrap" style={{ padding: '16px 20px' }}><b>كُحلة · لوحة الإدارة</b></div>
       </div>
       <div className="wrap stack" style={{ padding: '24px 20px', gap: 20 }}>
         <div className="row" style={{ gap: 12 }}>

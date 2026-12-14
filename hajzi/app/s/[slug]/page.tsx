@@ -89,7 +89,7 @@ export default async function SalonPage({ params, searchParams }: PS) {
     <div className="tenant" style={{ ['--brand' as string]: salon.color }}>
       {salon.demo ? (
         <p className="demo-ribbon">
-          صفحة حجز تجريبية من حجزي، جربي الخطوات والحجز ما ينحفظ. <a href={`${appUrl()}/signup`}>سوّي صفحة لصالونك</a>
+          صفحة حجز تجريبية من كُحلة، جربي الخطوات والحجز ما ينحفظ. <a href={`${appUrl()}/signup`}>سوّي صفحة لصالونك</a>
         </p>
       ) : null}
       <header className={`hero ${salon.cover_url ? 'has-cover' : ''}`}>
