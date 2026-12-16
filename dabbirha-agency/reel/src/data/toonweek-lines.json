@@ -1,5 +1,5 @@
 {
-  "total": 890,
+  "total": 1020,
   "lines": [
     {
       "id": "L1",
@@ -8,9 +8,9 @@
       "overlay": null,
       "key": "مسافر",
       "text": "كلود… وش صار وأنا مسافر؟",
-      "audio": false,
+      "audio": true,
       "from": 12,
-      "dur": 71
+      "dur": 73
     },
     {
       "id": "L2",
@@ -19,9 +19,9 @@
       "overlay": "stamp",
       "key": "حليت",
       "text": "حليت مشكلتنا.",
-      "audio": false,
-      "from": 89,
-      "dur": 37
+      "audio": true,
+      "from": 90,
+      "dur": 42
     },
     {
       "id": "L3",
@@ -30,8 +30,8 @@
       "overlay": "question",
       "key": "مشكلة",
       "text": "أي مشكلة؟",
-      "audio": false,
-      "from": 131,
+      "audio": true,
+      "from": 138,
       "dur": 37
     },
     {
@@ -41,9 +41,9 @@
       "overlay": "postcard",
       "key": "البحر",
       "text": "اللي أرسلتها من البحر: ما عندي وقت.",
-      "audio": false,
-      "from": 173,
-      "dur": 94
+      "audio": true,
+      "from": 180,
+      "dur": 88
     },
     {
       "id": "L5",
@@ -52,9 +52,9 @@
       "overlay": "bubble",
       "key": "آيسكريم",
       "text": "إيه صح… وأنا آكل آيسكريم.",
-      "audio": false,
-      "from": 272,
-      "dur": 71
+      "audio": true,
+      "from": 273,
+      "dur": 81
     },
     {
       "id": "L6",
@@ -63,9 +63,9 @@
       "overlay": "grid",
       "key": "أربعتعشر",
       "text": "جهزت لك ١٤ فيديو.",
-      "audio": false,
-      "from": 349,
-      "dur": 60
+      "audio": true,
+      "from": 360,
+      "dur": 66
     },
     {
       "id": "L7",
@@ -74,9 +74,9 @@
       "overlay": null,
       "key": "أربعتعشر",
       "text": "١٤؟!",
-      "audio": false,
-      "from": 414,
-      "dur": 25
+      "audio": true,
+      "from": 431,
+      "dur": 37
     },
     {
       "id": "L8",
@@ -85,9 +85,9 @@
       "overlay": "checklist",
       "key": "مراجعتك",
       "text": "مكتوبة، ومتعلق عليها، وتنتظر مراجعتك.",
-      "audio": false,
-      "from": 444,
-      "dur": 71
+      "audio": true,
+      "from": 473,
+      "dur": 121
     },
     {
       "id": "L9",
@@ -96,9 +96,9 @@
       "overlay": "calendar",
       "key": "الأحد",
       "text": "ثنتين باليوم لين الأحد.",
-      "audio": false,
-      "from": 521,
-      "dur": 60
+      "audio": true,
+      "from": 600,
+      "dur": 68
     },
     {
       "id": "L10",
@@ -107,9 +107,9 @@
       "overlay": null,
       "key": "أسوي",
       "text": "طيب… وأنا وش أسوي؟",
-      "audio": false,
-      "from": 586,
-      "dur": 60
+      "audio": true,
+      "from": 673,
+      "dur": 66
     },
     {
       "id": "L11",
@@ -118,9 +118,9 @@
       "overlay": "publish",
       "key": "وتنشر",
       "text": "تراجع، وتعدل، وتنشر.",
-      "audio": false,
-      "from": 651,
-      "dur": 48
+      "audio": true,
+      "from": 745,
+      "dur": 85
     },
     {
       "id": "L12",
@@ -129,8 +129,8 @@
       "overlay": null,
       "key": "موافقتك",
       "text": "ولا شي ينزل قبل موافقتك.",
-      "audio": false,
-      "from": 705,
+      "audio": true,
+      "from": 835,
       "dur": 71
     },
     {
@@ -140,8 +140,8 @@
       "overlay": null,
       "key": "يلا",
       "text": "يلا.",
-      "audio": false,
-      "from": 781,
+      "audio": true,
+      "from": 911,
       "dur": 25
     }
   ]
