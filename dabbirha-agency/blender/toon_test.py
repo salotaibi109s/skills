@@ -149,8 +149,8 @@ GLASS = mat("glass", "#0c0c10", 0.05, coat=1.0, metal=0.3)
 CREAM = mat("cream", "#f4efe4", 0.35, coat=0.6)  # Duet cream (slightly warm so it reads in night light)
 ORANGE = mat("orange", "#d97757", 0.4, coat=0.4)
 INK = mat("ink", "#141413", 0.25, coat=1.0)
-GLOW = mat("glow", "#d97757", 0.3, emit="#ff8a5c", strength=3.2)
-GLOW_SOFT = mat("glow_soft", "#d97757", 0.3, emit="#ff7a66", strength=1.2)
+GLOW = mat("glow", "#d97757", 0.3, emit="#ff4d12", strength=1.5)  # lower strength keeps the orange saturated under AgX
+GLOW_SOFT = mat("glow_soft", "#d97757", 0.3, emit="#e8501f", strength=0.6)
 
 WOOD = mat("wood", "#6e4a31", 0.45, coat=0.3)
 WOOD_D = mat("wood_d", "#3f2a1c", 0.6)
@@ -367,7 +367,10 @@ sphere("blob", (0.06, 0, 1.42), (0.11, 0.1, 0.09), ORANGE, bhead)
 # shot 1 (1-34): whip push-in; the guy spins his chair in, waves; the robot pops up behind the desk
 key(guy, "rotation_euler", 1, (0, 0, math.radians(-70)), "BACK")
 key(guy, "rotation_euler", 16, (0, 0, math.radians(14)))
-key(bot, "location", 1, (1.0, 0.45, -1.6), "BACK")
+key(bot, "location", 1, (1.0, 0.45, -1.6), "CONSTANT")
+key(bot, "scale", 1, (0.001, 0.001, 0.001), "CONSTANT")
+key(bot, "scale", 12, (0.001, 0.001, 0.001), "BACK")
+key(bot, "scale", 22, (1, 1, 1))  # hidden until the pop
 key(bot, "location", 12, (1.0, 0.45, -1.6), "BACK")
 key(bot, "location", 24, (1.0, 0.45, 0.0))
 shR, foR = arms["R"]
