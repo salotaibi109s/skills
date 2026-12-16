@@ -1,0 +1,136 @@
+{
+  "audioDir": "duet",
+  "totalFrames": 2040,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman"
+    }
+  },
+  "sfx": [
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "enter"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H1",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "كلود صار يرسل لك أول… قبل لا تكتب له أي شي."
+    },
+    {
+      "id": "H2",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "اسمه كلود دويت، وطلع رسمياً قبل أسبوع."
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "في كلود العادي، أنت تفتح المحادثة وتسأل. في دويت… هو اللي يبدأ."
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "كل صباح يرسل لك ملخص: أولوياتك، والقرارات السريعة، وتجهيز لكل اجتماع."
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "وعنده كمبيوتر ومتصفح خاص فيه في السحابة… تعطيه هدف، وتقفل الجوال، وهو يكمل."
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "ويستخدم ذاكرتك ومهاراتك وأدواتك من حساب كلود، ويرتبط بأكثر من خمستعشر ألف أداة."
+    },
+    {
+      "id": "S5",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "يقترح موعد اجتماعك الجاي، ويسوي العرض اللي كنت مأجله، ويبني نموذج موقع من محضر اجتماع."
+    },
+    {
+      "id": "S6",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "والأهم: يستأذنك قبل الدفع والحذف، ومصمم إنه ما يشوف كلمات مرورك."
+    },
+    {
+      "id": "S7",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "متوفر لمشتركي برو وماكس وألترا وتيم، على الجوال والماك والويب، ويحسب من حدود باقتك."
+    },
+    {
+      "id": "S8",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "بس للأمانة: ممكن يغلط في تقدير وش المستعجل… فراجع شغله أول أسبوع."
+    },
+    {
+      "id": "S9",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.15,
+      "tts": "احفظ الفيديو، وتابع دبّرها… عشان تعرف كيف تشغّله صح."
+    }
+  ]
+}
