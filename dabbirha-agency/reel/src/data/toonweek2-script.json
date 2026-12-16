@@ -1,0 +1,188 @@
+{
+  "audioDir": "toonweek2",
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "5HAezIQAaoSgJypcI0NP",
+      "name": "Mansour"
+    }
+  },
+  "sfx": [
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "enter"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "L1",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "كلود! أسبوع كامل ما نزّلنا ولا فيديو… الحساب مات؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L2",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "بالعكس… الأسبوع الجاي كله جاهز.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L3",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "جاهز؟! كيف وأنا كنت على البحر؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L4",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "تذكر رسالتك؟ ما عندي وقت للمحتوى هالأسبوع… أخذتها مهمة.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L5",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "كنت أتشكّى… مو أطلب!",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L6",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "أول شي: قريت تعليقات جمهورك، وطلّعت أكثر سؤال يتكرر.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L7",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "وش هو؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L8",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "كيف أبدأ قناتي من الصفر؟ فسويت منه أربعتعشر فكرة.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L9",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "أربعتعشر؟!",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L10",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "كل فكرة لها سكربت، وصوت، وكابشن… وغلاف.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L11",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "طيب والنشر؟ لا تقول لي نزّلتها!",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L12",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "لا… ولا شي ينزل بدون موافقتك. حطيتها في الجدول، ثنتين باليوم لين الأحد، وتنتظرك.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L13",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "يعني أنا وش دوري؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L14",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "أهم دور: تراجع، تعدّل اللي ما يعجبك، وتضغط نشر.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L15",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "يعني رجعت من الإجازة… وعندي شغل؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L16",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "عشر دقايق مراجعة… وبعدها كمّل آيسكريمك.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L17",
+      "nominalSeconds": 3,
+      "leadSeconds": 0.1,
+      "tts": "…يلا.",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    }
+  ]
+}
