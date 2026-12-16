@@ -1,0 +1,160 @@
+{
+  "audioDir": "toonweek",
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "5HAezIQAaoSgJypcI0NP",
+      "name": "Mansour"
+    }
+  },
+  "sfx": [
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "enter"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "L1",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "كلود… وش صار وأنا مسافر؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L2",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "حليت مشكلتنا.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L3",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "أي مشكلة؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L4",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "اللي أرسلتها من البحر: ما عندي وقت.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L5",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "إيه صح… وأنا آكل آيسكريم.",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L6",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "جهزت لك أربعتعشر فيديو.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L7",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "أربعتعشر؟!",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L8",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "مكتوبة، ومتعلق عليها، وتنتظر مراجعتك.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L9",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "ثنتين باليوم لين الأحد.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L10",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "طيب… وأنا وش أسوي؟",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    },
+    {
+      "id": "L11",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "تراجع، وتعدل، وتنشر.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L12",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "ولا شي ينزل قبل موافقتك.",
+      "voiceId": "5HAezIQAaoSgJypcI0NP"
+    },
+    {
+      "id": "L13",
+      "nominalSeconds": 2.5,
+      "leadSeconds": 0.1,
+      "tts": "يلا.",
+      "voiceId": "KfYUTAF49N2CPU3iKuMi"
+    }
+  ]
+}

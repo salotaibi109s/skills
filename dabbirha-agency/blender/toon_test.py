@@ -20,7 +20,7 @@ PREVIEW = int(args[args.index("--preview") + 1]) if "--preview" in args else Non
 RES = int(args[args.index("--res") + 1]) if "--res" in args else 720
 SAMPLES = int(args[args.index("--samples") + 1]) if "--samples" in args else 32
 FPS = 24
-END = 120
+END = int(args[args.index('--end') + 1]) if '--end' in args else 444
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
@@ -477,6 +477,149 @@ for f, c in ((1, cam1), (35, cam2), (81, cam3)):
     m = S.timeline_markers.new(c.name, frame=f)
     m.camera = c
 S.camera = cam1
+
+# ---------------------------------------------------------------- extra clips for the edit (121-444)
+# Each clip is a short loop-able shot; Remotion cuts between them on the dialogue.
+#   121-180 guy talks      181-228 robot happy    229-276 guy remembers
+#   277-336 guy in shades  337-384 two-shot "yalla" 385-444 robot talks (panel out of frame)
+R = math.radians
+E0 = [(eg.scale.copy(), br.location.copy()) for eg, ir, br in eyes]
+
+
+def reset_guy(f, shades_on):
+    for (eg, ir, br), (s0, l0) in zip(eyes, E0):
+        key(eg, "scale", f, (1, 1, 1), "CONSTANT")
+        key(br, "location", f, l0, "CONSTANT")
+    key(mouth, "scale", f, (0.1, 0.025, 0.03), "CONSTANT")
+    key(head, "rotation_euler", f, (0, 0, 0), "CONSTANT")
+    key(body, "location", f, (0, 0, 0), "CONSTANT")
+    key(shades, "location", f, (0, -0.6, 0.5) if shades_on else (0, -0.5, 0.95), "CONSTANT")
+    key(shR, "rotation_euler", f, (R(55), 0, 0), "CONSTANT")
+    key(shL, "rotation_euler", f, (R(55), 0, 0), "CONSTANT")
+    key(guy, "rotation_euler", f, (0, 0, R(14)), "CONSTANT")
+
+
+def talk(m, f0, f1, base, amp, step=4):
+    for f in range(f0, f1 - 2, step):
+        key(m, "scale", f, base)
+        key(m, "scale", f + step // 2, (base[0] * 1.1, base[1], base[2] + amp * (0.7 + 0.3 * ((f // step) % 2))))
+    key(m, "scale", f1, base)
+
+
+# guy talks (121-180)
+reset_guy(121, False)
+talk(mouth, 124, 176, (0.1, 0.025, 0.03), 0.07)
+for f, a, b in ((121, 0, 0), (134, -4, 5), (148, 3, -4), (162, -3, 3), (176, 0, 0)):
+    key(head, "rotation_euler", f, (R(a * 0.5), R(b * 0.4), R(b)))
+key(shL, "rotation_euler", 130, (R(55), 0, 0), "BACK")
+key(shL, "rotation_euler", 140, (R(95), 0, R(25)))
+key(shL, "rotation_euler", 170, (R(95), 0, R(25)))
+
+# robot happy: eyes squint into smiles, bounce, both arms up (181-228)
+for e in beyes:
+    key(e, "scale", 181, (0.075, 0.02, 0.1), "BACK")
+    key(e, "scale", 188, (0.09, 0.02, 0.03))
+    key(e, "scale", 224, (0.09, 0.02, 0.03))
+key(bmouth, "scale", 181, (0.07, 0.02, 0.025), "BACK")
+key(bmouth, "scale", 188, (0.12, 0.02, 0.05))
+for f, z in ((181, 0), (186, 0.18), (192, 0), (197, 0.12), (203, 0)):
+    key(bbody, "location", f, (0, 0, z))
+for s in ("L", "R"):
+    key(barms[s], "rotation_euler", 181, (0, 0, 0), "BACK")
+    key(barms[s], "rotation_euler", 189, (R(150), 0, R(30 if s == "R" else -30)))
+    key(barms[s], "rotation_euler", 224, (R(150), 0, R(30 if s == "R" else -30)))
+for e in beyes:
+    key(e, "scale", 229, (0.075, 0.02, 0.1), "CONSTANT")
+key(bmouth, "scale", 229, (0.07, 0.02, 0.025), "CONSTANT")
+for s in ("L", "R"):
+    key(barms[s], "rotation_euler", 229, (0, 0, 0), "CONSTANT")
+
+# guy remembers: looks up, eyes half closed, small smile, chin on hand (229-276)
+reset_guy(229, False)
+key(head, "rotation_euler", 230, (0, 0, 0), "BEZIER")
+key(head, "rotation_euler", 242, (R(-14), 0, R(-10)))
+for eg, ir, br in eyes:
+    key(eg, "scale", 230, (1, 1, 1))
+    key(eg, "scale", 242, (1, 1, 0.35))
+    key(ir, "location", 230, ir.location.copy())
+    key(ir, "location", 242, ir.location + Vector((0.02, 0, 0.05)))
+key(mouth, "scale", 242, (0.13, 0.025, 0.025))
+key(shR, "rotation_euler", 230, (R(55), 0, 0))
+key(shR, "rotation_euler", 244, (R(120), 0, R(-20)))
+talk(mouth, 248, 272, (0.13, 0.025, 0.025), 0.05)
+
+# guy in shades talks (277-336)
+reset_guy(277, True)
+for eg, ir, br in eyes:
+    key(ir, "location", 277, ir.location.copy() - Vector((0.02, 0, 0.05)), "CONSTANT")
+key(guy, "rotation_euler", 277, (0, 0, R(14)))
+key(guy, "rotation_euler", 300, (0, 0, R(24)))
+key(guy, "rotation_euler", 336, (0, 0, R(18)))
+talk(mouth, 282, 330, (0.1, 0.025, 0.03), 0.06)
+key(shR, "rotation_euler", 286, (R(55), 0, 0), "BACK")
+key(shR, "rotation_euler", 296, (R(100), 0, R(-30)))
+key(shR, "rotation_euler", 330, (R(100), 0, R(-30)))
+
+# two-shot: guy nods + thumbs up, robot nods (337-384)
+reset_guy(337, False)
+key(shR, "rotation_euler", 340, (R(55), 0, 0), "BACK")
+key(shR, "rotation_euler", 350, (R(150), 0, R(-25)))
+key(shR, "rotation_euler", 384, (R(150), 0, R(-25)))
+for f, a in ((340, 0), (346, 12), (352, 0), (358, 8), (364, 0)):
+    key(head, "rotation_euler", f, (R(a), 0, 0))
+    key(bhead, "rotation_euler", f + 2, (R(a), 0, 0))
+key(mouth, "scale", 344, (0.1, 0.025, 0.03))
+key(mouth, "scale", 348, (0.12, 0.025, 0.08))
+key(mouth, "scale", 356, (0.13, 0.025, 0.03))
+for e in beyes:
+    key(e, "scale", 346, (0.075, 0.02, 0.1))
+    key(e, "scale", 352, (0.09, 0.02, 0.03))
+
+# robot talks, panel turned away (385-444)
+key(panel, "scale", 385, (0, 0, 0), "CONSTANT")
+for e in beyes:
+    key(e, "scale", 385, (0.075, 0.02, 0.1), "CONSTANT")
+key(bhead, "rotation_euler", 385, (0, 0, 0), "CONSTANT")
+talk(bmouth, 388, 440, (0.07, 0.02, 0.025), 0.06)
+for f, r in ((388, 0), (400, -6), (414, 5), (428, -4), (440, 0)):
+    key(bhead, "rotation_euler", f, (0, R(r * 0.5), R(r)))
+key(barms["L"], "rotation_euler", 392, (0, 0, 0), "BACK")
+key(barms["L"], "rotation_euler", 400, (R(70), 0, R(-30)))
+key(barms["L"], "rotation_euler", 436, (R(70), 0, R(-30)))
+for e in beyes:
+    for f in (420, 423):
+        key(e, "scale", f, (0.075, 0.02, 0.1 if f == 420 else 0.012))
+    key(e, "scale", 426, (0.075, 0.02, 0.1))
+
+t4 = empty("t4", (-1.0, 0.4, 2.1))
+cam4 = camera("cam4", 42, head, 0.8)
+aim(cam4, t4)
+key(cam4, "location", 121, (-0.3, -3.9, 2.3))
+key(cam4, "location", 180, (-0.45, -3.5, 2.25))
+cam5 = camera("cam5", 38, bhead, 0.8)
+aim(cam5, t2)
+key(cam5, "location", 181, (1.6, -4.6, 1.7))
+key(cam5, "location", 228, (1.4, -4.0, 1.8))
+cam6 = camera("cam6", 50, head, 0.7)
+aim(cam6, t3)
+key(cam6, "location", 229, (-1.6, -3.4, 2.0))
+key(cam6, "location", 276, (-1.4, -3.0, 2.1))
+cam7 = camera("cam7", 45, head, 0.7)
+aim(cam7, t4)
+key(cam7, "location", 277, (-0.2, -3.3, 2.0))
+key(cam7, "location", 336, (-0.35, -2.9, 2.05))
+t8 = empty("t8", (0.05, 0.4, 1.9))
+cam8 = camera("cam8", 32, t8, 1.4)
+aim(cam8, t8)
+key(cam8, "location", 337, (0.0, -6.4, 2.4))
+key(cam8, "location", 384, (0.05, -5.6, 2.3))
+cam9 = camera("cam9", 40, bhead, 0.7)
+aim(cam9, t2)
+key(cam9, "location", 385, (0.3, -4.2, 2.1))
+key(cam9, "location", 444, (0.55, -3.8, 2.05))
+for f, c in ((121, cam4), (181, cam5), (229, cam6), (277, cam7), (337, cam8), (385, cam9)):
+    m = S.timeline_markers.new(c.name, frame=f)
+    m.camera = c
 
 # ---------------------------------------------------------------- render settings
 r = S.render

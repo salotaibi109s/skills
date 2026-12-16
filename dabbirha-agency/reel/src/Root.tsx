@@ -1,3 +1,4 @@
+import { ToonWeek, TOONWEEK_FRAMES } from "./scratch/ToonWeek";
 import { Toon3DBlender } from "./scratch/Toon3DBlender";
 import { Toon3DTest } from "./scratch/Toon3DTest";
 import { Composition, Folder, Still } from "remotion";
@@ -425,6 +426,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="JoannaEp4" component={JoannaEp4} durationInFrames={2160} fps={30} width={1080} height={1920} />
           <Composition id="Toon3DTest" component={Toon3DTest} durationInFrames={150} fps={30} width={1080} height={1920} />
           <Composition id="Toon3DBlender" component={Toon3DBlender} durationInFrames={120} fps={24} width={1080} height={1920} />
+          <Composition id="ToonWeek" component={ToonWeek} durationInFrames={TOONWEEK_FRAMES} fps={30} width={1080} height={1920} />
     </>
   );
 };
