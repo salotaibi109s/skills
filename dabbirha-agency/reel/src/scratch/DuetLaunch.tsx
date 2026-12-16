@@ -526,7 +526,7 @@ const SCENES: Record<string, React.FC<SP>> = {
         </div>
         <div style={{ position: "absolute", top: 720, left: 70, right: 70, display: "flex", justifyContent: "center", gap: 30, direction: "rtl" }}>
           {dev.map(([cue, ic, lb]) => {
-            const p = pop(f, at("S7", cue) - 4, 30, 200, 13);
+            const p = pop(f, start("S7") + 30 + dev.findIndex((x) => x[0] === cue) * 6, 30, 200, 13);
             return (
               <div key={cue} style={{ scale: String(p), opacity: Math.min(1, p * 1.4) }}>
                 <Paper style={{ width: 280, height: 280, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20 }}>
@@ -653,12 +653,6 @@ export const DuetLaunch: React.FC = () => {
         <Sfx key={w} name="pop" at={at("S4", w) - 4} gain={0.5} />
       ))}
       <Sfx name="level" at={at("S4", "خمستعشر") - 6} gain={0.6} />
-      {["موعد", "العرض", "نموذج"].map((w) => (
-        <React.Fragment key={w}>
-          <Sfx name="swish" at={at("S5", w) - 6} gain={0.6} />
-          <Sfx name="check" at={at("S5", w) + 28} gain={0.45} />
-        </React.Fragment>
-      ))}
       <Sfx name="pop" at={at("S6", "الدفع") - 6} gain={0.5} />
       <Sfx name="enter" at={at("S6", "الدفع") + 20} gain={0.5} />
       <Sfx name="pop" at={at("S6", "الحذف") - 6} gain={0.5} />
@@ -666,7 +660,6 @@ export const DuetLaunch: React.FC = () => {
       {["برو", "ماكس", "الترا", "تيم"].map((w) => (
         <Sfx key={w} name="tick" at={at("S7", w) - 4} gain={0.6} />
       ))}
-      <Sfx name="thud" at={start("S8") + 4} gain={0.6} />
       <Sfx name="impact" at={at("S9", "وتابع") - 4} gain={0.6} />
     </AbsoluteFill>
   );
