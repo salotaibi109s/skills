@@ -135,6 +135,7 @@ def key(obj, path, frame, value, interp="BEZIER"):
 SKIN = mat("skin", "#e0aa84", 0.55)
 SKIN_D = mat("skin_d", "#c78a63", 0.6)
 HAIR = mat("hair", "#24170f", 0.6, coat=0.2)
+HAIR_FADE = mat("hair_fade", "#4a3628", 0.8)
 HOODIE = mat("hoodie", "#2f6f73", 0.8)          # teal-green hoodie
 HOODIE_D = mat("hoodie_d", "#22575a", 0.85)
 STRING = mat("string", "#f2efe8", 0.6)
@@ -291,13 +292,14 @@ head = empty("guy_head", (0, 0, 1.62), body)
 sphere("head", (0, 0, 0.5), (0.56, 0.53, 0.58), SKIN, head, seg=48)
 for s in (-1, 1):
     sphere(f"ear{s}", (s * 0.56, 0.02, 0.48), (0.07, 0.11, 0.14), SKIN, head)
-# hair: cap + quiff blobs
-sphere("hair_cap", (0, 0.06, 0.66), (0.6, 0.58, 0.48), HAIR, head, seg=48)
-for i, (x, y, z, r) in enumerate([(-0.2, -0.33, 0.95, 0.2), (0.02, -0.36, 1.0, 0.23), (0.24, -0.3, 0.94, 0.19), (0.1, -0.15, 1.08, 0.22)]):
-    sphere(f"quiff{i}", (x, y, z), r, HAIR, head)
+# hair: young modern cut, smooth swept fringe + short faded sides (no beard)
+sphere("hair_cap", (0, 0.08, 0.68), (0.59, 0.57, 0.45), HAIR, head, seg=48)
+fr = sphere("fringe", (0.06, -0.3, 0.9), (0.5, 0.26, 0.17), HAIR, head, seg=48)
+fr.rotation_euler = (math.radians(-18), 0, math.radians(-8))
+tip = sphere("fringe_tip", (0.3, -0.42, 0.86), (0.2, 0.12, 0.1), HAIR, head)
+tip.rotation_euler = (0, math.radians(20), 0)
 for s in (-1, 1):
-    sphere(f"side{s}", (s * 0.5, 0.05, 0.62), (0.1, 0.3, 0.2), HAIR, head)
-# short beard shadow on the jaw
+    sphere(f"side{s}", (s * 0.53, 0.06, 0.6), (0.06, 0.32, 0.16), HAIR_FADE, head)
 
 eyes = []
 for s in (-1, 1):
@@ -308,7 +310,7 @@ for s in (-1, 1):
     br = rbox(f"brow{s}", (s * 0.2, -0.5, 0.78), (0.2, 0.05, 0.05), BROW, 0.02, parent=head)
     br.rotation_euler = (0, s * math.radians(-8), 0)
     eyes.append((eg, ir, br))
-sphere("nose", (0, -0.57, 0.42), (0.07, 0.07, 0.08), SKIN_D, head)
+sphere("nose", (0, -0.56, 0.43), (0.055, 0.055, 0.065), SKIN_D, head)
 mouth = sphere("mouth", (0, -0.5, 0.26), (0.1, 0.025, 0.03), MOUTH, head)
 
 # sunglasses (start on the face)
