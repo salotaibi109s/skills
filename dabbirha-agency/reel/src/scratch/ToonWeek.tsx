@@ -23,14 +23,14 @@ const Shot: React.FC<{ line: Line; len: number }> = ({ line, len }) => {
   const f = useCurrentFrame();
   const [a, b] = CLIPS[line.clip];
   const clipSec = (b - a) / BFPS;
-  const rate = Math.min(1, Math.max(0.55, clipSec / (len / fps)));
+  const rate = Math.min(1, Math.max(0.4, clipSec / (len / fps)));
   // whip-in: slide + horizontal blur for the first 5 frames, slow push for the rest
   const w = interpolate(f, [0, 5], [1, 0], clamp);
   const dir = line.who === "me" ? -1 : 1;
   const push = interpolate(f, [0, len], [1.02, 1.09], clamp);
   return (
     <AbsoluteFill style={{ transform: `translateX(${dir * w * 260}px) scale(${push})`, filter: `blur(${w * 14}px)` }}>
-      <OffthreadVideo muted src={staticFile("toon3d/all.mp4")} startFrom={Math.round(((a - 1) / BFPS) * fps)} playbackRate={rate} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <OffthreadVideo muted src={staticFile(`toon3d/${line.clip}.mp4`)} playbackRate={rate} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </AbsoluteFill>
   );
 };

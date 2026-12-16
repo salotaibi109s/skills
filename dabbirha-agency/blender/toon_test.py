@@ -25,7 +25,8 @@ END = int(args[args.index('--end') + 1]) if '--end' in args else 444
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 S.render.fps = FPS
-S.frame_start, S.frame_end = 1, END
+START = int(args[args.index('--start') + 1]) if '--start' in args else 1
+S.frame_start, S.frame_end = START, END
 PREFS = bpy.context.preferences.edit
 
 # ---------------------------------------------------------------- helpers
@@ -620,6 +621,18 @@ key(cam9, "location", 444, (0.55, -3.8, 2.05))
 for f, c in ((121, cam4), (181, cam5), (229, cam6), (277, cam7), (337, cam8), (385, cam9)):
     m = S.timeline_markers.new(c.name, frame=f)
     m.camera = c
+
+# Each shot is cut separately in the edit: never interpolate across a shot boundary.
+BOUNDS = [35, 81, 121, 181, 229, 277, 337, 385]
+for act in bpy.data.actions:
+    for layer in act.layers:
+        for strip in layer.strips:
+            for cb in strip.channelbags:
+                for fc in cb.fcurves:
+                    kps = sorted(fc.keyframe_points, key=lambda k: k.co.x)
+                    for k, nxt in zip(kps, kps[1:]):
+                        if any(k.co.x < b <= nxt.co.x for b in BOUNDS):
+                            k.interpolation = "CONSTANT"
 
 # ---------------------------------------------------------------- render settings
 r = S.render
