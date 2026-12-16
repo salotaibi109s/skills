@@ -1,3 +1,4 @@
+import { Toon3DTest } from "./scratch/Toon3DTest";
 import { Composition, Folder, Still } from "remotion";
 import { DabberhaReel } from "./DabberhaReel";
 import { getScene } from "./lib/timeline";
@@ -421,6 +422,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="JoannaEp2" component={JoannaEp2} durationInFrames={1800} fps={30} width={1080} height={1920} />
       <Composition id="JoannaEp3" component={JoannaEp3} durationInFrames={1800} fps={30} width={1080} height={1920} />
       <Composition id="JoannaEp4" component={JoannaEp4} durationInFrames={2160} fps={30} width={1080} height={1920} />
+          <Composition id="Toon3DTest" component={Toon3DTest} durationInFrames={150} fps={30} width={1080} height={1920} />
     </>
   );
 };
