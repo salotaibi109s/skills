@@ -14,7 +14,9 @@ canvas{display:block}
 // One page drawn in pencil and flat colour; the camera moves over it with canvas gestures. ?from=&to= renders a stretch; ?clean=1 hides the stylus.
 const W = 1080, H = 1920, FPS = 24;
 const T = { H: 0, S1: 4, S2: 13, S3: 26, S4: 36, S5: 42, END: 45.5 };
-const FULL = T.END;
+const DT = [0, 4, 13, 26, 36, 42, 45.5], VT = [0, 5.6, 13.23, 27.58, 36.24, 40.19, 44.36];
+const FULL = VT[VT.length - 1];
+function warp(t) { let i = 0; while (i < DT.length - 2 && t >= DT[i + 1]) i++; return VT[i] + (t - DT[i]) * (VT[i + 1] - VT[i]) / (DT[i + 1] - DT[i]); }
 const QS = new URLSearchParams(location.search);
 const FROM = +(QS.get('from') ?? 0), TO = +(QS.get('to') ?? FULL), CLEAN = QS.get('clean') === '1';
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');

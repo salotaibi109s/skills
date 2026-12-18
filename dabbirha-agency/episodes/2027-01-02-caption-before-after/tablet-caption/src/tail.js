@@ -33,6 +33,12 @@ async function boot() {
   buildGrain();
   CACHE = mkTarget(); WORK = mkTarget(); TG = CACHE;
   buildPage();
+  // design time → voice time
+  for (const e of EL) { const t1 = warp(e.t0 + e.d); e.t0 = warp(e.t0); e.d = Math.max(t1 - e.t0, 1 / FPS); }
+  for (const k of CAM) k.t = warp(k.t);
+  for (const s of SFX) { const t1 = warp(s.t + s.d); s.t = warp(s.t); s.d = t1 - s.t; }
+  for (const d of DYN) { d.t0 = warp(d.t0); d.t1 = warp(Math.min(d.t1, T.END)) + 1; }
+  CUE.logoT = warp(CUE.logoT);
   EL.sort((a, b) => a.t0 + a.d - (b.t0 + b.d));
   NIBS = EL.filter(e => e.nib);
   const ev = [];

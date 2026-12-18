@@ -1,2 +1,4 @@
 stills/
 out/
+out-render.log
+voice/*.wav

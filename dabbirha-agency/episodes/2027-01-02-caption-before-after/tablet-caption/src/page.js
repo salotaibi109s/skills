@@ -153,12 +153,12 @@ function buildPage() {
     { t: 36.5, x: 540, y: 1010, z: 0.97, r: 0.0, k: 'g' },
     { t: 41.6, x: 540, y: 1010, z: 1.0, r: 0.0, k: 'd' },
     { t: 42.4, x: 540, y: 1870, z: 1.9, r: -0.5, k: 'g' },
-    { t: FULL, x: 540, y: 1880, z: 2.0, r: -0.3, k: 'd' }];
+    { t: T.END, x: 540, y: 1880, z: 2.0, r: -0.3, k: 'd' }];
   CAM.forEach((b, i) => { if (i && (b.k === 'g' || b.k === 'p') && b.t > CAM[i - 1].t) SFX.push({ t: CAM[i - 1].t, type: b.k === 'p' ? 'punch' : 'gesture', d: b.t - CAM[i - 1].t, pan: 0 }); });
   SFX.push({ t: T.S3 + 0.5, type: 'hush', d: 0.3, pan: 0 }, { t: CUE.logoT, type: 'done', d: 0, pan: 0 });
 
   // brand mark, set down beside the title like a sticker
-  DYN.push({ t0: CUE.logoT, t1: FULL + 1, draw(t, c) {
+  DYN.push({ t0: CUE.logoT, t1: T.END + 1, draw(t, c) {
     if (!LOGO) return; const u = eo((t - CUE.logoT) / 0.35), [X, Y] = toScreen(c, 540, 1995);
     const w = 260 * c.z * (0.9 + 0.1 * u), h = w * LOGO.height / LOGO.width;
     ctx.save(); ctx.globalAlpha = u; ctx.translate(X, Y); ctx.rotate(c.r - 0.03); ctx.drawImage(LOGO, -w / 2, -h / 2, w, h);
