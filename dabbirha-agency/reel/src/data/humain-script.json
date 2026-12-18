@@ -1,0 +1,140 @@
+{
+  "audioDir": "humain",
+  "totalFrames": 1950,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.5,
+      "use_speaker_boost": true,
+      "speed": 1.15
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman"
+    }
+  },
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "تريليونين وسبعمية مليار مُعامل… هذا حجم النموذج اللي تشتغل عليه هيوماين.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "هيوماين شركة الذكاء الاصطناعي اللي أطلقها صندوق الاستثمارات العامة، وتبني المنظومة كاملة من الصفر.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "النموذج الجاي سيادي، يعني مبني ومشغّل هنا، والبيانات ما تطلع برا المملكة. وتقول الشركة إنه يوفّر جزء كبير من التكلفة، والأرقام للحين ما تأكدت بشكل مستقل.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 8,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "وقبله، في مؤتمر LEAP، كشفت عن humain-m3: نموذج عربي مبني على نموذج MiniMax، ومدرّب على أكثر من تريليون رمز عربي.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 9,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "على الأرض، تخطط لسبعة مجمعات ضخمة للذكاء الاصطناعي. أولها استلمت أرضه، ومساحته تقارب ثلث مانهاتن.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S5",
+      "nominalSeconds": 10,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "أرامكو دخلت شريك بحصة تسعة وأربعين بالمية، وهيوماين استثمرت ثلاثة مليار دولار في xAI، ووقّعت مذكرة تفاهم مع Pasqal الفرنسية في الحوسبة الكمومية.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S6",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "وتجهّز مركز تدريب في الرياض، يفتح بداية ألفين وسبعة وعشرين، ويستوعب تقريباً ألف وخمسمية متدرب في السنة.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S7",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "السؤال الحين: متى ينزل النموذج؟ تابعنا، وأول ما يُعلن نعلمك.",
+      "minSeconds": 0
+    }
+  ]
+}
