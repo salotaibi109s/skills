@@ -1,0 +1,149 @@
+{
+  "audioDir": "linkedin",
+  "totalFrames": 2700,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.5,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser"
+    }
+  },
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "أي شخص يدخل حسابك في لينكدإن، لازم يفهم وش تقدم خلال ست ثواني. وهذي سبع أوامر لكلود تسوي لك هالشي. احفظ الفيديو.",
+      "minSeconds": 0
+    },
+    {
+      "id": "P1",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الأول: تصرّف كخبير استراتيجيات لينكدإن، وأعد بناء ملفي. يجهز لك عنوان جديد، ونبذة مختصرة، ووصف لكل وظيفة، وأهم المهارات.",
+      "minSeconds": 0
+    },
+    {
+      "id": "P2",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الثاني: اكتب لي عشر عناوين مهنية، كل واحد بزاوية تسويقية وأقل من اثنعش كلمة، واختر أفضل اثنين مع السبب.",
+      "minSeconds": 0
+    },
+    {
+      "id": "P3",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الثالث: اكتب نبذتي على شكل قصة مو سيرة ذاتية: افتتاحية قوية، ثلاث فقرات قصيرة، مثال واقعي، ودعوة للتواصل.",
+      "minSeconds": 0
+    },
+    {
+      "id": "P4",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الرابع: أعد كتابة خبراتي بحيث تبرز النتائج: سطر لكل وظيفة، ثلاث إنجازات، والأدوات اللي استخدمتها.",
+      "minSeconds": 0
+    },
+    {
+      "id": "P5",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الخامس: جهز لي تصور الغلاف والصورة الشخصية: النص، الألوان، الإضاءة، وطريقة القص… وثلاث أخطاء تخلي حسابي يبان قديم.",
+      "minSeconds": 0
+    },
+    {
+      "id": "P6",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "السادس: ساعدني أظهر عند الناس المناسبين بالتعليقات: خمس أساليب، مثالين لكل أسلوب، وروتين يومي ربع ساعة.",
+      "minSeconds": 0
+    },
+    {
+      "id": "P7",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "والسابع: تصرّف كشخص غريب يدخل ملفي أول مرة. قل لي وش فهمت بجملة وحدة، وقيّم الوضوح من عشرة، وأعد كتابة أضعف جزء.",
+      "minSeconds": 0
+    },
+    {
+      "id": "E",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "الأوامر السبعة كاملة في الكابشن. انسخها وجربها على حسابك.",
+      "minSeconds": 0,
+      "tailSeconds": 1.8
+    }
+  ]
+}
