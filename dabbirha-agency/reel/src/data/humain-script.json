@@ -1,6 +1,6 @@
 {
   "audioDir": "humain",
-  "totalFrames": 1950,
+  "totalFrames": 1920,
   "tailSeconds": 0.3,
   "voice": {
     "preferredModels": [
@@ -15,8 +15,8 @@
       "speed": 1.15
     },
     "chosen": {
-      "voice_id": "KfYUTAF49N2CPU3iKuMi",
-      "name": "Abdulrahman"
+      "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+      "name": "Nasser"
     }
   },
   "sfx": [
