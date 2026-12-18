@@ -147,11 +147,11 @@ const Title: React.FC<{ f: number; l: number; t: Tool }> = ({ f, l, t }) => {
   const big = t.n === 1;
   return (
     <div style={{ position: "absolute", top: 230, left: 60, right: 60, height: 360 }}>
-      <div style={{ position: "absolute", right: 0, top: -20, fontFamily: MONO, fontWeight: 700, fontSize: big ? 330 : 280, lineHeight: 1, color: t.acc, scale: String(2.2 - 1.2 * p), opacity: Math.min(1, p * 1.6), filter: p < 0.95 ? `blur(${(1 - p) * 18}px)` : undefined, textShadow: `0 0 70px ${t.acc}88`, direction: "ltr" }}>
+      <div style={{ position: "absolute", right: 0, top: -20, fontFamily: MONO, fontWeight: 700, fontSize: big ? 330 : t.n === 10 ? 220 : 280, lineHeight: 1, color: t.acc, scale: String(2.2 - 1.2 * p), opacity: Math.min(1, p * 1.6), filter: p < 0.95 ? `blur(${(1 - p) * 18}px)` : undefined, textShadow: `0 0 70px ${t.acc}88`, direction: "ltr" }}>
         #{t.n}
       </div>
       <div style={{ position: "absolute", left: 0, top: 60, width: 560, direction: "ltr", opacity: Math.min(1, nm * 1.5), translate: `${(1 - nm) * -80}px 0px` }}>
-        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: t.name.length > 14 ? 58 : 76, color: D.ink, lineHeight: 1.1 }}>{typed(t.name, f, start(t.id) + 5, 1.6)}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: t.name.length > 12 ? 56 : 76, color: D.ink, lineHeight: 1.1 }}>{typed(t.name, f, start(t.id) + 5, 1.6)}</div>
         <div dir="rtl" style={{ display: "inline-block", marginTop: 22, padding: "6px 26px 14px", borderRadius: 40, background: `${t.acc}22`, border: `1.5px solid ${t.acc}`, fontFamily: SANS, fontWeight: 700, fontSize: 38, color: t.acc }}>{t.tag}</div>
       </div>
     </div>
