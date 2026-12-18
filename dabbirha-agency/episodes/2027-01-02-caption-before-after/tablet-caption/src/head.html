@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>قبل وبعد: الكابشن</title>
+<style>
+@font-face{font-family:MH;font-weight:600;src:url(fonts/marhey-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC;font-display:block}
+@font-face{font-family:MH;font-weight:600;src:url(fonts/marhey-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
+@font-face{font-family:MH;font-weight:500;src:url(fonts/marhey-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC;font-display:block}
+@font-face{font-family:MH;font-weight:500;src:url(fonts/marhey-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F;font-display:block}
+html,body{margin:0;background:#f3eadb;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// «قبل وبعد: الكابشن» · Tablet Sketch Explainer (Lemo-Opuscar ipad-sketch engine, adapted to a 1080×1920 vertical page and Arabic lettering).
+// One page drawn in pencil and flat colour; the camera moves over it with canvas gestures. ?from=&to= renders a stretch; ?clean=1 hides the stylus.
+const W = 1080, H = 1920, FPS = 24;
+const T = { H: 0, S1: 4, S2: 13, S3: 26, S4: 36, S5: 42, END: 45.5 };
+const FULL = T.END;
+const QS = new URLSearchParams(location.search);
+const FROM = +(QS.get('from') ?? 0), TO = +(QS.get('to') ?? FULL), CLEAN = QS.get('clean') === '1';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+// ---------- canvas domain (world units) and buffer resolution ----------
+const X0 = -60, Y0 = -60, DW = 1200, DH = 2100, S = 1.7;
+const BW = Math.round(DW * S), BH = Math.round(DH * S);
+const PX = x => (x - X0) * S, PY = y => (y - Y0) * S;
+
+// ---------- palette ----------
+const C = { paper: '#f3eadb', graphite: '#43362e', light: '#a8998a', coral: '#dc6a4c', mustard: '#f1c04f', dull: '#b9c2c6', blush: '#f2c9b4' };
