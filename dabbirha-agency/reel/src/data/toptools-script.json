@@ -1,0 +1,188 @@
+{
+  "audioDir": "toptools",
+  "totalFrames": 2040,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.5,
+      "use_speaker_boost": true,
+      "speed": 1.15
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman"
+    }
+  },
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "calm"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H",
+      "nominalSeconds": 3.2,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "تبغى تعرف وش الأدوات اللي تستاهل فعلاً؟ هذي اللي جربتها هالسنة… ووحدة لا تقرب منها.",
+      "minSeconds": 0
+    },
+    {
+      "id": "I",
+      "nominalSeconds": 2.2,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "من العاشرة للأولى… احفظ الفيديو عشان ترجع للقائمة.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T10",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "قيم ترانسليتر. تعرّب الكلام اللي يطلع على شاشة اللعبة، ومجانية.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T9",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "الدبلجة التلقائية في يوتيوب. تدبلج فيديوك لكذا لغة، والعربي مدعوم.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T8",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "ويندسور. يجمع لك أرقام كل حساباتك في مكان واحد.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T7",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "ميتريكول. تجدول فيه النشر لكل المنصات مرة وحدة.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T6",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "في دي آي كيو. يطلع لك أفكار ومواضيع وكلمات بحث ليوتيوب.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T5",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "كانفا. الأغلفة والتصاميم في دقايق.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T4",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "توب فيو. صورة منتج عادية تصير فيديو إعلاني.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T3",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "هيقز فيلد. صور وفيديوهات مولدة بجودة عالية.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T2",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "وكيل كلود السحابي. يكمل شغلك وأنت مقفل جوالك.",
+      "minSeconds": 0
+    },
+    {
+      "id": "T1",
+      "nominalSeconds": 5,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "والأولى: كلود. هذا الأساس: السكربت والأوامر والخطة، كلها تطلع من هنا.",
+      "minSeconds": 0
+    },
+    {
+      "id": "X",
+      "nominalSeconds": 7,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "واللي لا تقرب منها؟ بلندر مع الذكاء الاصطناعي. البرنامج نفسه قوي ومجاني، بس من تجربتي ياخذ وقت طويل ويستهلك توكن كثير… ولمحتوى سريع ما يستاهل.",
+      "minSeconds": 0
+    },
+    {
+      "id": "O",
+      "nominalSeconds": 4,
+      "leadSeconds": 0.1,
+      "transitionFrames": 0,
+      "tts": "وأنت، وش الأداة اللي ما تستغني عنها؟ اكتبها لي.",
+      "minSeconds": 0
+    }
+  ]
+}

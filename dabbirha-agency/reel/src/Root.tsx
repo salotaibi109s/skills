@@ -87,6 +87,7 @@ import { YtSubs, YtSubsThumb, ytSubsTimeline } from "./scratch/YtSubs";
 import { Yt5Settings, Yt5SettingsThumb, yt5Timeline } from "./scratch/Yt5Settings";
 import { YtStory, YtStoryThumb, ytStoryTimeline } from "./scratch/YtStory";
 import { ClaudeGuide, ClaudeGuideThumb, claudeGuideTimeline } from "./scratch/ClaudeGuide";
+import { TopTools, TopToolsThumb, topToolsTimeline } from "./scratch/TopTools";
 import { ClaudeGuide2, ClaudeGuide2Thumb, claudeGuide2Timeline } from "./scratch/ClaudeGuide2";
 import { Plugins5, Plugins5Thumb, plugins5Timeline } from "./scratch/Plugins5";
 import { ViralWhy, ViralWhyThumb, viralWhyTimeline } from "./scratch/ViralWhy";
@@ -394,6 +395,8 @@ export const RemotionRoot: React.FC = () => {
       <Still id="YtStoryThumb" component={YtStoryThumb} width={1080} height={1920} />
       <Composition id="ClaudeGuide" component={ClaudeGuide} durationInFrames={claudeGuideTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="ClaudeGuideThumb" component={ClaudeGuideThumb} width={1080} height={1920} />
+      <Composition id="TopTools" component={TopTools} durationInFrames={topToolsTimeline.durationInFrames} fps={30} width={1080} height={1920} />
+      <Still id="TopToolsThumb" component={TopToolsThumb} width={1080} height={1920} />
       <Composition id="ClaudeGuide2" component={ClaudeGuide2} durationInFrames={claudeGuide2Timeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="ClaudeGuide2Thumb" component={ClaudeGuide2Thumb} width={1080} height={1920} />
       <Composition id="Plugins5" component={Plugins5} durationInFrames={plugins5Timeline.durationInFrames} fps={30} width={1080} height={1920} />
