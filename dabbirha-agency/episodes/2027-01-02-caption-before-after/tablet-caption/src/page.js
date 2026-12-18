@@ -55,112 +55,114 @@ function tagFlow(tags, xr, xl, y, size, gap, lh) {
 }
 
 // ---------- the page ----------
+// One slate: each section is written in the middle of the page, and erased before the next one starts,
+// so the viewer only ever has one thing to read.
 const CUE = {}; let CAM = [], DYN = [], SFX = [];
 function buildPage() {
   R = mulberry(20270102);
-  const CX = 540;
-  // ================= H hook (0–4): «نفس الفيديو، ونفس الموضوع… وش الفرق؟» =================
-  AR('نفس الفيديو، ونفس الموضوع…', 860, 190, 54, { wt: 500 }, 0.25, 1.35);
-  const q = AR('وش الفرق؟', 760, 320, 104, {}, 1.85, 0.9);
-  circleStroke(760 - q.w / 2, 290, q.w * 0.62, { layer: 'coral', w: 4, ry: 82, turn: 1.12, a0: -0.4 }, 2.85, 0.55);
-  CUE.hook = [760 - q.w / 2, 285];
+  const SLATE = [[90, 330], [990, 330], [990, 1560], [90, 1560]];
+  const wipe = t0 => ERASE(SLATE, t0, 0.5);
 
-  // ================= S1 before (4–13): the dull caption =================
-  const cx0 = 300, cx1 = 960, cy0 = 470, cy1 = 1060;
+  // ================= H hook (0–4) =================
+  AR('نفس الفيديو، ونفس الموضوع…', 540, 800, 52, { wt: 500, align: 'center', maxW: 680 }, 0.2, 1.35);
+  const q = AR('وش الفرق؟', 540, 970, 112, { align: 'center' }, 1.75, 0.9);
+  circleStroke(540, 935, q.w * 0.58, { layer: 'coral', w: 4, ry: 88, turn: 1.12, a0: -0.4 }, 2.75, 0.55);
+
+  // ================= S1 before (4–13) =================
+  const cx0 = 320, cx1 = 900, cy0 = 520, cy1 = 1150;
+  wipe(T.S1);
+  const t1 = T.S1 + 0.55;
+  AR('قبل', cx1, 485, 52, {}, t1, 0.35);
   const card = rrect(cx0, cy0, cx1, cy1, 34);
-  AR('قبل', cx1, 440, 50, { layer: 'graph' }, T.S1 + 0.1, 0.35);
-  PEN(card.concat([card[0], card[1]]), { w: 3.0, ta: 0.04, tb: 0.04, wob: 0.6 }, T.S1 + 0.5, 1.0);
-  PEN(wobblyLine(cx0 + 40, cy0 + 92, cx1 - 40), { layer: 'light', w: 1.6, p: 0.6 }, T.S1 + 1.55, 0.25);
-  // a little play triangle + bars, the post's header
-  circleStroke(cx1 - 70, cy0 + 48, 22, { w: 2.2 }, T.S1 + 1.85, 0.25);
-  PEN([[cx1 - 64, cy0 + 37], [cx1 - 82, cy0 + 48], [cx1 - 64, cy0 + 59], [cx1 - 64, cy0 + 37]], { w: 2.0, smooth: false }, T.S1 + 2.1, 0.15);
-  PEN(wobblyLine(cx1 - 260, cy0 + 48, cx1 - 115), { layer: 'light', w: 5, p: 0.7 }, T.S1 + 2.25, 0.2);
-  BLOB(rrect(cx0 + 6, cy0 + 6, cx1 - 6, cy1 - 6, 30), C.dull, { dx: 8, dy: 6, a: 0.55, ang: -0.35, sp: 13, stop: 0.86 }, T.S1 + 2.5, 1.3);
-  const capB = AR('فيديو عن أدوات الذكاء الاصطناعي', cx1 - 44, cy0 + 190, 46, { maxW: 560 }, T.S1 + 3.0, 1.2);
+  PEN(card.concat([card[0], card[1]]), { w: 3.0, ta: 0.04, tb: 0.04, wob: 0.6 }, t1 + 0.4, 0.9);
+  circleStroke(cx1 - 62, cy0 + 48, 22, { w: 2.2 }, t1 + 1.35, 0.25);
+  PEN([[cx1 - 56, cy0 + 37], [cx1 - 74, cy0 + 48], [cx1 - 56, cy0 + 59], [cx1 - 56, cy0 + 37]], { w: 2.0, smooth: false }, t1 + 1.6, 0.15);
+  PEN(wobblyLine(cx1 - 240, cy0 + 48, cx1 - 105), { layer: 'light', w: 5, p: 0.7 }, t1 + 1.75, 0.2);
+  PEN(wobblyLine(cx0 + 36, cy0 + 92, cx1 - 36), { layer: 'light', w: 1.6, p: 0.6 }, t1 + 1.95, 0.22);
+  BLOB(rrect(cx0 + 6, cy0 + 6, cx1 - 6, cy1 - 6, 30), C.dull, { dx: 8, dy: 6, a: 0.55, ang: -0.35, sp: 13, stop: 0.86 }, t1 + 2.2, 1.2);
+  AR('فيديو عن أدوات الذكاء الاصطناعي', cx1 - 40, cy0 + 185, 42, { maxW: 500 }, t1 + 2.6, 1.1);
   const tagsB = ['#ذكاء_اصطناعي', '#fyp', '#viral', '#explore', '#foryou', '#tiktok', '#ترند', '#اكسبلور'];
-  const flowB = tagFlow(tagsB, cx1 - 44, cx0 + 40, cy0 + 300, 38, 26, 72);
-  flowB.forEach((f, i) => AR(f.s, f.xr, f.y, 38, { wt: 500, layer: 'light', k: 1 }, T.S1 + 4.3 + i * 0.22, 0.2));
-  // strike the generic tags, keep only the one that names the topic
-  flowB.slice(1).forEach((f, i) => PEN(wobblyLine(f.xr + 4, f.y - 13, f.xr - f.w - 4, 2), { layer: 'coral', w: 3.6, ta: 0.05, tb: 0.05 }, T.S1 + 6.6 + i * 0.22, 0.17));
+  const flowB = tagFlow(tagsB, cx1 - 40, cx0 + 36, cy0 + 285, 36, 22, 66);
+  flowB.forEach((f, i) => AR(f.s, f.xr, f.y, 36, { wt: 500, layer: 'light', k: 1 }, t1 + 3.8 + i * 0.2, 0.18));
+  flowB.slice(1).forEach((f, i) => PEN(wobblyLine(f.xr + 4, f.y - 12, f.xr - f.w - 4, 2), { layer: 'coral', w: 3.4, ta: 0.05, tb: 0.05 }, t1 + 5.8 + i * 0.2, 0.16));
   const keep = flowB[0];
-  PEN(wobblyLine(keep.xr, keep.y + 12, keep.xr - keep.w, 1.5), { layer: 'coral', w: 3, ta: 0.1, tb: 0.1 }, T.S1 + 8.4, 0.3);
-  AR('٨ هاشتاقات… وتيك توك ما يدري وش موضوعك', cx1 - 40, cy1 - 42, 34, { layer: 'coral', maxW: cx1 - cx0 - 80 }, T.S1 + 8.9, 1.1);
-  CUE.card = [(cx0 + cx1) / 2, (cy0 + cy1) / 2];
+  PEN(wobblyLine(keep.xr, keep.y + 12, keep.xr - keep.w, 1.5), { layer: 'coral', w: 3, ta: 0.1, tb: 0.1 }, t1 + 7.3, 0.3);
+  AR('٨ هاشتاقات… وتيك توك ما يدري وش موضوعك', 540, cy1 + 95, 40, { layer: 'coral', align: 'center', maxW: 760 }, t1 + 7.7, 1.0);
 
   // ================= S2 the prompt (13–26) =================
-  const py0 = 1145, rules = ['أول سطر يوقف التمرير', 'ثاني سطر: وش يستفيد المشاهد', 'سؤال واحد للتعليقات', '٥ هاشتاقات: ٢ عامة و٣ عن الموضوع', 'بلهجة سعودية'];
-  const hdr = AR('الأمر لكلود:', 900, py0, 58, {}, T.S2 + 0.2, 0.7);
-  PEN(wobblyLine(900, py0 + 18, 900 - hdr.w, 1.5), { layer: 'coral', w: 3.2 }, T.S2 + 0.95, 0.3);
-  const rt = [1.6, 3.6, 5.6, 7.6, 9.8];
+  wipe(T.S2);
+  const t2 = T.S2 + 0.55, py0 = 620;
+  const rules = ['أول سطر يوقف التمرير', 'ثاني سطر: وش يستفيد المشاهد', 'سؤال واحد للتعليقات', '٥ هاشتاقات: ٢ عامة و٣ عن الموضوع', 'بلهجة سعودية'];
+  const hdr = AR('الأمر لكلود:', 880, py0, 64, {}, t2, 0.7);
+  PEN(wobblyLine(880, py0 + 20, 880 - hdr.w, 1.5), { layer: 'coral', w: 3.2 }, t2 + 0.75, 0.3);
+  const rt = [1.4, 3.4, 5.4, 7.4, 9.6];
   rules.forEach((r, i) => {
-    const y = py0 + 100 + i * 84;
-    circleStroke(870, y - 16, 27, { layer: 'coral', w: 2.6, turn: 1.1 }, T.S2 + rt[i], 0.3);
-    AR('١٢٣٤٥'[i], 870, y - 2, 36, { layer: 'coral', align: 'center' }, T.S2 + rt[i] + 0.2, 0.2);
-    AR(r, 820, y, 42, { maxW: 620 }, T.S2 + rt[i] + 0.4, 1.05);
+    const y = py0 + 125 + i * 100;
+    circleStroke(850, y - 16, 29, { layer: 'coral', w: 2.6, turn: 1.1 }, T.S2 + rt[i], 0.3);
+    AR('١٢٣٤٥'[i], 850, y - 2, 38, { layer: 'coral', align: 'center' }, T.S2 + rt[i] + 0.2, 0.2);
+    AR(r, 800, y, 44, { maxW: 620 }, T.S2 + rt[i] + 0.4, 1.05);
   });
-  CUE.prompt = [540, py0 + 250];
 
-  // ================= S3 after (26–36): erase, re-register mustard, write the new caption =================
-  const t3 = T.S3 + 0.6;
-  AR('بعد', cx1 - 135, 440, 50, { layer: 'coral' }, t3 - 0.45, 0.35);
-  PEN(wobblyLine(cx1 + 4, 426, cx1 - 92, 2), { layer: 'coral', w: 3.4 }, t3 - 0.6, 0.15);
-  ERASE(rrect(cx0 + 14, cy0 + 120, cx1 - 14, cy1 - 14, 24), t3, 0.7);
-  BLOB(rrect(cx0 + 6, cy0 + 6, cx1 - 6, cy1 - 6, 30), C.mustard, { dx: 8, dy: 6, a: 0.85, ang: -0.35, sp: 15, replace: true }, t3 + 0.75, 0.9);
-  const a1 = AR('١٠ أدوات تستاهل… ووحدة لا تقرب منها', cx1 - 44, cy0 + 190, 44, { maxW: 560 }, t3 + 1.7, 1.2);
-  const a2 = AR('احفظ القائمة وارجع لها', cx1 - 44, cy0 + 275, 40, { wt: 500 }, t3 + 3.0, 0.8);
-  const a2b = AR('وأنت تختار أداتك الجاية', cx1 - 44, cy0 + 335, 40, { wt: 500 }, t3 + 3.8, 0.8);
-  const a3 = AR('وش الأداة اللي ما تستغني عنها؟', cx1 - 44, cy0 + 425, 42, { maxW: 560 }, t3 + 4.7, 1.0);
+  // ================= S3 after (26–36) =================
+  wipe(T.S3 + 0.1);
+  const t3 = T.S3 + 0.7;
+  AR('بعد', cx1, 485, 52, { layer: 'coral' }, t3, 0.35);
+  PEN(card.concat([card[0], card[1]]), { w: 3.0, ta: 0.04, tb: 0.04, wob: 0.6 }, t3 + 0.3, 0.6);
+  BLOB(rrect(cx0 + 6, cy0 + 6, cx1 - 6, cy1 - 6, 30), C.mustard, { dx: 8, dy: 6, a: 0.85, ang: -0.35, sp: 15 }, t3 + 0.9, 0.8);
+  const a1 = AR('١٠ أدوات تستاهل… ووحدة لا تقرب منها', cx1 - 36, cy0 + 120, 40, { maxW: 510 }, t3 + 1.8, 1.1);
+  AR('احفظ القائمة وارجع لها', cx1 - 36, cy0 + 230, 38, { wt: 500 }, t3 + 3.0, 0.7);
+  AR('وأنت تختار أداتك الجاية', cx1 - 36, cy0 + 285, 38, { wt: 500 }, t3 + 3.7, 0.7);
+  AR('وش الأداة اللي ما تستغني عنها؟', cx1 - 36, cy0 + 395, 40, { maxW: 510 }, t3 + 4.5, 1.0);
   const tagsA = ['#ذكاء_اصطناعي', '#تقنية', '#أدوات_الذكاء_الاصطناعي', '#صناعة_محتوى', '#كلود'];
-  tagFlow(tagsA, cx1 - 44, cx0 + 24, cy0 + 500, 27, 14, 46).forEach((f, i) => AR(f.s, f.xr, f.y, 27, { wt: 500, layer: 'light', k: 1 }, t3 + 5.8 + i * 0.2, 0.2));
-  // notes in the margin, with leaders
-  const notes = [['فضول', a1, cy0 + 175], ['حفظ', a2, cy0 + 290], ['نقاش', a3, cy0 + 410]];
-  notes.forEach(([s, el, y], i) => {
-    const t = t3 + 7.0 + i * 0.6;
-    AR(s, 250, y + 14, 44, { layer: 'coral' }, t, 0.35);
-    arrow([[258, y], [282, y - 6], [cx0 + 30, y + 2]], { layer: 'coral', w: 3.4, head: 14 }, t + 0.36, 0.22);
+  tagFlow(tagsA, cx1 - 36, cx0 + 24, cy0 + 500, 28, 14, 50).forEach((f, i) => AR(f.s, f.xr, f.y, 28, { wt: 500, layer: 'light', k: 1 }, t3 + 5.6 + i * 0.18, 0.18));
+  [['فضول', cy0 + 105], ['حفظ', cy0 + 245], ['نقاش', cy0 + 380]].forEach(([s, y], i) => {
+    const t = t3 + 6.8 + i * 0.55;
+    AR(s, 290, y + 14, 44, { layer: 'coral' }, t, 0.3);
+    arrow([[296, y], [310, y - 4], [cx0 + 26, y + 2]], { layer: 'coral', w: 3.2, head: 12 }, t + 0.32, 0.2);
   });
 
-  // ================= S4 (36–42): the whole page + «صوّرها» =================
-  const camY = 1690;
-  const body = rrect(640, camY - 52, 840, camY + 70, 18);
-  PEN(body.concat([body[0]]), { w: 3 }, T.S4 + 0.9, 0.55);
-  PEN([[700, camY - 52], [712, camY - 78], [768, camY - 78], [780, camY - 52]], { w: 2.6, smooth: false }, T.S4 + 1.45, 0.2);
-  circleStroke(740, camY + 8, 40, { w: 2.8 }, T.S4 + 1.65, 0.3);
-  circleStroke(740, camY + 8, 18, { w: 2, layer: 'light' }, T.S4 + 1.95, 0.15);
-  BLOB(ell(740, camY + 8, 40, 40, 0, 0, TAU, 30), C.blush, { dx: 5, dy: 4, a: 0.8, sp: 8 }, T.S4 + 2.1, 0.3);
-  AR('صوّرها', 600, camY + 10, 64, {}, T.S4 + 2.5, 0.6);
-  AR('وجرّبه على فيديوك الجاي', 600, camY + 82, 38, { wt: 500, layer: 'graph' }, T.S4 + 3.1, 0.8);
+  // ================= S4 (36–42): «صوّرها» =================
+  wipe(T.S4);
+  const t4 = T.S4 + 0.55, camY = 760;
+  const body = rrect(390, camY - 80, 690, camY + 105, 26);
+  PEN(body.concat([body[0]]), { w: 3.2 }, t4, 0.55);
+  PEN([[475, camY - 80], [492, camY - 118], [588, camY - 118], [605, camY - 80]], { w: 2.8, smooth: false }, t4 + 0.55, 0.2);
+  circleStroke(540, camY + 12, 62, { w: 3 }, t4 + 0.75, 0.3);
+  circleStroke(540, camY + 12, 28, { w: 2, layer: 'light' }, t4 + 1.05, 0.15);
+  BLOB(ell(540, camY + 12, 62, 62, 0, 0, TAU, 30), C.blush, { dx: 6, dy: 5, a: 0.8, sp: 9 }, t4 + 1.2, 0.3);
+  AR('صوّرها', 540, 1050, 96, { align: 'center' }, t4 + 1.6, 0.6);
+  AR('وجرّبه على فيديوك الجاي', 540, 1150, 46, { wt: 500, align: 'center' }, t4 + 2.3, 0.8);
 
-  // ================= S5 (42–45.5): the title, written last =================
-  const ty = 1895;
-  BLOB([[300, ty - 90], [800, ty - 96], [806, ty + 22], [296, ty + 26]], C.mustard, { dx: 10, dy: 8, a: 0.9, sp: 12, ang: -0.2 }, T.S5 + 0.35, 0.55);
-  AR('أمر واحد', 540, ty, 120, { align: 'center' }, T.S5 + 0.95, 0.75);
-  CUE.title = [540, ty - 40];
-  CUE.logoT = T.S5 + 1.8;
+  // ================= S5 (42–45.5): the title =================
+  wipe(T.S5);
+  const t5 = T.S5 + 0.5, ty = 900;
+  BLOB([[270, ty - 100], [810, ty - 106], [816, ty + 26], [266, ty + 30]], C.mustard, { dx: 10, dy: 8, a: 0.9, sp: 12, ang: -0.2 }, t5, 0.5);
+  AR('أمر واحد', 540, ty, 128, { align: 'center' }, t5 + 0.5, 0.7);
+  CUE.logoT = t5 + 1.3;
 
-  // ================= camera: world 1080×1920 = whole page at z 1 =================
+  // ================= camera: the slate stays near the middle; small gestures between sections =================
+  const M = { x: 540, y: 880 };
   CAM = [
-    { t: 0, x: 600, y: 255, z: 1.5, r: -0.6, k: 'd' },
-    { t: 2.75, x: 600, y: 260, z: 1.58, r: -0.4, k: 'd' },
-    { t: 2.95, x: CUE.hook[0], y: CUE.hook[1] + 10, z: 1.95, r: -0.4, k: 'p' },
-    { t: 3.7, x: CUE.hook[0], y: CUE.hook[1] + 10, z: 2.0, r: -0.4, k: 'd' },
-    { t: 4.6, x: 640, y: 720, z: 1.4, r: 0.6, k: 'g' },
-    { t: 12.5, x: 630, y: 740, z: 1.45, r: 0.4, k: 'd' },
-    { t: 13.4, x: 560, y: 1345, z: 1.45, r: -0.5, k: 'g' },
-    { t: 25.4, x: 560, y: 1355, z: 1.5, r: -0.4, k: 'd' },
-    { t: 26.3, x: 560, y: 760, z: 1.22, r: 0.5, k: 'g' },
-    { t: 35.4, x: 565, y: 765, z: 1.26, r: 0.3, k: 'd' },
-    { t: 36.5, x: 540, y: 1010, z: 0.97, r: 0.0, k: 'g' },
-    { t: 41.6, x: 540, y: 1010, z: 1.0, r: 0.0, k: 'd' },
-    { t: 42.4, x: 540, y: 1870, z: 1.9, r: -0.5, k: 'g' },
-    { t: T.END, x: 540, y: 1880, z: 2.0, r: -0.3, k: 'd' }];
+    { t: 0, x: 540, y: 880, z: 1.3, r: -0.6, k: 'd' },
+    { t: 2.7, x: 540, y: 885, z: 1.36, r: -0.4, k: 'd' },
+    { t: 2.9, x: 540, y: 900, z: 1.45, r: -0.4, k: 'p' },
+    { t: 3.7, x: 540, y: 900, z: 1.47, r: -0.4, k: 'd' },
+    { t: 4.5, x: 560, y: 860, z: 1.3, r: 0.5, k: 'g' },
+    { t: 12.5, x: 560, y: 860, z: 1.34, r: 0.3, k: 'd' },
+    { t: 13.4, x: 545, y: 860, z: 1.32, r: -0.5, k: 'g' },
+    { t: 25.4, x: 545, y: 860, z: 1.36, r: -0.3, k: 'd' },
+    { t: 26.4, x: 590, y: 860, z: 1.3, r: 0.5, k: 'g' },
+    { t: 35.4, x: 590, y: 860, z: 1.34, r: 0.3, k: 'd' },
+    { t: 36.4, x: 540, y: 900, z: 1.35, r: 0.0, k: 'g' },
+    { t: 41.6, x: 540, y: 900, z: 1.4, r: 0.0, k: 'd' },
+    { t: 42.4, x: 540, y: 950, z: 1.45, r: -0.4, k: 'g' },
+    { t: T.END, x: 540, y: 955, z: 1.5, r: -0.3, k: 'd' }];
   CAM.forEach((b, i) => { if (i && (b.k === 'g' || b.k === 'p') && b.t > CAM[i - 1].t) SFX.push({ t: CAM[i - 1].t, type: b.k === 'p' ? 'punch' : 'gesture', d: b.t - CAM[i - 1].t, pan: 0 }); });
-  SFX.push({ t: T.S3 + 0.5, type: 'hush', d: 0.3, pan: 0 }, { t: CUE.logoT, type: 'done', d: 0, pan: 0 });
+  SFX.push({ t: CUE.logoT, type: 'done', d: 0, pan: 0 });
 
-  // brand mark, set down beside the title like a sticker
   DYN.push({ t0: CUE.logoT, t1: T.END + 1, draw(t, c) {
-    if (!LOGO) return; const u = eo((t - CUE.logoT) / 0.35), [X, Y] = toScreen(c, 540, 1995);
-    const w = 260 * c.z * (0.9 + 0.1 * u), h = w * LOGO.height / LOGO.width;
+    if (!LOGO) return; const u = eo((t - CUE.logoT) / 0.35), [X, Y] = toScreen(c, 540, 1090);
+    const w = 300 * c.z * (0.9 + 0.1 * u), h = w * LOGO.height / LOGO.width;
     ctx.save(); ctx.globalAlpha = u; ctx.translate(X, Y); ctx.rotate(c.r - 0.03); ctx.drawImage(LOGO, -w / 2, -h / 2, w, h);
     ctx.font = `500 ${30 * c.z}px MH`; ctx.fillStyle = '#6a5a4e'; ctx.textAlign = 'center'; ctx.direction = 'ltr'; ctx.fillText('Dabbirah.online', 0, h / 2 + 34 * c.z); ctx.restore(); } });
 }

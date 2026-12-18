@@ -134,8 +134,9 @@ rms = lambda x, m: np.sqrt(np.mean(x[m] ** 2) + 1e-12)
 on = speak > 0.5
 vg = 10 ** (10 / 20) * rms(music.mean(1), on) / rms(voice.mean(1), voice.mean(1) != 0)
 voice *= vg
-fol_duck = (1 - 0.35 * speak)[:, None]
-mix = voice + music + fol * fol_duck * 0.9
+fol_duck = (1 - 0.6 * speak)[:, None]
+fol = np.stack([lp(fol[:, 0], 3000, 2), lp(fol[:, 1], 3000, 2)], 1)   # softer: no scratchy highs
+mix = voice + music + fol * fol_duck * 0.22
 
 mix = np.stack([compress(mix[:, 0], thr=0.35, ratio=2.2), compress(mix[:, 1], thr=0.35, ratio=2.2)], 1)
 if TO < FULL:
