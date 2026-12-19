@@ -1,0 +1,125 @@
+{
+  "audioDir": "phoneyears",
+  "totalFrames": 1500,
+  "tailSeconds": 0.3,
+  "voice": {
+    "preferredModels": [
+      "eleven_v4",
+      "eleven_multilingual_v2"
+    ],
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.8,
+      "style": 0.5,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    },
+    "chosen": {
+      "voice_id": "KfYUTAF49N2CPU3iKuMi",
+      "name": "Abdulrahman"
+    }
+  },
+  "sfx": [
+    {
+      "id": "boing"
+    },
+    {
+      "id": "check"
+    },
+    {
+      "id": "ding"
+    },
+    {
+      "id": "enter"
+    },
+    {
+      "id": "glitch"
+    },
+    {
+      "id": "impact"
+    },
+    {
+      "id": "level"
+    },
+    {
+      "id": "pop"
+    },
+    {
+      "id": "riser"
+    },
+    {
+      "id": "sparkle"
+    },
+    {
+      "id": "swish"
+    },
+    {
+      "id": "thud"
+    },
+    {
+      "id": "tick"
+    },
+    {
+      "id": "type"
+    },
+    {
+      "id": "whoosh"
+    }
+  ],
+  "music": [
+    {
+      "id": "score"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "H",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "جوالك ياخذ من عمرك أكثر من وظيفتك… وهذي مو مبالغة، هذي حسبة.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S1",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "لو تستخدمه خمس ساعات باليوم، هذي ألف وثمنمية وخمسة وعشرين ساعة بالسنة… يعني ستة وسبعين يوم كامل، ليل ونهار.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S2",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "من عمر خمسطعش لين خمسة وسبعين، تطلع اثنعش سنة ونص. والوظيفة؟ ثمان ساعات، خمس أيام، خمسة وثلاثين سنة… ثمان سنين وأربع شهور تقريباً.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S3",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "تبي تعرف رقمك أنت؟ افتح مدة استخدام الجهاز، خذ معدلك اليومي، واضربه في اثنين ونص. هذا عدد السنين اللي ممكن تقضيها على الشاشة.",
+      "minSeconds": 0
+    },
+    {
+      "id": "S4",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "بس الخبر الزين؟ كل ساعة تقللها من استخدامك اليومي، ممكن ترجع لك سنتين ونص من عمرك.",
+      "minSeconds": 0
+    },
+    {
+      "id": "E",
+      "nominalSeconds": 6,
+      "leadSeconds": 0.15,
+      "transitionFrames": 0,
+      "tts": "احفظ الفيديو، وارجع له بعد شهر… وقارن رقمك.",
+      "minSeconds": 0,
+      "tailSeconds": 2.2
+    }
+  ]
+}
