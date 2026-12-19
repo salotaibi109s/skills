@@ -88,6 +88,7 @@ import { Yt5Settings, Yt5SettingsThumb, yt5Timeline } from "./scratch/Yt5Setting
 import { YtStory, YtStoryThumb, ytStoryTimeline } from "./scratch/YtStory";
 import { ClaudeGuide, ClaudeGuideThumb, claudeGuideTimeline } from "./scratch/ClaudeGuide";
 import { PhoneYears, PhoneYearsThumb, phoneYearsTimeline } from "./scratch/PhoneYears";
+import { PhoneYearsCollage, PhoneYearsCollageThumb } from "./scratch/PhoneYearsCollage";
 import { LinkedinPrompts, LinkedinPromptsThumb, linkedinTimeline } from "./scratch/LinkedinPrompts";
 import { HumainLaunch, HumainLaunchThumb, humainTimeline } from "./scratch/HumainLaunch";
 import { TopTools, TopToolsThumb, topToolsTimeline } from "./scratch/TopTools";
@@ -401,6 +402,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LinkedinPrompts" component={LinkedinPrompts} durationInFrames={linkedinTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Composition id="PhoneYears" component={PhoneYears} durationInFrames={phoneYearsTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="PhoneYearsThumb" component={PhoneYearsThumb} width={1080} height={1920} />
+      <Composition id="PhoneYearsCollage" component={PhoneYearsCollage} durationInFrames={phoneYearsTimeline.durationInFrames} fps={30} width={1080} height={1920} />
+      <Still id="PhoneYearsCollageThumb" component={PhoneYearsCollageThumb} width={1080} height={1920} />
       <Still id="LinkedinPromptsThumb" component={LinkedinPromptsThumb} width={1080} height={1920} />
       <Composition id="HumainLaunch" component={HumainLaunch} durationInFrames={humainTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="HumainLaunchThumb" component={HumainLaunchThumb} width={1080} height={1920} />
