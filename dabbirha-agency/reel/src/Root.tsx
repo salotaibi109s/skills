@@ -90,6 +90,7 @@ import { ClaudeGuide, ClaudeGuideThumb, claudeGuideTimeline } from "./scratch/Cl
 import { PhoneYears, PhoneYearsThumb, phoneYearsTimeline } from "./scratch/PhoneYears";
 import { PhoneYearsCollage, PhoneYearsCollageThumb } from "./scratch/PhoneYearsCollage";
 import { CinemaAd, CINEMA_FRAMES } from "./scratch/CinemaAd";
+import { ClaudeWan, CW_FRAMES } from "./scratch/ClaudeWan";
 import { LinkedinPrompts, LinkedinPromptsThumb, linkedinTimeline } from "./scratch/LinkedinPrompts";
 import { HumainLaunch, HumainLaunchThumb, humainTimeline } from "./scratch/HumainLaunch";
 import { TopTools, TopToolsThumb, topToolsTimeline } from "./scratch/TopTools";
@@ -406,6 +407,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PhoneYearsCollage" component={PhoneYearsCollage} durationInFrames={phoneYearsTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="PhoneYearsCollageThumb" component={PhoneYearsCollageThumb} width={1080} height={1920} />
       <Composition id="CinemaAd" component={CinemaAd} durationInFrames={CINEMA_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="ClaudeWan" component={ClaudeWan} durationInFrames={CW_FRAMES} fps={30} width={1080} height={1920} />
       <Still id="LinkedinPromptsThumb" component={LinkedinPromptsThumb} width={1080} height={1920} />
       <Composition id="HumainLaunch" component={HumainLaunch} durationInFrames={humainTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="HumainLaunchThumb" component={HumainLaunchThumb} width={1080} height={1920} />
