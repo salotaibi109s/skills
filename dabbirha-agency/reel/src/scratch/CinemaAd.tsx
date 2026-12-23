@@ -18,7 +18,7 @@ const SHOTS: Shot[] = [
   { file: "03_coffee", word: "مجاني.", dark: false, focus: "55% 50%", line: "Wan 2.2 من علي بابا. مفتوح المصدر.", prompt: "Extreme macro shot of Arabic coffee poured from a brass dallah, steam rising." },
   { file: "04_rain", word: "Qwen.", dark: true, focus: "50% 50%", line: "داخل تطبيق Qwen. تكتب، وتنتظر دقايق.", prompt: "Close-up of rain drops sliding down a window at night, slow rack focus." },
   { file: "05_perfume", word: "الترتيب.", dark: false, focus: "50% 45%", line: "نوع اللقطة. حركة الكاميرا. الإضاءة.", prompt: "Slow orbit shot around a glass bottle on black marble, golden light rays." },
-  { file: "06_falcon", word: "٥ ثواني.", dark: true, focus: "70% 50%", line: "كل لقطة خمس ثواني بس. واليدين أحياناً تخرب.", prompt: "Slow push-in on a falcon perched on a leather glove, golden hour." },
+  { file: "06_falcon", word: "٥ ثواني.", dark: true, focus: "70% 50%", line: "كل لقطة خمس ثواني بس.", prompt: "Slow push-in on a falcon perched on a leather glove, golden hour." },
   { file: "07_car", word: "ركّب.", dark: false, focus: "40% 60%", line: "لقطات قصيرة، ورا بعض. وهذا هو الإعلان.", prompt: "Fast tracking shot following a sports car along a mountain road at sunset." },
 ];
 
