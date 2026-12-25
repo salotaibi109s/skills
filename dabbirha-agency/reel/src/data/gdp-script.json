@@ -1,0 +1,132 @@
+{
+ "audioDir": "gdp",
+ "totalFrames": 1530,
+ "tailSeconds": 0.3,
+ "voice": {
+  "preferredModels": [
+   "eleven_v4",
+   "eleven_multilingual_v2"
+  ],
+  "settings": {
+   "stability": 0.4,
+   "similarity_boost": 0.8,
+   "style": 0.5,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  },
+  "chosen": {
+   "voice_id": "cFUFIbKkO2iZFwS8cRnY",
+   "name": "Nasser"
+  }
+ },
+ "sfx": [
+  {
+   "id": "boing"
+  },
+  {
+   "id": "check"
+  },
+  {
+   "id": "ding"
+  },
+  {
+   "id": "enter"
+  },
+  {
+   "id": "glitch"
+  },
+  {
+   "id": "impact"
+  },
+  {
+   "id": "level"
+  },
+  {
+   "id": "pop"
+  },
+  {
+   "id": "riser"
+  },
+  {
+   "id": "sparkle"
+  },
+  {
+   "id": "swish"
+  },
+  {
+   "id": "thud"
+  },
+  {
+   "id": "tick"
+  },
+  {
+   "id": "type"
+  },
+  {
+   "id": "whoosh"
+  }
+ ],
+ "music": [
+  {
+   "id": "calm"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "H",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "شركة أجنبية تبيع في الرياض، وأرباحها تطلع لبلدها… تنحسب للسعودية ولا لا؟ الجواب: إيه… ولا، بنفس الوقت.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S1",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "إيه في الناتج المحلي. هذا يحسب كل شي ينتج داخل الحدود، مهما كانت جنسية صاحبه.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S2",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "ولا في الناتج القومي. هذا يحسب دخل المقيمين في الدولة، وين ما كان شغلهم.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S3",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "يعني القومي يساوي المحلي، زائد اللي يجيك من برّا، ناقص اللي يطلع لبرّا.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S4",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "عشان كذا اليابان قوميّها أكبر، لأن استثماراتها برّا ضخمة. وأيرلندا العكس، أرباح الشركات العالمية تطلع منها.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S5",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "والمفاجأة؟ حوالات العمالة لأهلها ما تنقص من الناتج القومي… لأنها تحويل، مو دخل إنتاج.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S6",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "احفظها… وتابع دبّرها.",
+   "minSeconds": 0
+  }
+ ]
+}

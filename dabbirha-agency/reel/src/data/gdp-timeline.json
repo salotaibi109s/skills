@@ -1,0 +1,664 @@
+{
+  "fps": 30,
+  "durationInFrames": 1530,
+  "estimated": false,
+  "audio": {
+    "vo": true,
+    "sfx": true,
+    "music": true
+  },
+  "scenes": [
+    {
+      "id": "H",
+      "from": 0,
+      "durationInFrames": 298,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 292,
+      "words": [
+        {
+          "text": "شركة",
+          "raw": "شركة",
+          "start": 3,
+          "end": 17
+        },
+        {
+          "text": "أجنبية",
+          "raw": "أجنبية",
+          "start": 19,
+          "end": 34
+        },
+        {
+          "text": "تبيع",
+          "raw": "تبيع",
+          "start": 37,
+          "end": 46
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 47,
+          "end": 49
+        },
+        {
+          "text": "الرياض",
+          "raw": "الرياض،",
+          "start": 50,
+          "end": 63
+        },
+        {
+          "text": "وأرباحها",
+          "raw": "وأرباحها",
+          "start": 71,
+          "end": 89
+        },
+        {
+          "text": "تطلع",
+          "raw": "تطلع",
+          "start": 92,
+          "end": 101
+        },
+        {
+          "text": "لبلدها",
+          "raw": "لبلدها…",
+          "start": 103,
+          "end": 118
+        },
+        {
+          "text": "تنحسب",
+          "raw": "تنحسب",
+          "start": 133,
+          "end": 142
+        },
+        {
+          "text": "للسعودية",
+          "raw": "للسعودية",
+          "start": 145,
+          "end": 161
+        },
+        {
+          "text": "ولا",
+          "raw": "ولا",
+          "start": 164,
+          "end": 169
+        },
+        {
+          "text": "لا",
+          "raw": "لا؟",
+          "start": 172,
+          "end": 176
+        },
+        {
+          "text": "الجواب",
+          "raw": "الجواب:",
+          "start": 193,
+          "end": 209
+        },
+        {
+          "text": "إيه",
+          "raw": "إيه…",
+          "start": 224,
+          "end": 233
+        },
+        {
+          "text": "ولا",
+          "raw": "ولا،",
+          "start": 250,
+          "end": 255
+        },
+        {
+          "text": "بنفس",
+          "raw": "بنفس",
+          "start": 269,
+          "end": 277
+        },
+        {
+          "text": "الوقت",
+          "raw": "الوقت.",
+          "start": 278,
+          "end": 289
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "from": 298,
+      "durationInFrames": 221,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 215,
+      "words": [
+        {
+          "text": "إيه",
+          "raw": "إيه",
+          "start": 3,
+          "end": 10
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 17,
+          "end": 20
+        },
+        {
+          "text": "الناتج",
+          "raw": "الناتج",
+          "start": 21,
+          "end": 32
+        },
+        {
+          "text": "المحلي",
+          "raw": "المحلي.",
+          "start": 34,
+          "end": 51
+        },
+        {
+          "text": "هذا",
+          "raw": "هذا",
+          "start": 63,
+          "end": 70
+        },
+        {
+          "text": "يحسب",
+          "raw": "يحسب",
+          "start": 74,
+          "end": 85
+        },
+        {
+          "text": "كل",
+          "raw": "كل",
+          "start": 87,
+          "end": 94
+        },
+        {
+          "text": "شي",
+          "raw": "شي",
+          "start": 97,
+          "end": 104
+        },
+        {
+          "text": "ينتج",
+          "raw": "ينتج",
+          "start": 107,
+          "end": 118
+        },
+        {
+          "text": "داخل",
+          "raw": "داخل",
+          "start": 124,
+          "end": 130
+        },
+        {
+          "text": "الحدود",
+          "raw": "الحدود،",
+          "start": 131,
+          "end": 145
+        },
+        {
+          "text": "مهما",
+          "raw": "مهما",
+          "start": 157,
+          "end": 169
+        },
+        {
+          "text": "كانت",
+          "raw": "كانت",
+          "start": 171,
+          "end": 181
+        },
+        {
+          "text": "جنسية",
+          "raw": "جنسية",
+          "start": 182,
+          "end": 195
+        },
+        {
+          "text": "صاحبه",
+          "raw": "صاحبه.",
+          "start": 197,
+          "end": 212
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "from": 519,
+      "durationInFrames": 176,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 172,
+      "words": [
+        {
+          "text": "ولا",
+          "raw": "ولا",
+          "start": 3,
+          "end": 13
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 14,
+          "end": 15
+        },
+        {
+          "text": "الناتج",
+          "raw": "الناتج",
+          "start": 16,
+          "end": 27
+        },
+        {
+          "text": "القومي",
+          "raw": "القومي.",
+          "start": 29,
+          "end": 44
+        },
+        {
+          "text": "هذا",
+          "raw": "هذا",
+          "start": 56,
+          "end": 63
+        },
+        {
+          "text": "يحسب",
+          "raw": "يحسب",
+          "start": 65,
+          "end": 77
+        },
+        {
+          "text": "دخل",
+          "raw": "دخل",
+          "start": 82,
+          "end": 87
+        },
+        {
+          "text": "المقيمين",
+          "raw": "المقيمين",
+          "start": 91,
+          "end": 104
+        },
+        {
+          "text": "في",
+          "raw": "في",
+          "start": 106,
+          "end": 109
+        },
+        {
+          "text": "الدولة",
+          "raw": "الدولة،",
+          "start": 110,
+          "end": 121
+        },
+        {
+          "text": "وين",
+          "raw": "وين",
+          "start": 133,
+          "end": 140
+        },
+        {
+          "text": "ما",
+          "raw": "ما",
+          "start": 142,
+          "end": 145
+        },
+        {
+          "text": "كان",
+          "raw": "كان",
+          "start": 148,
+          "end": 152
+        },
+        {
+          "text": "شغلهم",
+          "raw": "شغلهم.",
+          "start": 157,
+          "end": 166
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "from": 695,
+      "durationInFrames": 212,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 206,
+      "words": [
+        {
+          "text": "يعني",
+          "raw": "يعني",
+          "start": 3,
+          "end": 13
+        },
+        {
+          "text": "القومي",
+          "raw": "القومي",
+          "start": 15,
+          "end": 32
+        },
+        {
+          "text": "يساوي",
+          "raw": "يساوي",
+          "start": 37,
+          "end": 53
+        },
+        {
+          "text": "المحلي",
+          "raw": "المحلي،",
+          "start": 56,
+          "end": 73
+        },
+        {
+          "text": "زائد",
+          "raw": "زائد",
+          "start": 87,
+          "end": 101
+        },
+        {
+          "text": "اللي",
+          "raw": "اللي",
+          "start": 106,
+          "end": 111
+        },
+        {
+          "text": "يجيك",
+          "raw": "يجيك",
+          "start": 113,
+          "end": 123
+        },
+        {
+          "text": "من",
+          "raw": "من",
+          "start": 125,
+          "end": 128
+        },
+        {
+          "text": "برّا",
+          "raw": "برّا،",
+          "start": 130,
+          "end": 140
+        },
+        {
+          "text": "ناقص",
+          "raw": "ناقص",
+          "start": 152,
+          "end": 169
+        },
+        {
+          "text": "اللي",
+          "raw": "اللي",
+          "start": 171,
+          "end": 176
+        },
+        {
+          "text": "يطلع",
+          "raw": "يطلع",
+          "start": 178,
+          "end": 188
+        },
+        {
+          "text": "لبرّا",
+          "raw": "لبرّا.",
+          "start": 190,
+          "end": 202
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "from": 907,
+      "durationInFrames": 284,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 278,
+      "words": [
+        {
+          "text": "عشان",
+          "raw": "عشان",
+          "start": 3,
+          "end": 13
+        },
+        {
+          "text": "كذا",
+          "raw": "كذا",
+          "start": 15,
+          "end": 22
+        },
+        {
+          "text": "اليابان",
+          "raw": "اليابان",
+          "start": 29,
+          "end": 46
+        },
+        {
+          "text": "قوميّها",
+          "raw": "قوميّها",
+          "start": 49,
+          "end": 63
+        },
+        {
+          "text": "أكبر",
+          "raw": "أكبر،",
+          "start": 65,
+          "end": 77
+        },
+        {
+          "text": "لأن",
+          "raw": "لأن",
+          "start": 88,
+          "end": 94
+        },
+        {
+          "text": "استثماراتها",
+          "raw": "استثماراتها",
+          "start": 98,
+          "end": 121
+        },
+        {
+          "text": "برّا",
+          "raw": "برّا",
+          "start": 124,
+          "end": 133
+        },
+        {
+          "text": "ضخمة",
+          "raw": "ضخمة.",
+          "start": 137,
+          "end": 149
+        },
+        {
+          "text": "وأيرلندا",
+          "raw": "وأيرلندا",
+          "start": 163,
+          "end": 181
+        },
+        {
+          "text": "العكس",
+          "raw": "العكس،",
+          "start": 183,
+          "end": 195
+        },
+        {
+          "text": "أرباح",
+          "raw": "أرباح",
+          "start": 206,
+          "end": 214
+        },
+        {
+          "text": "الشركات",
+          "raw": "الشركات",
+          "start": 217,
+          "end": 231
+        },
+        {
+          "text": "العالمية",
+          "raw": "العالمية",
+          "start": 233,
+          "end": 253
+        },
+        {
+          "text": "تطلع",
+          "raw": "تطلع",
+          "start": 255,
+          "end": 265
+        },
+        {
+          "text": "منها",
+          "raw": "منها.",
+          "start": 267,
+          "end": 274
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "from": 1191,
+      "durationInFrames": 233,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 227,
+      "words": [
+        {
+          "text": "والمفاجأة",
+          "raw": "والمفاجأة؟",
+          "start": 3,
+          "end": 26
+        },
+        {
+          "text": "حوالات",
+          "raw": "حوالات",
+          "start": 39,
+          "end": 51
+        },
+        {
+          "text": "العمالة",
+          "raw": "العمالة",
+          "start": 53,
+          "end": 68
+        },
+        {
+          "text": "لأهلها",
+          "raw": "لأهلها",
+          "start": 70,
+          "end": 85
+        },
+        {
+          "text": "ما",
+          "raw": "ما",
+          "start": 92,
+          "end": 94
+        },
+        {
+          "text": "تنقص",
+          "raw": "تنقص",
+          "start": 97,
+          "end": 106
+        },
+        {
+          "text": "من",
+          "raw": "من",
+          "start": 109,
+          "end": 111
+        },
+        {
+          "text": "الناتج",
+          "raw": "الناتج",
+          "start": 113,
+          "end": 124
+        },
+        {
+          "text": "القومي",
+          "raw": "القومي…",
+          "start": 125,
+          "end": 140
+        },
+        {
+          "text": "لأنها",
+          "raw": "لأنها",
+          "start": 153,
+          "end": 166
+        },
+        {
+          "text": "تحويل",
+          "raw": "تحويل،",
+          "start": 175,
+          "end": 183
+        },
+        {
+          "text": "مو",
+          "raw": "مو",
+          "start": 195,
+          "end": 197
+        },
+        {
+          "text": "دخل",
+          "raw": "دخل",
+          "start": 202,
+          "end": 207
+        },
+        {
+          "text": "إنتاج",
+          "raw": "إنتاج.",
+          "start": 215,
+          "end": 224
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "from": 1424,
+      "durationInFrames": 106,
+      "transitionFrames": 0,
+      "voFrom": 3,
+      "voDurationInFrames": 91,
+      "words": [
+        {
+          "text": "احفظها",
+          "raw": "احفظها…",
+          "start": 3,
+          "end": 22
+        },
+        {
+          "text": "وتابع",
+          "raw": "وتابع",
+          "start": 37,
+          "end": 56
+        },
+        {
+          "text": "دبّرها",
+          "raw": "دبّرها.",
+          "start": 68,
+          "end": 87
+        }
+      ]
+    }
+  ],
+  "voiceWindows": [
+    [
+      3,
+      289
+    ],
+    [
+      301,
+      510
+    ],
+    [
+      522,
+      685
+    ],
+    [
+      698,
+      897
+    ],
+    [
+      910,
+      1181
+    ],
+    [
+      1194,
+      1415
+    ],
+    [
+      1427,
+      1511
+    ]
+  ]
+}
