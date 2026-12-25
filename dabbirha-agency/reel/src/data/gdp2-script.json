@@ -1,0 +1,148 @@
+{
+ "audioDir": "gdp2",
+ "totalFrames": 2400,
+ "tailSeconds": 0.3,
+ "voice": {
+  "preferredModels": [
+   "eleven_v4",
+   "eleven_multilingual_v2"
+  ],
+  "settings": {
+   "stability": 0.4,
+   "similarity_boost": 0.8,
+   "style": 0.5,
+   "use_speaker_boost": true,
+   "speed": 1.08
+  },
+  "chosen": {
+   "voice_id": "KfYUTAF49N2CPU3iKuMi",
+   "name": "Abdulrahman"
+  }
+ },
+ "sfx": [
+  {
+   "id": "boing"
+  },
+  {
+   "id": "check"
+  },
+  {
+   "id": "ding"
+  },
+  {
+   "id": "enter"
+  },
+  {
+   "id": "glitch"
+  },
+  {
+   "id": "impact"
+  },
+  {
+   "id": "level"
+  },
+  {
+   "id": "pop"
+  },
+  {
+   "id": "riser"
+  },
+  {
+   "id": "sparkle"
+  },
+  {
+   "id": "swish"
+  },
+  {
+   "id": "thud"
+  },
+  {
+   "id": "tick"
+  },
+  {
+   "id": "type"
+  },
+  {
+   "id": "whoosh"
+  }
+ ],
+ "music": [
+  {
+   "id": "calm"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "H",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "شركة أجنبية تبيع في الرياض، وأرباحها تطلع لبلدها… تنحسب للسعودية؟ الجواب: إيه… وبنفس الوقت، لأ.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S1",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "إيه في الناتج المحلي. هذا يحسب قيمة كل شي ينتج داخل حدود الدولة في سنة، مهما كانت جنسية صاحبه.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S2",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "لكن في الناتج القومي… لأ. واسمه اليوم الدخل القومي الإجمالي، ويحسب دخل المقيمين في الدولة، وين ما كان مصدره.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S3",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "والعبرة بالإقامة، مو بالجنسية: سعودي يشتغل في دبي أكثر من سنة، دخله ينحسب للإمارات… مو للسعودية.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S4",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "يعني القومي يساوي المحلي، زائد الأرباح والرواتب اللي تجي من برّا، ناقص اللي يطلع لبرّا.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S5",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "عشان كذا اليابان قوميّها أكبر، لأن استثماراتها برّا ضخمة. وأيرلندا العكس: أرباح الشركات العالمية تطلع منها، لدرجة إنها سوّت مؤشر خاص يصحّح الرقم.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S6",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "وليش يهمك؟ البنك الدولي يصنّف الدول غنية أو فقيرة على حسب نصيب الفرد من الدخل القومي، مو المحلي.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S7",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "والمفاجأة؟ حوالات العمالة لأهلها ما تنقص من الدخل القومي… لأنها تحويل، مو دخل من الإنتاج.",
+   "minSeconds": 0
+  },
+  {
+   "id": "S8",
+   "nominalSeconds": 5,
+   "leadSeconds": 0.1,
+   "transitionFrames": 0,
+   "tts": "احفظها، وتابع دبّرها.",
+   "minSeconds": 0
+  }
+ ]
+}
