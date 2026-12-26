@@ -1,230 +1,230 @@
-# «خيط»: برومتات الفيديو (٤٠ لقطة لـ Wan 2.2)
+# «خيط»: برومتات الفيديو (٤٠ لقطة لـ Wan 2.2، بأول فريم فقط)
 
-**لكل لقطة:** ارفع **أول فريم** و**آخر فريم** من مجلد `keyframes/`، والصق البرومت، والمدة ٥ ثواني، والمقاس 16:9.
+**لكل لقطة:** ارفع **أول فريم** بس، والصق البرومت. المدة ٥ ثواني، والمقاس 16:9، وأعلى جودة متاحة (720p لو موجودة).
+
+**الربط:** كل لقطة تبدأ من صورتها المعتمدة. أنا أقص أحسن جزء من كل مقطع، وأربطه باللي بعده في المونتاج بانتقال ناعم (ذوبان وزوم)، فما يحتاج تستنى مني بين لقطة ولقطة. ولّدها كلها وأرسلها على دفعات.
 
 **Negative prompt (نفسه لكل اللقطات):**
 ```
-text, letters, arabic script, watermark, logo, flag, extra fingers, deformed hands, distorted face, cartoon, low quality, flicker, jitter
+text, letters, arabic script, watermark, logo, flag, extra fingers, deformed hands, distorted face, changing face, changing hands, morphing, cartoon, low quality, flicker, jitter
 ```
-
-**إذا ما فيه خيار آخر فريم:** ولّد بأول فريم بس، وأرسل لي المقطع، وأنا أطلّع لك آخر فريم منه.
 
 
 ### المقدمة · الخيط
 
-**لقطة 1** (0–5 ث) · أول فريم `K0.png` ← آخر فريم `K1.png`
+**لقطة 1** · أول فريم `K0.png`
 ```
-slow push-in, the fingers pull one red wool thread tight, macro of a single red wool thread pulled taut across the frame, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 2** (5–10 ث) · أول فريم `K1.png` ← آخر فريم `K2.png`
-```
-camera tracks right along the thread, the darkness behind it slowly turns pre-dawn blue and the thread lies on sand, low angle on fine desert sand at pre-dawn, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow push-in, the fingers pull one red wool thread tight, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 3** (10–15 ث) · أول فريم `K2.png` ← آخر فريم `K3.png`
+**لقطة 2** · أول فريم `K1.png`
 ```
-camera rises slowly, the sun comes up and the red line widens into the glowing crest of a dune, aerial view of the Empty Quarter dunes at sunrise, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+camera tracks right along the thread, the darkness behind it slowly turns pre-dawn blue and the thread lies on sand, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 4** (15–20 ث) · أول فريم `K3.png` ← آخر فريم `K4.png`
+**لقطة 3** · أول فريم `K2.png`
 ```
-drone glides forward along the glowing dune crest, high aerial wide shot of endless golden dunes in the morning, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+camera rises slowly, the sun comes up and the red line widens into the glowing crest of a dune, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 4** · أول فريم `K3.png`
+```
+drone glides forward along the glowing dune crest, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 
 ### الفصل الأول · الأرض
 
-**لقطة 5** (20–25 ث) · أول فريم `K4.png` ← آخر فريم `K5.jpg`
+**لقطة 5** · أول فريم `K4.png`
 ```
-slow lateral drone track, camel shadows stretch across the dunes, ground level close-up of camel feet stepping on soft sand, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 6** (25–30 ث) · أول فريم `K5.jpg` ← آخر فريم `K6.png`
-```
-feet step through, sand blows up in the wind and fills the frame, through the haze a cliff appears, the Tuwaiq escarpment cliffs at golden hour, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow lateral drone track, camel shadows stretch across the dunes, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 7** (30–35 ث) · أول فريم `K6.png` ← آخر فريم `K7.jpg`
+**لقطة 6** · أول فريم `K5.jpg`
 ```
-slow orbit around the lone figure, the sun sets, same cliff edge at blue hour, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 8** (35–40 ث) · أول فريم `K7.jpg` ← آخر فريم `K8.png`
-```
-sky darkens like a time-lapse, the milky way rises, milky way over desert rock formations at night, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+feet step through, sand blows up in the wind and fills the frame, through the haze a cliff appears, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 9** (40–45 ث) · أول فريم `K8.png` ← آخر فريم `K9.jpg`
+**لقطة 7** · أول فريم `K6.png`
 ```
-slow push toward the campfire, sparks rise, close-up of campfire sparks rising into a starry night sky, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 10** (45–50 ث) · أول فريم `K9.jpg` ← آخر فريم `K10.png`
-```
-camera tilts up following the sparks as they become stars, night sky full of bright stars, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow orbit around the lone figure, the sun sets, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 11** (50–55 ث) · أول فريم `K10.png` ← آخر فريم `K11.jpg`
+**لقطة 8** · أول فريم `K7.jpg`
 ```
-the golden constellation lines drift downward and settle as carved lines on rock, close-up of ancient petroglyphs of camels, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+sky darkens like a time-lapse, the milky way rises, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 12** (55–60 ث) · أول فريم `K11.jpg` ← آخر فريم `K12.png`
+**لقطة 9** · أول فريم `K8.png`
 ```
-the light shifts from moonlight to warm dawn across the carvings while the camera pulls back, monumental Nabataean rock-cut tomb facade carved into a lone sandstone outcrop in the AlUla desert, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow push toward the campfire, sparks rise, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 10** · أول فريم `K9.jpg`
+```
+camera tilts up following the sparks as they become stars, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 11** · أول فريم `K10.png`
+```
+the golden constellation lines drift downward and settle as carved lines on rock, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 12** · أول فريم `K11.jpg`
+```
+the light shifts from moonlight to warm dawn across the carvings while the camera pulls back, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 
 ### الفصل الثاني · الذاكرة
 
-**لقطة 13** (60–65 ث) · أول فريم `K12.png` ← آخر فريم `K13.png`
+**لقطة 13** · أول فريم `K12.png`
 ```
-slow push toward the dark carved doorway until its darkness fills the frame, interior corridor of a traditional Najdi mud-brick house, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 14** (65–70 ث) · أول فريم `K13.png` ← آخر فريم `K14.png`
-```
-camera moves forward through the corridor, light beams sweep past, traditional Najdi mud-brick courtyard with triangular crenellations and a wooden door painted with colorful geometric patterns, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow push toward the dark carved doorway until its darkness fills the frame, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 15** (70–75 ث) · أول فريم `K14.png` ← آخر فريم `K15.png`
+**لقطة 14** · أول فريم `K13.png`
 ```
-slow push toward the painted wooden door, macro of a traditional painted Najdi wooden door, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 16** (75–80 ث) · أول فريم `K15.png` ← آخر فريم `K16.png`
-```
-the pattern shapes rotate and settle into the curve of a brass dallah spout, low-lit majlis, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+camera moves forward through the corridor, light beams sweep past, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 17** (80–85 ث) · أول فريم `K16.png` ← آخر فريم `K17.png`
+**لقطة 15** · أول فريم `K14.png`
 ```
-slow motion pour, camera moves to the cup, macro of golden Arabic coffee surface inside a small white finjan, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 18** (85–90 ث) · أول فريم `K17.png` ← آخر فريم `K18.png`
-```
-camera rises with the steam until it fills the frame, soft white steam and fog filling the whole frame, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow push toward the painted wooden door, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 19** (90–95 ث) · أول فريم `K18.png` ← آخر فريم `K19.png`
+**لقطة 16** · أول فريم `K15.png`
 ```
-the steam thins and opens into clouds over green mountains, aerial shot above a sea of clouds over the green Asir mountains, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the pattern shapes rotate and settle into the curve of a brass dallah spout, low-lit majlis, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 20** (95–100 ث) · أول فريم `K19.png` ← آخر فريم `K20.png`
+**لقطة 17** · أول فريم `K16.png`
 ```
-drone descends gently through the clouds, Rijal Almaa village, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow motion pour, camera moves to the cup, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 18** · أول فريم `K17.png`
+```
+camera rises with the steam until it fills the frame, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 19** · أول فريم `K18.png`
+```
+the steam thins and opens into clouds over green mountains, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 20** · أول فريم `K19.png`
+```
+drone descends gently through the clouds, Rijal Almaa village, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 
 ### الفصل الثالث · الحياة
 
-**لقطة 21** (100–105 ث) · أول فريم `K20.png` ← آخر فريم `K21.png`
+**لقطة 21** · أول فريم `K20.png`
 ```
-slow crane up the tower houses, close detail of a stone house window frame painted in colorful Asiri geometric patterns of red, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 22** (105–110 ث) · أول فريم `K21.png` ← آخر فريم `K22.png`
-```
-the painted colors flow like liquid paint and wash into turquoise water, top-down view of clear turquoise Red Sea water, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow crane up the tower houses, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 23** (110–115 ث) · أول فريم `K22.png` ← آخر فريم `K23.jpg`
+**لقطة 22** · أول فريم `K21.png`
 ```
-the boat glides slowly across the frame, half over-under split shot, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 24** (115–120 ث) · أول فريم `K23.jpg` ← آخر فريم `K24.png`
-```
-camera dives beneath the waterline, underwater Red Sea coral reef, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the painted colors flow like liquid paint and wash into turquoise water, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 25** (120–125 ث) · أول فريم `K24.png` ← آخر فريم `K25.png`
+**لقطة 23** · أول فريم `K22.png`
 ```
-smooth glide forward through the reef, a whale shark gliding slowly through sun rays above the reef, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 26** (125–130 ث) · أول فريم `K25.png` ← آخر فريم `K26.png`
-```
-camera follows the whale shark upward toward the surface, underwater looking up at the sparkling sea surface, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the boat glides slowly across the frame, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 27** (130–135 ث) · أول فريم `K26.png` ← آخر فريم `K27.jpg`
+**لقطة 24** · أول فريم `K23.jpg`
 ```
-the net of light ripples transforms into a grid of city lights seen from above, night aerial view of a modern city grid of golden lights, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+camera dives beneath the waterline, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 28** (135–140 ث) · أول فريم `K27.jpg` ← آخر فريم `K28.png`
+**لقطة 25** · أول فريم `K24.png`
 ```
-slow forward flight over the city, night skyline of Riyadh with modern towers, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+smooth glide forward through the reef, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 26** · أول فريم `K25.png`
+```
+camera follows the whale shark upward toward the surface, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 27** · أول فريم `K26.png`
+```
+the net of light ripples transforms into a grid of city lights seen from above, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 28** · أول فريم `K27.jpg`
+```
+slow forward flight over the city, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 
 ### الفصل الرابع · الحاضر
 
-**لقطة 29** (140–145 ث) · أول فريم `K28.png` ← آخر فريم `K29.jpg`
+**لقطة 29** · أول فريم `K28.png`
 ```
-camera follows the red light trail down toward street level, street level at night, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 30** (145–150 ث) · أول فريم `K29.jpg` ← آخر فريم `K30.png`
-```
-the metro passes, its window reflections dissolve into a studio interior, modern design studio at night, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+camera follows the red light trail down toward street level, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 31** (150–155 ث) · أول فريم `K30.png` ← آخر فريم `K31.png`
+**لقطة 30** · أول فريم `K29.jpg`
 ```
-the pattern on the screen turns into lines of code, close-up of hands typing on a keyboard, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 32** (155–160 ث) · أول فريم `K31.png` ← آخر فريم `K32.png`
-```
-the screen glow dissolves into a dawn workshop, workshop at dawn, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the metro passes, its window reflections dissolve into a studio interior, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 33** (160–165 ث) · أول فريم `K32.png` ← آخر فريم `K33.jpg`
+**لقطة 31** · أول فريم `K30.png`
 ```
-the drone lifts off and flies out through the window into the dawn sky, dawn above city rooftops, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 34** (165–170 ث) · أول فريم `K33.jpg` ← آخر فريم `K34.jpg`
-```
-camera moves closer to the falcon as the drone peels away, close tracking shot of a saker falcon in flight, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the pattern on the screen turns into lines of code, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 35** (170–175 ث) · أول فريم `K34.jpg` ← آخر فريم `K35.jpg`
+**لقطة 32** · أول فريم `K31.png`
 ```
-the falcon dives toward the desert edge of the city, a falcon landing on the leather-gloved hand of a falconer in shemagh seen from behind, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the screen glow dissolves into a dawn workshop, workshop at dawn, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 36** (175–180 ث) · أول فريم `K35.jpg` ← آخر فريم `K36.jpg`
+**لقطة 33** · أول فريم `K32.png`
 ```
-slow push-in toward the glove as the falcon settles, close-up of the falconer's leather glove with a red Sadu woven strap wrapped around the wrist, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the drone lifts off and flies out through the window into the dawn sky, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 34** · أول فريم `K33.jpg`
+```
+camera moves closer to the falcon as the drone peels away, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 35** · أول فريم `K34.jpg`
+```
+the falcon dives toward the desert edge of the city, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 36** · أول فريم `K35.jpg`
+```
+slow push-in toward the glove as the falcon settles, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 
 ### الخاتمة · من يد ليد
 
-**لقطة 37** (180–185 ث) · أول فريم `K36.jpg` ← آخر فريم `K37.png`
+**لقطة 37** · أول فريم `K36.jpg`
 ```
-push into the red woven strap until one thread fills the frame, macro of a single red wool thread glowing in warm lamp light, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
-```
-
-**لقطة 38** (185–190 ث) · أول فريم `K37.png` ← آخر فريم `K38.png`
-```
-slow pull back revealing the elderly hands holding the thread, elderly woman's hands with faded henna passing a red wool thread into a small child's hand, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+push into the red woven strap until one thread fills the frame, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 39** (190–195 ث) · أول فريم `K38.png` ← آخر فريم `K39.png`
+**لقطة 38** · أول فريم `K37.png`
 ```
-the child's hand starts weaving, camera pulls back and rises above the loom, top-down shot of a large Sadu woven textile filling the frame, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+slow pull back revealing the elderly hands holding the thread, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
-**لقطة 40** (195–200 ث) · أول فريم `K39.png` ← آخر فريم `K40.png`
+**لقطة 39** · أول فريم `K38.png`
 ```
-the textile pattern slowly turns into desert dunes as the camera rises high, aerial view of desert dunes at golden hour, smooth slow cinematic camera movement, realistic physics, consistent lighting, no text, no logos
+the child's hand starts weaving, camera pulls back and rises above the loom, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+```
+
+**لقطة 40** · أول فريم `K39.png`
+```
+the textile pattern slowly turns into desert dunes as the camera rises high, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 
