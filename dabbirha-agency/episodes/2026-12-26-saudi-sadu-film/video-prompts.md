@@ -19,12 +19,12 @@ slow push-in, the fingers pull one red wool thread tight, smooth slow cinematic 
 
 **لقطة 2** · أول فريم `K1.png`
 ```
-camera tracks right along the thread, the darkness behind it slowly turns pre-dawn blue and the thread lies on sand, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+very slow camera track to the right along the red wool thread, loose fibers glowing and gently trembling in warm light, background stays dark, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 3** · أول فريم `K2.png`
 ```
-camera rises slowly, the sun comes up and the red line widens into the glowing crest of a dune, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+camera rises slowly above the sand, the first sunlight grows on the horizon, the red line stays still, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 4** · أول فريم `K3.png`
@@ -42,7 +42,7 @@ slow lateral drone track, camel shadows stretch across the dunes, smooth slow ci
 
 **لقطة 6** · أول فريم `K5.jpg`
 ```
-feet step through, sand blows up in the wind and fills the frame, through the haze a cliff appears, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+the camel foot lifts and steps forward slowly, fine sand sprays and drifts in the backlight, camera stays low and steady, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 7** · أول فريم `K6.png`
@@ -62,12 +62,12 @@ slow push toward the campfire, sparks rise, smooth slow cinematic camera movemen
 
 **لقطة 10** · أول فريم `K9.jpg`
 ```
-camera tilts up following the sparks as they become stars, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+camera tilts up slowly following the rising sparks into the starry sky, flames flicker gently, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 11** · أول فريم `K10.png`
 ```
-the golden constellation lines drift downward and settle as carved lines on rock, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+slow push-in toward the stars, faint golden lines glow softly, stars twinkle, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 12** · أول فريم `K11.jpg`
@@ -95,7 +95,7 @@ slow push toward the painted wooden door, smooth slow cinematic camera movement,
 
 **لقطة 16** · أول فريم `K15.png`
 ```
-the pattern shapes rotate and settle into the curve of a brass dallah spout, low-lit majlis, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+very slow push-in on the painted door pattern, warm light slowly sweeps across the wood, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 17** · أول فريم `K16.png`
@@ -110,7 +110,7 @@ camera rises with the steam until it fills the frame, smooth slow cinematic came
 
 **لقطة 19** · أول فريم `K18.png`
 ```
-the steam thins and opens into clouds over green mountains, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+slow drone push forward over the clouds, clouds drift gently, mountain peaks appear through gaps, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 20** · أول فريم `K19.png`
@@ -128,7 +128,7 @@ slow crane up the tower houses, smooth slow cinematic camera movement, realistic
 
 **لقطة 22** · أول فريم `K21.png`
 ```
-the painted colors flow like liquid paint and wash into turquoise water, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+the white curtain flutters gently in the breeze, sunlight and leaf shadows move softly across the stone wall, camera static, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 23** · أول فريم `K22.png`
@@ -153,7 +153,7 @@ camera follows the whale shark upward toward the surface, smooth slow cinematic 
 
 **لقطة 27** · أول فريم `K26.png`
 ```
-the net of light ripples transforms into a grid of city lights seen from above, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+light ripples dance across the water surface, sunbeams shimmer, camera drifts slowly upward, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 28** · أول فريم `K27.jpg`
@@ -171,17 +171,17 @@ camera follows the red light trail down toward street level, smooth slow cinemat
 
 **لقطة 30** · أول فريم `K29.jpg`
 ```
-the metro passes, its window reflections dissolve into a studio interior, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+the metro train glides along the viaduct, car light trails stream below, camera static, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 31** · أول فريم `K30.png`
 ```
-the pattern on the screen turns into lines of code, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+slow push-in toward the designer's screen, her hand moves the stylus gently, warm desk lamp light, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 32** · أول فريم `K31.png`
 ```
-the screen glow dissolves into a dawn workshop, workshop at dawn, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+slow push-in toward the monitor, fingers type gently on the keyboard, code lines glow, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 **لقطة 33** · أول فريم `K32.png`
@@ -224,7 +224,7 @@ the child's hand starts weaving, camera pulls back and rises above the loom, smo
 
 **لقطة 40** · أول فريم `K39.png`
 ```
-the textile pattern slowly turns into desert dunes as the camera rises high, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
+camera rises slowly above the Sadu textile, warm light slides across the woven pattern, smooth slow cinematic camera movement, realistic physics, consistent lighting, keep the same person, hands and clothes throughout, no morphing, no text, no logos
 ```
 
 
