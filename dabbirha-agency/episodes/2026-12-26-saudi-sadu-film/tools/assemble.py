@@ -102,9 +102,9 @@ def build_audio(wav):
         args += ["-i", f"audio/sfx/{name}.mp3"]
         fc.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={int(max(0, at) * 1000)}:all=1[a{k}]"); labels.append(f"a{k}"); k += 1
     vo_mix = "".join(f"[{l}]" for l in labels[:vo_n]); fx_mix = "".join(f"[{l}]" for l in labels[vo_n:])
-    fc.append(f"{vo_mix}amix=inputs={vo_n}:normalize=0[vo]")
+    fc.append(f"{vo_mix}amix=inputs={vo_n}:normalize=0,asplit[vo][vosc]")
     fc.append(f"{fx_mix}amix=inputs={len(labels) - vo_n}:normalize=0[fx]")
-    fc.append("[fx][vo]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[fxd]")  # duck ambience under the voice
+    fc.append("[fx][vosc]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[fxd]")  # duck ambience under the voice
     fc.append(f"[vo][fxd]amix=inputs=2:normalize=0,apad,atrim=0:{TOTAL:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[aout]")
     args += ["-filter_complex", ";".join(fc), "-map", "[aout]", "-ar", "48000", wav]
     subprocess.run(args, check=True)

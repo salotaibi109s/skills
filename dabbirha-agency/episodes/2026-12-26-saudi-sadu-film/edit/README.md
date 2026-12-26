@@ -21,3 +21,10 @@
 status: needs-review
 
 **طبقات الحركة:** `tools/motion-fx.py <رقم اللقطة> <الصورة> <الناتج>` (يحتاج numpy وopencv-python-headless).
+
+## النسخة الكاملة (2026-12-26)
+- اللقطات ٩–٤١ صور متحركة بتقنية 2.5D: خريطة عمق MiDaS لكل صورة (`tools/parallax-fx.py`)، وفوقها طبقات: ضباب، شرر، بخار، انعكاسات ماء، توهّج (bloom)، ضوء متحرك (normal mapping)، وتدرّج سماء.
+- `tools/render-all.sh` يرندر اللقطات، و`tools/assemble.py wide|vertical` يركّب الفيلم بالصوت والعناوين والشعار.
+- التعليق بصوت عبدالرحمن (`audio/vo/`)، والمؤثرات من ElevenLabs (`audio/sfx/`). **بدون موسيقى**: تنضاف من مكتبة المنصة وقت النشر.
+- المدة ٣:١٦، والصوت مضبوط على ‎-16 LUFS.
+- الملفات (غير مرفوعة على git): `edit/khait-youtube-1080p.mp4`، `edit/khait-tiktok-1080x1920.mp4`، `edit/khait-preview-720p.mp4`.
