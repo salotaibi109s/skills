@@ -4,8 +4,8 @@ import {
   Audio,
   continueRender,
   delayRender,
-  Img,
   interpolate,
+  OffthreadVideo,
   random,
   Sequence,
   spring,
@@ -75,7 +75,7 @@ const ShotLayer: React.FC<{ s: Shot; hasPics: boolean }> = ({ s, hasPics }) => {
   return (
     <AbsoluteFill style={{ opacity: inA }}>
       {hasPics ? (
-        <Img src={staticFile(`ie01/shots/${s.n}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${z})` }} />
+        null
       ) : (
         <AbsoluteFill
           style={{
@@ -332,8 +332,8 @@ const Freeze: React.FC = () => {
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: `rgba(3,6,12,${dim})` }} />
-      {ring(760, 1200, 0.9)}
-      {ring(905, 1250, 1.5)}
+      {ring(800, 1205, 0.9)}
+      {ring(895, 1292, 1.5)}
       <div style={{ position: "absolute", top: 760, width: "100%", textAlign: "center", direction: "rtl", fontFamily: FONT, fontSize: 96, color: IE.saud.hot, textShadow }}>
         {words.map((w, i) => {
           const p = spring({ frame: f - 6 - i * 9, fps, config: { damping: 10, stiffness: 210 } });
@@ -456,11 +456,15 @@ export const ImpossibleEscape01: React.FC<{ hasPics?: boolean }> = ({ hasPics = 
   useFont();
   return (
     <AbsoluteFill style={{ background: "#03060c" }}>
-      {SHOTS.map((s) => (
-        <Sequence key={s.n} from={F(s.a)} durationInFrames={F(s.b - s.a)}>
-          <ShotLayer s={s} hasPics={hasPics} />
-        </Sequence>
-      ))}
+      {hasPics ? (
+        <OffthreadVideo src={staticFile("ie01/art.mp4")} muted />
+      ) : (
+        SHOTS.map((s) => (
+          <Sequence key={s.n} from={F(s.a)} durationInFrames={F(s.b - s.a)}>
+            <ShotLayer s={s} hasPics={false} />
+          </Sequence>
+        ))
+      )}
       <Sequence from={F(37.0)} durationInFrames={F(6)}>
         <Freeze />
       </Sequence>

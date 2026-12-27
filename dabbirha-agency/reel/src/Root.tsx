@@ -414,7 +414,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GdpExplainer" component={GdpExplainer} durationInFrames={gdpTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Composition id="GdpPaper" component={GdpPaper} durationInFrames={gdp2Timeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="LinkedinPromptsThumb" component={LinkedinPromptsThumb} width={1080} height={1920} />
-      <Composition id="ImpossibleEscape01" component={ImpossibleEscape01} durationInFrames={ie01Duration} fps={30} width={1080} height={1920} defaultProps={{ hasPics: false }} />
+      <Composition id="ImpossibleEscape01" component={ImpossibleEscape01} durationInFrames={ie01Duration} fps={30} width={1080} height={1920} defaultProps={{ hasPics: true }} />
       <Composition id="HumainLaunch" component={HumainLaunch} durationInFrames={humainTimeline.durationInFrames} fps={30} width={1080} height={1920} />
       <Still id="HumainLaunchThumb" component={HumainLaunchThumb} width={1080} height={1920} />
       <Composition id="TopTools" component={TopTools} durationInFrames={topToolsTimeline.durationInFrames} fps={30} width={1080} height={1920} />
